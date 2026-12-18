@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 410" width="940" height="410" role="img" aria-label="Lane utilization of one warp for coherent and incoherent rays">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="409" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="30" text-anchor="middle">One warp of 8 rays: the warp is busy until its slowest ray finishes</text>
+  <text class="h" x="240" y="62" text-anchor="middle">Coherent rays (camera rays)</text>
+  <text class="s" x="72" y="93" text-anchor="end">lane 0</text>
+  <rect class="compute" x="80" y="80" width="144" height="18" rx="2"/>
+  <rect class="alert" x="224" y="80" width="32" height="18" rx="2"/>
+  <text class="s" x="72" y="119" text-anchor="end">lane 1</text>
+  <rect class="compute" x="80" y="106" width="160" height="18" rx="2"/>
+  <rect class="alert" x="240" y="106" width="16" height="18" rx="2"/>
+  <text class="s" x="72" y="145" text-anchor="end">lane 2</text>
+  <rect class="compute" x="80" y="132" width="152" height="18" rx="2"/>
+  <rect class="alert" x="232" y="132" width="24" height="18" rx="2"/>
+  <text class="s" x="72" y="171" text-anchor="end">lane 3</text>
+  <rect class="compute" x="80" y="158" width="168" height="18" rx="2"/>
+  <rect class="alert" x="248" y="158" width="8" height="18" rx="2"/>
+  <text class="s" x="72" y="197" text-anchor="end">lane 4</text>
+  <rect class="compute" x="80" y="184" width="160" height="18" rx="2"/>
+  <rect class="alert" x="240" y="184" width="16" height="18" rx="2"/>
+  <text class="s" x="72" y="223" text-anchor="end">lane 5</text>
+  <rect class="compute" x="80" y="210" width="176" height="18" rx="2"/>
+  <text class="s" x="72" y="249" text-anchor="end">lane 6</text>
+  <rect class="compute" x="80" y="236" width="152" height="18" rx="2"/>
+  <rect class="alert" x="232" y="236" width="24" height="18" rx="2"/>
+  <text class="s" x="72" y="275" text-anchor="end">lane 7</text>
+  <rect class="compute" x="80" y="262" width="168" height="18" rx="2"/>
+  <rect class="alert" x="248" y="262" width="8" height="18" rx="2"/>
+  <polyline class="wire" points="80,294 400,294"/>
+  <polyline class="wire" points="80,294 80,299"/>
+  <text class="s" x="80" y="312" text-anchor="middle">0</text>
+  <polyline class="wire" points="160,294 160,299"/>
+  <text class="s" x="160" y="312" text-anchor="middle">10</text>
+  <polyline class="wire" points="240,294 240,299"/>
+  <text class="s" x="240" y="312" text-anchor="middle">20</text>
+  <polyline class="wire" points="320,294 320,299"/>
+  <text class="s" x="320" y="312" text-anchor="middle">30</text>
+  <polyline class="wire" points="400,294 400,299"/>
+  <text class="s" x="400" y="312" text-anchor="middle">40</text>
+  <text class="s" x="240" y="328" text-anchor="middle">traversal steps</text>
+  <text class="t" x="240" y="352" text-anchor="middle">warp busy for 22 steps; lanes do useful work 91% of the time</text>
+  <text class="h" x="710" y="62" text-anchor="middle">Incoherent rays (diffuse bounces)</text>
+  <text class="s" x="542" y="93" text-anchor="end">lane 0</text>
+  <rect class="compute" x="550" y="80" width="96" height="18" rx="2"/>
+  <rect class="alert" x="646" y="80" width="224" height="18" rx="2"/>
+  <text class="s" x="542" y="119" text-anchor="end">lane 1</text>
+  <rect class="compute" x="550" y="106" width="240" height="18" rx="2"/>
+  <rect class="alert" x="790" y="106" width="80" height="18" rx="2"/>
+  <text class="s" x="542" y="145" text-anchor="end">lane 2</text>
+  <rect class="compute" x="550" y="132" width="64" height="18" rx="2"/>
+  <rect class="alert" x="614" y="132" width="256" height="18" rx="2"/>
+  <text class="s" x="542" y="171" text-anchor="end">lane 3</text>
+  <rect class="compute" x="550" y="158" width="176" height="18" rx="2"/>
+  <rect class="alert" x="726" y="158" width="144" height="18" rx="2"/>
+  <text class="s" x="542" y="197" text-anchor="end">lane 4</text>
+  <rect class="compute" x="550" y="184" width="120" height="18" rx="2"/>
+  <rect class="alert" x="670" y="184" width="200" height="18" rx="2"/>
+  <text class="s" x="542" y="223" text-anchor="end">lane 5</text>
+  <rect class="compute" x="550" y="210" width="320" height="18" rx="2"/>
+  <text class="s" x="542" y="249" text-anchor="end">lane 6</text>
+  <rect class="compute" x="550" y="236" width="80" height="18" rx="2"/>
+  <rect class="alert" x="630" y="236" width="240" height="18" rx="2"/>
+  <text class="s" x="542" y="275" text-anchor="end">lane 7</text>
+  <rect class="compute" x="550" y="262" width="144" height="18" rx="2"/>
+  <rect class="alert" x="694" y="262" width="176" height="18" rx="2"/>
+  <polyline class="wire" points="550,294 870,294"/>
+  <polyline class="wire" points="550,294 550,299"/>
+  <text class="s" x="550" y="312" text-anchor="middle">0</text>
+  <polyline class="wire" points="630,294 630,299"/>
+  <text class="s" x="630" y="312" text-anchor="middle">10</text>
+  <polyline class="wire" points="710,294 710,299"/>
+  <text class="s" x="710" y="312" text-anchor="middle">20</text>
+  <polyline class="wire" points="790,294 790,299"/>
+  <text class="s" x="790" y="312" text-anchor="middle">30</text>
+  <polyline class="wire" points="870,294 870,299"/>
+  <text class="s" x="870" y="312" text-anchor="middle">40</text>
+  <text class="s" x="710" y="328" text-anchor="middle">traversal steps</text>
+  <text class="t" x="710" y="352" text-anchor="middle">warp busy for 40 steps; lanes do useful work 48% of the time</text>
+  <rect class="compute" x="250" y="378" width="16" height="16" rx="3"/>
+  <text class="t" x="274" y="391">lane traversing</text>
+  <rect class="alert" x="407" y="378" width="16" height="16" rx="3"/>
+  <text class="t" x="431" y="391">lane idle, waiting for the slowest ray</text>
+</svg>

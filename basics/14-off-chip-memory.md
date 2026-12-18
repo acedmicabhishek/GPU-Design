@@ -27,12 +27,7 @@ A useful way to state this is **machine balance**: peak FLOP/s divided by peak b
 
 A vector add does one FLOP per 12 bytes (two 4-byte loads and one 4-byte store), or 0.083 FLOP/B. On either GPU it runs at well under 1% of peak arithmetic (about 0.1% on the RTX 4090, 0.7% on the A100), and nothing in the compute core can change that. Only the memory system can. [Chapter 25](25-performance-analysis.md) turns this into the roofline model.
 
-Two properties of DRAM matter:
-
-- **Bandwidth**: bytes per second when the interface is kept busy.
-- **Latency**: time for one access. Inside the DRAM chip it is tens of nanoseconds. Seen from a GPU thread, after the L2, the on-chip network and the controller's queues, it is typically several hundred nanoseconds.
-
-GPUs hide latency with many warps ([Chapter 6](06-latency-hiding-and-scheduling.md)), but nothing hides a lack of bandwidth. The memory system's job is to turn a flood of parallel requests into the access pattern DRAM handles best. To see what that pattern is, we need to look inside a DRAM chip.
+DRAM latency is tens of nanoseconds inside the chip and typically several hundred nanoseconds as seen by a GPU thread, after the L2, the on-chip network and the controller's queues. GPUs hide latency with many warps ([Chapter 6](06-latency-hiding-and-scheduling.md)), but nothing hides a lack of bandwidth. The memory system's job is to turn a flood of parallel requests into the access pattern DRAM handles best, so we start inside a DRAM chip.
 
 ## 14.2 Inside a DRAM Chip
 
@@ -144,9 +139,9 @@ Both factors in the formula are expensive. Each bit of width is a pin on the GPU
 
 *Figure 14.3: Three ways to attach DRAM. GDDR puts discrete chips on the board around the GPU (narrow and fast). HBM stacks DRAM dies beside the GPU on a silicon interposer (wide and slow). LPDDR sits close to a system-on-chip and is shared with the CPU (low power).*
 
-**GDDR (graphics DDR): narrow and fast.** Individual DRAM packages sit on the circuit board around the GPU, each with its own point-to-point connection. A GDDR6 chip is 32 data bits wide, split into two independent 16-bit channels, and runs at roughly 14 to 20+ Gb/s per pin. Reaching those rates over centimetres of board trace takes careful signal design: GDDR6 uses ordinary two-level (NRZ) signalling, GDDR6X uses four voltage levels (PAM4, two bits per symbol), and GDDR7 uses three levels (PAM3). GDDR interfaces also check each transfer with a CRC so errors can be retried. A 256-bit or 384-bit GDDR bus means 8 or 12 chips around the die. GDDR is the usual choice for consumer and workstation graphics cards: good bandwidth per dollar, but high energy per bit and a limited number of chips you can fit around one GPU.
+**GDDR (graphics DDR): narrow and fast.** Individual DRAM packages sit on the circuit board around the GPU, each with its own point-to-point connection. A GDDR6 chip is 32 data bits wide, split into two independent 16-bit channels, and runs at roughly 14 to 20+ Gb/s per pin. Reaching those rates over centimetres of board trace takes careful signal design: GDDR6 uses ordinary two-level (NRZ) signalling, GDDR6X uses four voltage levels (PAM4, two bits per symbol), and GDDR7 uses three levels (PAM3). A 256-bit or 384-bit bus means 8 or 12 chips around the die. GDDR is the usual choice for consumer and workstation cards: good bandwidth per dollar, but high energy per bit.
 
-**HBM (High Bandwidth Memory): wide and slow.** Several DRAM dies are stacked on top of a base die and connected vertically by thousands of **through-silicon vias** (TSVs), copper pillars that pass through the thinned dies. The stack sits beside the GPU inside the same package, on a silicon **interposer** (or a silicon bridge) that can carry far more, far finer wires than a circuit board. Each stack has a 1,024-bit data interface, split into many independent channels (8 × 128-bit in HBM2, 16 × 64-bit in HBM3). Because the interface is so wide, each pin can run slowly: HBM2 runs at about 2 Gb/s per pin for 256 GB/s per stack, and HBM3 at 6.4 Gb/s for 819 GB/s per stack. HBM4 doubles the interface to 2,048 bits. Short wires and slow pins give the lowest energy per bit of the three families, but the stacking, the interposer and the packaging make HBM expensive and limit capacity per stack. HBM is the standard memory for data-centre GPUs and AI accelerators.
+**HBM (High Bandwidth Memory): wide and slow.** Several DRAM dies are stacked on top of a base die and connected vertically by thousands of **through-silicon vias** (TSVs), copper pillars that pass through the thinned dies. The stack sits beside the GPU inside the same package, on a silicon **interposer** (or a silicon bridge) that can carry far more, far finer wires than a circuit board. Each stack has a 1,024-bit data interface, split into many independent channels (8 × 128-bit in HBM2, 16 × 64-bit in HBM3). Because the interface is so wide, each pin can run slowly: HBM2 runs at about 2 Gb/s per pin for 256 GB/s per stack, and HBM3 at 6.4 Gb/s for 819 GB/s per stack. HBM4 doubles the interface to 2,048 bits. Short wires and slow pins give the lowest energy per bit of the three, but stacking and the interposer make HBM expensive. It is the standard memory for data-centre GPUs and AI accelerators.
 
 **LPDDR (low-power DDR): power first.** LPDDR was designed for phones and laptops. It uses narrow 16-bit channels, low voltages and aggressive power-down modes, and it sits very close to the processor (soldered next to it or stacked on top of its package). In a system-on-chip the GPU shares LPDDR with the CPU, so the GPU's bandwidth is part of a shared budget. LPDDR5 runs at up to 6,400 MT/s and LPDDR5X at up to 8,533 MT/s in its original specification. Designers get bandwidth by going wide: the Apple M1 Max laptop chip uses a 512-bit LPDDR5 interface for about 400 GB/s.
 
@@ -167,14 +162,7 @@ Between the GPU's L2 cache and the DRAM pins sits the **memory controller**. On 
 
 *Figure 14.4: A memory controller. Requests are decoded into bank, row and column, queued, and picked by a scheduler that knows each bank's open row and every timing rule. Writes wait in their own queue and are drained in batches.*
 
-The controller's jobs, in the order a request meets them:
-
-1. **Decode** the physical address into channel, bank, row and column (Section 14.6.3).
-2. **Queue** the request. Reads and writes usually go to separate queues. GPU controllers keep deep queues, often dozens of entries per channel, because a deep queue gives the scheduler more choices.
-3. **Track bank state**: for each bank, whether a row is open, which one, and when each timing rule will next allow a command.
-4. **Schedule**: every DRAM clock, pick one legal command (ACT, RD, WR, PRE) that best serves the queue.
-5. **Housekeeping**: send refreshes on time, put idle chips into power-down, run periodic signal calibration.
-6. **Return data** to the L2, after checking ECC (Section 14.7) and decompressing if needed (Section 14.8).
+The controller **decodes** each address into channel, bank, row and column (Section 14.6.3); **queues** it, usually with reads and writes in separate queues that are dozens of entries deep, because a deep queue gives the scheduler more choices; **tracks** each bank's open row and timing counters; and every DRAM clock **schedules** one legal command (ACT, RD, WR or PRE). It also sends refreshes on time, powers down idle chips, and checks ECC (Section 14.7) and decompresses (Section 14.8) on the way back to the L2.
 
 ### 14.6.1 Scheduling: FR-FCFS
 
@@ -253,18 +241,18 @@ Real GPUs choose interleaving granularities from a few hundred bytes up to a few
 
 ## 14.7 Reliability: ECC
 
-DRAM bits occasionally flip. Causes include particle strikes, weak cells, and *RowHammer*, where activating one row many times in quick succession disturbs the cells of neighbouring rows. A GPU running a week-long training job, or a physics simulation whose result someone will trust, needs those errors caught.
+DRAM bits occasionally flip, from particle strikes, weak cells, or *RowHammer* (activating one row many times in quick succession disturbs its neighbours). A week-long training job or a trusted simulation needs those errors caught.
 
 The standard tool is an **error-correcting code** (ECC). The classic one is **SECDED** (single-error correct, double-error detect): 8 check bits stored with every 64 data bits, a 72-bit code word. It corrects any single flipped bit and detects, without correcting, any two. The storage overhead is 8/64 = 12.5%.
 
 Where the check bits live depends on the memory type:
 
 - **Side-band ECC**: extra chips or extra bits in the interface carry the check bits alongside the data. Server DIMMs are 72 bits wide for this reason, and HBM stacks commonly provide extra bits for ECC.
-- **Inline ECC**: GDDR has no spare data pins, so a GPU that wants ECC on GDDR stores the check bits in ordinary DRAM locations. This costs a slice of capacity and of bandwidth (extra accesses for check bits), which is why it is often optional on GDDR cards and switched off on consumer ones.
-- **On-die ECC**: DDR5, LPDDR5 and HBM3 chips correct some errors internally before data leaves the chip. This is invisible to the controller and complements, rather than replaces, system ECC.
-- **Link protection**: GDDR transfers carry a CRC so that errors on the board wires are detected and the transfer is retried. This protects the wires, not the stored bits.
+- **Inline ECC**: GDDR has no spare data pins, so a GPU stores the check bits in ordinary DRAM locations, costing some capacity and bandwidth. It is often optional on GDDR cards.
+- **On-die ECC**: DDR5, LPDDR5 and HBM3 chips correct some errors internally, invisibly to the controller. It complements system ECC rather than replacing it.
+- **Link protection**: GDDR transfers carry a CRC so errors on the board wires are detected and retried. This protects the wires, not the stored bits.
 
-Data-centre GPUs also count corrected errors, periodically read memory in the background to correct single-bit errors before a second one accumulates (**scrubbing**), and let the driver stop using locations that keep failing.
+Data-centre GPUs also **scrub** (read memory in the background to fix single-bit errors before a second one accumulates) and retire locations that keep failing.
 
 ## 14.8 Memory Compression
 
@@ -286,7 +274,7 @@ A common algorithm for images is **delta compression**: store one base value and
 
 Many GPUs also have a "fast clear" state in the metadata: clearing a whole render target just marks every block as "cleared to colour X" without writing the pixels at all.
 
-Compression is most common for render targets and depth buffers ([Chapter 18](18-fixed-function-graphics-hardware.md)), whose tiles are often smooth or uniform. Some GPUs extend it to general compute buffers, for example data full of zeros. The costs are the compressor and decompressor logic, the metadata cache (a metadata miss adds an extra DRAM access), and compatibility: any agent that reads the buffer directly, such as the CPU or a video engine, must either understand the format or have the buffer decompressed first.
+Compression is most common for render targets and depth buffers ([Chapter 18](18-fixed-function-graphics-hardware.md)), whose tiles are often smooth or uniform; some GPUs extend it to compute buffers, for example data full of zeros. The costs are the compressor logic, metadata-cache misses (each one an extra DRAM access), and compatibility: any agent that reads the buffer directly, such as the CPU or a video engine, must understand the format or have the buffer decompressed first.
 
 ## 14.9 Design Notes for Ember
 

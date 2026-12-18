@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Bilinear filtering, mipmaps with trilinear filtering, and anisotropic filtering">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="399" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="170" y="40" text-anchor="middle">Bilinear: 4 texels</text>
+  <text class="h" x="490" y="40" text-anchor="middle">Mipmaps + trilinear: 8 texels</text>
+  <text class="h" x="805" y="40" text-anchor="middle">Anisotropic: several probes</text>
+  <polyline class="die" points="330,56 330,380"/>
+  <polyline class="die" points="650,56 650,380"/>
+  <rect class="memory" x="50" y="64" width="120" height="120" rx="0"/>
+  <text class="t" x="110" y="86" text-anchor="middle">T00</text>
+  <text class="s" x="110" y="104" text-anchor="middle">0.7 × 0.4 = 0.28</text>
+  <circle class="wire" cx="110" cy="124" r="3"/>
+  <rect class="memory" x="170" y="64" width="120" height="120" rx="0"/>
+  <text class="t" x="230" y="86" text-anchor="middle">T10</text>
+  <text class="s" x="230" y="104" text-anchor="middle">0.3 × 0.4 = 0.12</text>
+  <circle class="wire" cx="230" cy="124" r="3"/>
+  <rect class="memory" x="50" y="184" width="120" height="120" rx="0"/>
+  <text class="t" x="110" y="274" text-anchor="middle">T01</text>
+  <text class="s" x="110" y="292" text-anchor="middle">0.7 × 0.6 = 0.42</text>
+  <circle class="wire" cx="110" cy="244" r="3"/>
+  <rect class="memory" x="170" y="184" width="120" height="120" rx="0"/>
+  <text class="t" x="230" y="274" text-anchor="middle">T11</text>
+  <text class="s" x="230" y="292" text-anchor="middle">0.3 × 0.6 = 0.18</text>
+  <circle class="wire" cx="230" cy="244" r="3"/>
+  <polyline class="wired" points="110,124 110,196 146,196"/>
+  <circle class="dot" cx="146" cy="196" r="6"/>
+  <text class="h" x="156" y="200">P</text>
+  <text class="s" x="170" y="320" text-anchor="middle">texel centers (circles); sample point P sits</text>
+  <text class="s" x="170" y="336" text-anchor="middle">fx = 0.3, fy = 0.6 from the top-left center</text>
+  <text class="m" x="170" y="356" text-anchor="middle">color = 0.28·T00 + 0.12·T10</text>
+  <text class="m" x="170" y="374" text-anchor="middle">+ 0.42·T01 + 0.18·T11</text>
+  <rect class="memory" x="350" y="64" width="112" height="112" rx="0"/>
+  <text class="h" x="406" y="125" text-anchor="middle">L0</text>
+  <rect class="fixed" x="474" y="64" width="56" height="56" rx="0"/>
+  <text class="h" x="502" y="97" text-anchor="middle">L1</text>
+  <rect class="fixed" x="542" y="64" width="28" height="28" rx="0"/>
+  <text class="s" x="556" y="82" text-anchor="middle">L2</text>
+  <rect class="memory" x="582" y="64" width="14" height="14" rx="0"/>
+  <text class="s" x="589" y="58" text-anchor="middle">L3</text>
+  <rect class="memory" x="608" y="64" width="7" height="7" rx="0"/>
+  <text class="s" x="611.5" y="58" text-anchor="middle">L4</text>
+  <text class="s" x="350" y="200">L0 = 256 × 256 texels; each level is half</text>
+  <text class="s" x="350" y="216">the size of the one before. The whole chain</text>
+  <text class="s" x="350" y="232">adds only 1/3 to the texture's memory.</text>
+  <text class="s" x="350" y="264">Level of detail λ = log2(texels per pixel).</text>
+  <text class="s" x="350" y="280">Here λ = 1.3, so the filter blends:</text>
+  <text class="m" x="360" y="304">0.7 × bilinear(L1)</text>
+  <text class="m" x="360" y="322">+ 0.3 × bilinear(L2)</text>
+  <text class="s" x="350" y="348">2 bilinear samples = 8 texel reads</text>
+  <rect class="fixed" x="350" y="360" width="14" height="14" rx="2"/>
+  <text class="s" x="370" y="371">levels read for this sample</text>
+  <rect class="io" x="672" y="92" width="22" height="22" rx="2"/>
+  <text class="s" x="683" y="130" text-anchor="middle">1 pixel</text>
+  <polyline class="wire" points="698,103 722,118" marker-end="url(#arr)"/>
+  <ellipse class="fixed" cx="815" cy="150" rx="100" ry="24" transform="rotate(-18 815 150)"/>
+  <circle class="dot" cx="743.7" cy="173.2" r="4.5"/>
+  <circle class="dot" cx="791.2" cy="157.7" r="4.5"/>
+  <circle class="dot" cx="838.8" cy="142.3" r="4.5"/>
+  <circle class="dot" cx="886.3" cy="126.8" r="4.5"/>
+  <text class="s" x="815" y="214" text-anchor="middle">its footprint in texture space</text>
+  <text class="s" x="665" y="250">At a grazing angle one pixel covers a long,</text>
+  <text class="s" x="665" y="266">thin area of the texture. Choosing λ from the</text>
+  <text class="s" x="665" y="282">long axis would blur; anisotropic filtering</text>
+  <text class="s" x="665" y="298">picks λ from the short axis and takes several</text>
+  <text class="s" x="665" y="314">probes along the long one.</text>
+  <text class="s" x="665" y="342">Ratio 4:1 here: 4 trilinear probes</text>
+  <text class="s" x="665" y="358">= 32 texel reads for one pixel.</text>
+</svg>

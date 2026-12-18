@@ -42,8 +42,7 @@
   <rect class="compute" x="346" y="312" width="28" height="28" rx="0"/>
   <text class="s" x="360" y="330" text-anchor="middle">T</text>
   <rect class="die" x="520" y="112" width="180" height="140" rx="8"/>
-  <text class="t" x="610" y="134" text-anchor="middle">Shared memory</text>
-  <text class="s" x="610" y="152" text-anchor="middle">(2 x T x T floats)</text>
+  <text class="t" x="532" y="136">Shared memory</text>
   <rect class="memory" x="540" y="170" width="56" height="56" rx="3"/>
   <text class="s" x="568" y="202" text-anchor="middle">A tile</text>
   <rect class="memory" x="624" y="170" width="56" height="56" rx="3"/>

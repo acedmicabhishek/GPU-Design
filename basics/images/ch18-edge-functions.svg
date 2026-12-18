@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="Edge functions decide which pixel centers a small triangle covers">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="469" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="480" y="30" text-anchor="middle">Which pixels does the triangle cover? Edge functions at pixel centers</text>
+  <text class="s" x="112" y="62" text-anchor="middle">0</text>
+  <text class="s" x="156" y="62" text-anchor="middle">1</text>
+  <text class="s" x="200" y="62" text-anchor="middle">2</text>
+  <text class="s" x="244" y="62" text-anchor="middle">3</text>
+  <text class="s" x="288" y="62" text-anchor="middle">4</text>
+  <text class="s" x="332" y="62" text-anchor="middle">5</text>
+  <text class="s" x="376" y="62" text-anchor="middle">6</text>
+  <text class="s" x="420" y="62" text-anchor="middle">7</text>
+  <text class="s" x="80" y="96" text-anchor="end">0</text>
+  <text class="s" x="80" y="140" text-anchor="end">1</text>
+  <text class="s" x="80" y="184" text-anchor="end">2</text>
+  <text class="s" x="80" y="228" text-anchor="end">3</text>
+  <text class="s" x="80" y="272" text-anchor="end">4</text>
+  <text class="s" x="80" y="316" text-anchor="end">5</text>
+  <text class="s" x="80" y="360" text-anchor="end">6</text>
+  <text class="s" x="266" y="46" text-anchor="middle">x (pixel column)</text>
+  <text class="s" x="60" y="224" text-anchor="end">y</text>
+  <rect class="bg" x="90" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="134" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="178" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="222" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="266" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="310" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="354" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="70" width="44" height="44" rx="0"/>
+  <rect class="bg" x="90" y="114" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="114" width="44" height="44" rx="0"/>
+  <rect class="bg" x="90" y="158" width="44" height="44" rx="0"/>
+  <rect class="bg" x="134" y="158" width="44" height="44" rx="0"/>
+  <rect class="bg" x="354" y="158" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="158" width="44" height="44" rx="0"/>
+  <rect class="bg" x="90" y="202" width="44" height="44" rx="0"/>
+  <rect class="bg" x="134" y="202" width="44" height="44" rx="0"/>
+  <rect class="bg" x="310" y="202" width="44" height="44" rx="0"/>
+  <rect class="bg" x="354" y="202" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="202" width="44" height="44" rx="0"/>
+  <rect class="bg" x="90" y="246" width="44" height="44" rx="0"/>
+  <rect class="bg" x="134" y="246" width="44" height="44" rx="0"/>
+  <rect class="bg" x="266" y="246" width="44" height="44" rx="0"/>
+  <rect class="bg" x="310" y="246" width="44" height="44" rx="0"/>
+  <rect class="bg" x="354" y="246" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="246" width="44" height="44" rx="0"/>
+  <rect class="bg" x="90" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="134" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="178" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="222" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="266" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="310" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="354" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="290" width="44" height="44" rx="0"/>
+  <rect class="bg" x="90" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="134" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="178" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="222" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="266" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="310" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="354" y="334" width="44" height="44" rx="0"/>
+  <rect class="bg" x="398" y="334" width="44" height="44" rx="0"/>
+  <rect class="compute" x="134" y="114" width="44" height="44" rx="0"/>
+  <rect class="compute" x="178" y="114" width="44" height="44" rx="0"/>
+  <rect class="compute" x="222" y="114" width="44" height="44" rx="0"/>
+  <rect class="compute" x="266" y="114" width="44" height="44" rx="0"/>
+  <rect class="compute" x="310" y="114" width="44" height="44" rx="0"/>
+  <rect class="compute" x="354" y="114" width="44" height="44" rx="0"/>
+  <rect class="compute" x="178" y="158" width="44" height="44" rx="0"/>
+  <rect class="compute" x="222" y="158" width="44" height="44" rx="0"/>
+  <rect class="compute" x="266" y="158" width="44" height="44" rx="0"/>
+  <rect class="compute" x="310" y="158" width="44" height="44" rx="0"/>
+  <rect class="compute" x="178" y="202" width="44" height="44" rx="0"/>
+  <rect class="compute" x="222" y="202" width="44" height="44" rx="0"/>
+  <rect class="compute" x="266" y="202" width="44" height="44" rx="0"/>
+  <rect class="compute" x="178" y="246" width="44" height="44" rx="0"/>
+  <rect class="compute" x="222" y="246" width="44" height="44" rx="0"/>
+  <text class="h" x="112" y="97" text-anchor="middle">V0</text>
+  <circle class="wire" cx="156" cy="92" r="3"/>
+  <circle class="wire" cx="200" cy="92" r="3"/>
+  <circle class="wire" cx="244" cy="92" r="3"/>
+  <circle class="wire" cx="288" cy="92" r="3"/>
+  <circle class="wire" cx="332" cy="92" r="3"/>
+  <circle class="wire" cx="376" cy="92" r="3"/>
+  <text class="h" x="420" y="97" text-anchor="middle">V1</text>
+  <circle class="wire" cx="112" cy="136" r="3"/>
+  <circle class="dot" cx="156" cy="136" r="3.5"/>
+  <circle class="dot" cx="200" cy="136" r="3.5"/>
+  <circle class="dot" cx="244" cy="136" r="3.5"/>
+  <circle class="dot" cx="288" cy="136" r="3.5"/>
+  <circle class="dot" cx="332" cy="136" r="3.5"/>
+  <circle class="dot" cx="376" cy="136" r="3.5"/>
+  <circle class="wire" cx="420" cy="136" r="3"/>
+  <circle class="wire" cx="112" cy="180" r="3"/>
+  <circle class="wire" cx="156" cy="180" r="3"/>
+  <circle class="dot" cx="200" cy="180" r="3.5"/>
+  <circle class="dot" cx="244" cy="180" r="3.5"/>
+  <circle class="dot" cx="288" cy="180" r="3.5"/>
+  <circle class="dot" cx="332" cy="180" r="3.5"/>
+  <circle class="wire" cx="376" cy="180" r="3"/>
+  <circle class="wire" cx="420" cy="180" r="3"/>
+  <circle class="wire" cx="112" cy="224" r="3"/>
+  <circle class="wire" cx="156" cy="224" r="3"/>
+  <circle class="dot" cx="200" cy="224" r="3.5"/>
+  <circle class="dot" cx="244" cy="224" r="3.5"/>
+  <circle class="dot" cx="288" cy="224" r="3.5"/>
+  <circle class="wire" cx="332" cy="224" r="3"/>
+  <circle class="wire" cx="376" cy="224" r="3"/>
+  <circle class="wire" cx="420" cy="224" r="3"/>
+  <circle class="wire" cx="112" cy="268" r="3"/>
+  <circle class="wire" cx="156" cy="268" r="3"/>
+  <circle class="dot" cx="200" cy="268" r="3.5"/>
+  <circle class="dot" cx="244" cy="268" r="3.5"/>
+  <circle class="wire" cx="288" cy="268" r="3"/>
+  <circle class="wire" cx="332" cy="268" r="3"/>
+  <circle class="wire" cx="376" cy="268" r="3"/>
+  <circle class="wire" cx="420" cy="268" r="3"/>
+  <circle class="wire" cx="112" cy="312" r="3"/>
+  <circle class="wire" cx="156" cy="312" r="3"/>
+  <circle class="wire" cx="200" cy="312" r="3"/>
+  <circle class="wire" cx="244" cy="312" r="3"/>
+  <circle class="wire" cx="288" cy="312" r="3"/>
+  <circle class="wire" cx="332" cy="312" r="3"/>
+  <circle class="wire" cx="376" cy="312" r="3"/>
+  <circle class="wire" cx="420" cy="312" r="3"/>
+  <circle class="wire" cx="112" cy="356" r="3"/>
+  <circle class="wire" cx="156" cy="356" r="3"/>
+  <text class="h" x="200" y="361" text-anchor="middle">V2</text>
+  <circle class="wire" cx="244" cy="356" r="3"/>
+  <circle class="wire" cx="288" cy="356" r="3"/>
+  <circle class="wire" cx="332" cy="356" r="3"/>
+  <circle class="wire" cx="376" cy="356" r="3"/>
+  <circle class="wire" cx="420" cy="356" r="3"/>
+  <polygon class="wire" points="134,114 398,114 222,334"/>
+  <circle class="dot" cx="134" cy="114" r="5"/>
+  <circle class="dot" cx="398" cy="114" r="5"/>
+  <circle class="dot" cx="222" cy="334" r="5"/>
+  <text class="t" x="470" y="82">Vertices (pixel units, y down): V0 = (1, 1), V1 = (7, 1), V2 = (3, 6)</text>
+  <text class="h" x="470" y="112">Edge functions, E = A·x + B·y + C:</text>
+  <text class="m" x="480" y="136">E01(x, y) =  0·x + 6·y −  6</text>
+  <text class="m" x="480" y="156">E12(x, y) = −5·x − 4·y + 39</text>
+  <text class="m" x="480" y="176">E20(x, y) =  5·x − 2·y −  3</text>
+  <text class="s" x="470" y="198">A pixel is covered if all three are ≥ 0 at its center (x + 0.5, y + 0.5).</text>
+  <text class="h" x="470" y="230">Two pixels checked by hand:</text>
+  <text class="m" x="480" y="254">(3, 3): E01 = 15.0  E12 =  7.5  E20 =  7.5</text>
+  <text class="m" x="538" y="272">all ≥ 0, so covered</text>
+  <text class="m" x="480" y="296">(5, 3): E01 = 15.0  E12 = −2.5  E20 = 17.5</text>
+  <text class="m" x="538" y="314">E12 &lt; 0, so not covered</text>
+  <text class="h" x="470" y="346">Stepping to the next pixel adds a constant:</text>
+  <text class="m" x="480" y="370">one pixel right (x + 1): add A =  0, −5, +5</text>
+  <text class="m" x="480" y="390">one pixel down  (y + 1): add B = +6, −4, −2</text>
+  <text class="s" x="470" y="414">Check: E01 + E12 + E20 = 30 at every point, twice the triangle's area (15).</text>
+  <rect class="compute" x="90" y="404" width="16" height="16" rx="3"/>
+  <text class="t" x="114" y="417">covered pixel</text>
+  <circle class="dot" cx="98" cy="442" r="4"/>
+  <text class="t" x="114" y="446">center inside</text>
+  <circle class="wire" cx="250" cy="442" r="3"/>
+  <text class="t" x="264" y="446">center outside</text>
+</svg>

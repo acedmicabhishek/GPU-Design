@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" width="940" height="380" role="img" aria-label="Multisample anti-aliasing: coverage per sample, shading once per pixel, then a resolve">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="379" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="150" y="40" text-anchor="middle">1. Coverage: 4 samples</text>
+  <text class="h" x="470" y="40" text-anchor="middle">2. Shade once, store per sample</text>
+  <text class="h" x="790" y="40" text-anchor="middle">3. Resolve: average</text>
+  <rect class="bg" x="50" y="64" width="200" height="200" rx="0"/>
+  <polygon class="compute" points="168.8,64 250,64 250,264 107.9,264"/>
+  <rect class="wire" x="50" y="64" width="200" height="200" rx="0"/>
+  <text class="s" x="215" y="100" text-anchor="middle">triangle</text>
+  <circle class="wire" cx="125" cy="89" r="4.5"/>
+  <text class="s" x="134" y="93">S0</text>
+  <circle class="dot" cx="225" cy="139" r="5"/>
+  <text class="s" x="234" y="143">S1</text>
+  <circle class="wire" cx="75" cy="189" r="4.5"/>
+  <text class="s" x="84" y="193">S2</text>
+  <circle class="dot" cx="175" cy="239" r="5"/>
+  <text class="s" x="184" y="243">S3</text>
+  <polyline class="wire" points="143,164 157,164"/>
+  <polyline class="wire" points="150,157 150,171"/>
+  <text class="s" x="150" y="290" text-anchor="middle">+ = pixel center, where the shader runs</text>
+  <text class="s" x="150" y="306" text-anchor="middle">filled dots = samples the triangle covers</text>
+  <text class="m" x="150" y="322" text-anchor="middle">coverage mask (S3..S0) = 1010</text>
+  <polyline class="wire" points="262,164 300,164" marker-end="url(#arr)"/>
+  <text class="s" x="352" y="126" text-anchor="end">color</text>
+  <text class="s" x="352" y="166" text-anchor="end">depth</text>
+  <text class="s" x="392" y="92" text-anchor="middle">S0</text>
+  <rect class="io" x="360" y="100" width="64" height="40" rx="0"/>
+  <text class="t" x="392" y="124.6" text-anchor="middle">old</text>
+  <rect class="io" x="360" y="140" width="64" height="40" rx="0"/>
+  <text class="t" x="392" y="164.6" text-anchor="middle">old</text>
+  <text class="s" x="456" y="92" text-anchor="middle">S1</text>
+  <rect class="compute" x="424" y="100" width="64" height="40" rx="0"/>
+  <text class="t" x="456" y="124.6" text-anchor="middle">C</text>
+  <rect class="compute" x="424" y="140" width="64" height="40" rx="0"/>
+  <text class="t" x="456" y="164.6" text-anchor="middle">z</text>
+  <text class="s" x="520" y="92" text-anchor="middle">S2</text>
+  <rect class="io" x="488" y="100" width="64" height="40" rx="0"/>
+  <text class="t" x="520" y="124.6" text-anchor="middle">old</text>
+  <rect class="io" x="488" y="140" width="64" height="40" rx="0"/>
+  <text class="t" x="520" y="164.6" text-anchor="middle">old</text>
+  <text class="s" x="584" y="92" text-anchor="middle">S3</text>
+  <rect class="compute" x="552" y="100" width="64" height="40" rx="0"/>
+  <text class="t" x="584" y="124.6" text-anchor="middle">C</text>
+  <rect class="compute" x="552" y="140" width="64" height="40" rx="0"/>
+  <text class="t" x="584" y="164.6" text-anchor="middle">z</text>
+  <text class="s" x="330" y="220">The fragment shader runs once and returns</text>
+  <text class="s" x="330" y="236">color C. The ROP writes C only to the</text>
+  <text class="s" x="330" y="252">covered samples, and depth-tests each sample</text>
+  <text class="s" x="330" y="268">with its own interpolated z.</text>
+  <text class="s" x="330" y="300">Cost: 1 shader run, but 4× the color and</text>
+  <text class="s" x="330" y="316">depth storage and ROP bandwidth.</text>
+  <polyline class="wire" points="626,164 686,164" marker-end="url(#arr)"/>
+  <rect class="compute" x="720" y="114" width="100" height="100" rx="0"/>
+  <text class="t" x="770" y="160" text-anchor="middle">½ C +</text>
+  <text class="t" x="770" y="178" text-anchor="middle">½ old</text>
+  <text class="m" x="790" y="248" text-anchor="middle">(old + C + old + C) / 4</text>
+  <text class="s" x="790" y="276" text-anchor="middle">Edge pixels get in-between colors,</text>
+  <text class="s" x="790" y="292" text-anchor="middle">so jagged edges look smooth.</text>
+  <text class="s" x="790" y="324" text-anchor="middle">1920×1080, RGBA8 + 32-bit depth:</text>
+  <text class="s" x="790" y="340" text-anchor="middle">4× MSAA needs 66 MB instead of 16.6 MB</text>
+</svg>

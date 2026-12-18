@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="Ember coalescer example: eight lanes reading from 0x1030 upward split into two 64-byte lines and two requests">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="399" rx="12"/>
+  <text class="title" x="460" y="28" text-anchor="middle">Ember's coalescer: group 8 lane addresses by 64 B line</text>
+  <text class="s" x="460" y="48" text-anchor="middle">Example: LDW where lane i reads address 0x1030 + 4i (unit stride, but the warp's 32 bytes straddle a 64 B line boundary)</text>
+  <text class="t" x="160" y="95" text-anchor="end">lane</text>
+  <text class="t" x="160" y="129" text-anchor="end">address</text>
+  <text class="t" x="160" y="163" text-anchor="end">line base</text>
+  <text class="t" x="160" y="197" text-anchor="end">word in line</text>
+  <rect class="compute" x="174" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="214" y="95" text-anchor="middle">lane 0</text>
+  <rect class="bg" x="170" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="214" y="129" text-anchor="middle">0x1030</text>
+  <rect class="memory" x="170" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="214" y="163" text-anchor="middle">0x1000</text>
+  <rect class="bg" x="170" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="214" y="197" text-anchor="middle">12</text>
+  <rect class="compute" x="262" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="302" y="95" text-anchor="middle">lane 1</text>
+  <rect class="bg" x="258" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="302" y="129" text-anchor="middle">0x1034</text>
+  <rect class="memory" x="258" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="302" y="163" text-anchor="middle">0x1000</text>
+  <rect class="bg" x="258" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="302" y="197" text-anchor="middle">13</text>
+  <rect class="compute" x="350" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="390" y="95" text-anchor="middle">lane 2</text>
+  <rect class="bg" x="346" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="390" y="129" text-anchor="middle">0x1038</text>
+  <rect class="memory" x="346" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="390" y="163" text-anchor="middle">0x1000</text>
+  <rect class="bg" x="346" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="390" y="197" text-anchor="middle">14</text>
+  <rect class="compute" x="438" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="478" y="95" text-anchor="middle">lane 3</text>
+  <rect class="bg" x="434" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="478" y="129" text-anchor="middle">0x103C</text>
+  <rect class="memory" x="434" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="478" y="163" text-anchor="middle">0x1000</text>
+  <rect class="bg" x="434" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="478" y="197" text-anchor="middle">15</text>
+  <rect class="compute" x="526" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="566" y="95" text-anchor="middle">lane 4</text>
+  <rect class="bg" x="522" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="566" y="129" text-anchor="middle">0x1040</text>
+  <rect class="fixed" x="522" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="566" y="163" text-anchor="middle">0x1040</text>
+  <rect class="bg" x="522" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="566" y="197" text-anchor="middle">0</text>
+  <rect class="compute" x="614" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="654" y="95" text-anchor="middle">lane 5</text>
+  <rect class="bg" x="610" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="654" y="129" text-anchor="middle">0x1044</text>
+  <rect class="fixed" x="610" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="654" y="163" text-anchor="middle">0x1040</text>
+  <rect class="bg" x="610" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="654" y="197" text-anchor="middle">1</text>
+  <rect class="compute" x="702" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="742" y="95" text-anchor="middle">lane 6</text>
+  <rect class="bg" x="698" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="742" y="129" text-anchor="middle">0x1048</text>
+  <rect class="fixed" x="698" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="742" y="163" text-anchor="middle">0x1040</text>
+  <rect class="bg" x="698" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="742" y="197" text-anchor="middle">2</text>
+  <rect class="compute" x="790" y="76" width="80" height="28" rx="4"/>
+  <text class="t" x="830" y="95" text-anchor="middle">lane 7</text>
+  <rect class="bg" x="786" y="110" width="88" height="28" rx="0"/>
+  <text class="m" x="830" y="129" text-anchor="middle">0x104C</text>
+  <rect class="fixed" x="786" y="144" width="88" height="28" rx="0"/>
+  <text class="m" x="830" y="163" text-anchor="middle">0x1040</text>
+  <rect class="bg" x="786" y="178" width="88" height="28" rx="0"/>
+  <text class="t" x="830" y="197" text-anchor="middle">3</text>
+  <path class="wire" d="M176,214 V222 H516 V214"/>
+  <text class="t" x="346" y="242" text-anchor="middle">request 1: line 0x1000, words 12-15</text>
+  <path class="wire" d="M528,214 V222 H868 V214"/>
+  <text class="t" x="698" y="242" text-anchor="middle">request 2: line 0x1040, words 0-3</text>
+  <text class="h" x="40" y="280">The loop (pending mask written lane 7 ... lane 0):</text>
+  <text class="t" x="40" y="304">Pass 1: pending = 11111111. Leader = lane 0 (lowest pending), line 0x1000. Lanes 0-3 match. Send request 1; pending = 11110000.</text>
+  <text class="t" x="40" y="326">Pass 2: leader = lane 4, line 0x1040. Lanes 4-7 match. Send request 2; pending = 00000000, so the instruction is done.</text>
+  <text class="s" x="40" y="356">Each pass compares addr[31:6] of all 8 lanes with the leader's: 8 comparators of 26 bits each.</text>
+  <text class="s" x="40" y="376">Same 8 lanes with base 0x1000 (aligned): 1 request. Stride of 16 words (64 B): 8 requests. All lanes on one address: 1 request.</text>
+</svg>

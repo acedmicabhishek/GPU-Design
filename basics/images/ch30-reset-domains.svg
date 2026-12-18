@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" role="img" aria-label="Ember reset tree: a two-flop reset synchronizer produces rst_sync_n; SOFT_RESET adds a second domain gpu_rst_n; waveform shows asynchronous assertion and synchronous release">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="489" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="26" text-anchor="middle">Resets: assert at any time, release on a clock edge</text>
+  <rect class="control" x="100" y="104" width="76" height="52" rx="6"/>
+  <text class="s" x="138.0" y="126.4" text-anchor="middle">flop</text>
+  <text class="s" x="138.0" y="140.4" text-anchor="middle">rst_pipe[0]</text>
+  <rect class="control" x="206" y="104" width="76" height="52" rx="6"/>
+  <text class="s" x="244.0" y="126.4" text-anchor="middle">flop</text>
+  <text class="s" x="244.0" y="140.4" text-anchor="middle">rst_pipe[1]</text>
+  <path class="wire" d="M64,130 L99,130" marker-end="url(#arrow)"/>
+  <text class="s" x="58" y="134" text-anchor="end">1'b1</text>
+  <path class="wire" d="M176,130 L205,130" marker-end="url(#arrow)"/>
+  <path class="wire" d="M20,190 L244,190"/>
+  <path class="wire" d="M138,190 L138,157" marker-end="url(#arrow)"/>
+  <path class="wire" d="M244,190 L244,157" marker-end="url(#arrow)"/>
+  <text class="m" x="24" y="182">rst_n</text>
+  <text class="s" x="24" y="206">async clear</text>
+  <text class="s" x="288" y="122">rst_sync_n</text>
+  <path class="wire" d="M282,130 L352,130"/>
+  <path class="wire" d="M352,130 L352,84 L529,84" marker-end="url(#arrow)"/>
+  <path class="wire" d="M352,130 L352,185 L379,185" marker-end="url(#arrow)"/>
+  <rect class="die" x="520" y="50" width="370" height="68" rx="8"/>
+  <rect class="io" x="530" y="64" width="170" height="40" rx="6"/>
+  <text class="t" x="615.0" y="87.8" text-anchor="middle">ember_host_if</text>
+  <rect class="io" x="710" y="64" width="170" height="40" rx="6"/>
+  <text class="t" x="795.0" y="87.8" text-anchor="middle">ember_mem_ctrl_wrapper</text>
+  <text class="s" x="890" y="132" text-anchor="end">rst_sync_n domain: board reset only</text>
+  <rect class="control" x="380" y="165" width="50" height="40" rx="6"/>
+  <text class="s" x="405.0" y="188.4" text-anchor="middle">AND</text>
+  <path class="wire" stroke-dasharray="5 4" d="M560,104 L560,140 L405,140 L405,164" marker-end="url(#arrow)"/>
+  <text class="s" x="412" y="156">NOT soft_reset</text>
+  <path class="wire" d="M430,185 L459,185" marker-end="url(#arrow)"/>
+  <rect class="control" x="460" y="160" width="76" height="50" rx="6"/>
+  <text class="s" x="498.0" y="181.4" text-anchor="middle">flop</text>
+  <text class="s" x="498.0" y="195.4" text-anchor="middle">gpu_rst_n</text>
+  <path class="wire" d="M536,185 L569,185" marker-end="url(#arrow)"/>
+  <rect class="die" x="570" y="150" width="320" height="70" rx="8"/>
+  <rect class="control" x="578" y="164" width="72" height="42" rx="6"/>
+  <text class="s" x="614.0" y="188.4" text-anchor="middle">dispatcher</text>
+  <rect class="compute" x="656" y="164" width="72" height="42" rx="6"/>
+  <text class="s" x="692.0" y="188.4" text-anchor="middle">cores</text>
+  <rect class="control" x="734" y="164" width="72" height="42" rx="6"/>
+  <text class="s" x="770.0" y="188.4" text-anchor="middle">arbiter</text>
+  <rect class="fixed" x="812" y="164" width="72" height="42" rx="6"/>
+  <text class="s" x="848.0" y="188.4" text-anchor="middle">atomic unit</text>
+  <text class="s" x="890" y="236" text-anchor="end">gpu_rst_n domain: board reset or SOFT_RESET</text>
+  <text class="m" x="140" y="283" text-anchor="end">clk</text>
+  <text class="m" x="140" y="313" text-anchor="end">rst_n</text>
+  <text class="m" x="140" y="343" text-anchor="end">rst_pipe[0]</text>
+  <text class="m" x="140" y="373" text-anchor="end">rst_sync_n</text>
+  <text class="m" x="140" y="403" text-anchor="end">soft_reset</text>
+  <text class="m" x="140" y="433" text-anchor="end">gpu_rst_n</text>
+  <path class="wire" d="M150,270 L180,270 L180,286 L210,286 L210,270 L240,270 L240,286 L270,286 L270,270 L300,270 L300,286 L330,286 L330,270 L360,270 L360,286 L390,286 L390,270 L420,270 L420,286 L450,286 L450,270 L480,270 L480,286 L510,286 L510,270 L540,270 L540,286 L570,286 L570,270 L600,270 L600,286 L630,286 L630,270 L660,270 L660,286 L690,286 L690,270 L720,270 L720,286 L750,286 L750,270 L780,270 L780,286 L810,286 L810,270 L840,270 L840,286 L870,286"/>
+  <path class="wire" d="M150,300 L250,300 L250,316 L470,316 L470,300 L870,300"/>
+  <path class="wire" d="M150,330 L250,330 L250,346 L510,346 L510,330 L870,330"/>
+  <path class="wire" d="M150,360 L250,360 L250,376 L570,376 L570,360 L870,360"/>
+  <path class="wire" d="M150,406 L690,406 L690,390 L750,390 L750,406 L870,406"/>
+  <path class="wire" d="M150,420 L270,420 L270,436 L630,436 L630,420 L750,420 L750,436 L810,436 L810,420 L870,420"/>
+  <path class="die" d="M250,258 L250,438"/>
+  <path class="die" d="M570,258 L570,438"/>
+  <text class="s" x="256" y="254">rst_n falls: synchronizer output follows at once</text>
+  <text class="s" x="576" y="254">released two edges after rst_n rises</text>
+  <text class="s" x="450" y="466" text-anchor="middle">gpu_rst_n is one more flop: it follows rst_sync_n one edge later, and a one-cycle SOFT_RESET pulse also drives it low.</text>
+</svg>

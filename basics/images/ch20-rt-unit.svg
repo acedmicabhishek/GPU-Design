@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" role="img" aria-label="Ray tracing shaders on the compute unit cooperating with a fixed-function traversal and intersection unit">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="419" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="30" text-anchor="middle">Ray tracing: shaders and a traversal unit take turns</text>
+  <rect class="die" x="20" y="50" width="310" height="320" rx="6"/>
+  <text class="h" x="175" y="70" text-anchor="middle">Compute unit (SIMT shader cores)</text>
+  <rect class="compute" x="40" y="82" width="270" height="56" rx="6"/>
+  <text class="t" x="175" y="107.1" text-anchor="middle">Ray generation shader</text>
+  <text class="s" x="175" y="122.7" text-anchor="middle">one thread per pixel: build a ray, trace it</text>
+  <rect class="compute" x="40" y="188" width="270" height="56" rx="6"/>
+  <text class="t" x="175" y="213.1" text-anchor="middle">Any-hit / intersection shaders</text>
+  <text class="s" x="175" y="228.7" text-anchor="middle">optional: alpha test, custom shapes</text>
+  <rect class="compute" x="40" y="294" width="270" height="56" rx="6"/>
+  <text class="t" x="175" y="319.1" text-anchor="middle">Closest-hit or miss shader</text>
+  <text class="s" x="175" y="334.7" text-anchor="middle">shade the result; may trace more rays</text>
+  <rect class="die" x="500" y="50" width="420" height="255" rx="6"/>
+  <text class="h" x="710" y="70" text-anchor="middle">Ray tracing unit (fixed function)</text>
+  <rect class="control" x="520" y="82" width="380" height="64" rx="6"/>
+  <text class="t" x="710" y="103.6" text-anchor="middle">Traversal control</text>
+  <text class="s" x="710" y="119.2" text-anchor="middle">stack of nodes to visit: pop a node, test it,</text>
+  <text class="s" x="710" y="134.2" text-anchor="middle">push the children the ray hits, nearest first</text>
+  <rect class="fixed" x="520" y="180" width="180" height="50" rx="6"/>
+  <text class="t" x="610" y="202.1" text-anchor="middle">Ray-box tests</text>
+  <text class="s" x="610" y="217.7" text-anchor="middle">all children of a node</text>
+  <rect class="fixed" x="720" y="180" width="180" height="50" rx="6"/>
+  <text class="t" x="810" y="202.1" text-anchor="middle">Ray-triangle tests</text>
+  <text class="s" x="810" y="217.7" text-anchor="middle">watertight, FP32</text>
+  <rect class="memory" x="520" y="256" width="380" height="36" rx="6"/>
+  <text class="t" x="710" y="278.6" text-anchor="middle">BVH node cache</text>
+  <rect class="io" x="500" y="334" width="420" height="40" rx="6"/>
+  <text class="t" x="710" y="358.6" text-anchor="middle">L2 cache and DRAM: the BVH and scene data</text>
+  <polyline class="wire" points="310,100 519,100" marker-end="url(#arr)"/>
+  <text class="s" x="415" y="92" text-anchor="middle">trace(ray)</text>
+  <polyline class="wire" points="519,118 440,118 440,216 311,216" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text class="s" x="375" y="194" text-anchor="middle">candidate hit:</text>
+  <text class="s" x="375" y="208" text-anchor="middle">accept it?</text>
+  <polyline class="wire" points="519,136 470,136 470,322 311,322" marker-end="url(#arr)"/>
+  <text class="s" x="390" y="314" text-anchor="middle">closest hit or miss</text>
+  <polyline class="wire" points="610,146 610,179" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <polyline class="wire" points="810,146 810,179" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <polyline class="wire" points="610,256 610,231" marker-end="url(#arr)"/>
+  <polyline class="wire" points="810,256 810,231" marker-end="url(#arr)"/>
+  <polyline class="wire" points="710,292 710,333" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <rect class="compute" x="170" y="390" width="16" height="16" rx="3"/>
+  <text class="t" x="194" y="403">Shaders</text>
+  <rect class="control" x="271" y="390" width="16" height="16" rx="3"/>
+  <text class="t" x="295" y="403">Traversal control</text>
+  <rect class="fixed" x="442" y="390" width="16" height="16" rx="3"/>
+  <text class="t" x="466" y="403">Intersection tests</text>
+  <rect class="memory" x="620" y="390" width="16" height="16" rx="3"/>
+  <text class="t" x="644" y="403">Cache</text>
+</svg>

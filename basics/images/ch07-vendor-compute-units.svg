@@ -36,7 +36,7 @@
   <rect class="compute" x="38" y="182" width="88" height="26" rx="6"/>
   <text class="t" x="82" y="199.5" text-anchor="middle">FP32/INT32</text>
   <rect class="compute" x="38" y="213" width="88" height="26" rx="6"/>
-  <text class="t" x="82" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <text class="t" x="82" y="230.5" text-anchor="middle">Tensor core</text>
   <rect class="compute" x="38" y="244" width="88" height="26" rx="6"/>
   <text class="t" x="82" y="261.5" text-anchor="middle">LD/ST, SFU</text>
   <rect class="die" x="141" y="114" width="96" height="162" rx="4"/>
@@ -47,7 +47,7 @@
   <rect class="compute" x="145" y="182" width="88" height="26" rx="6"/>
   <text class="t" x="189" y="199.5" text-anchor="middle">FP32/INT32</text>
   <rect class="compute" x="145" y="213" width="88" height="26" rx="6"/>
-  <text class="t" x="189" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <text class="t" x="189" y="230.5" text-anchor="middle">Tensor core</text>
   <rect class="compute" x="145" y="244" width="88" height="26" rx="6"/>
   <text class="t" x="189" y="261.5" text-anchor="middle">LD/ST, SFU</text>
   <rect class="die" x="248" y="114" width="96" height="162" rx="4"/>
@@ -58,7 +58,7 @@
   <rect class="compute" x="252" y="182" width="88" height="26" rx="6"/>
   <text class="t" x="296" y="199.5" text-anchor="middle">FP32/INT32</text>
   <rect class="compute" x="252" y="213" width="88" height="26" rx="6"/>
-  <text class="t" x="296" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <text class="t" x="296" y="230.5" text-anchor="middle">Tensor core</text>
   <rect class="compute" x="252" y="244" width="88" height="26" rx="6"/>
   <text class="t" x="296" y="261.5" text-anchor="middle">LD/ST, SFU</text>
   <rect class="die" x="355" y="114" width="96" height="162" rx="4"/>
@@ -69,7 +69,7 @@
   <rect class="compute" x="359" y="182" width="88" height="26" rx="6"/>
   <text class="t" x="403" y="199.5" text-anchor="middle">FP32/INT32</text>
   <rect class="compute" x="359" y="213" width="88" height="26" rx="6"/>
-  <text class="t" x="403" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <text class="t" x="403" y="230.5" text-anchor="middle">Tensor core</text>
   <rect class="compute" x="359" y="244" width="88" height="26" rx="6"/>
   <text class="t" x="403" y="261.5" text-anchor="middle">LD/ST, SFU</text>
   <rect class="memory" x="34" y="284" width="300" height="26" rx="6"/>

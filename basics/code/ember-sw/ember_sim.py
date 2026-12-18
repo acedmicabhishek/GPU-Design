@@ -22,7 +22,7 @@ Standard library only.
 import math
 import random
 import struct
-from collections import namedtuple
+from collections import Counter, namedtuple
 from fractions import Fraction
 
 MASK32 = 0xFFFFFFFF
@@ -317,15 +317,17 @@ def format_entry(e, disasm=None):
     return s
 
 
-def commit_key(e):
+def commit_key(e, check_stores=True):
     """The part of a trace entry that must match between two implementations
     (timing, core number and interleaving are allowed to differ)."""
-    return (e.pc, e.word, e.mask, e.rd, e.values, e.stores)
+    return (e.pc, e.word, e.mask, e.rd, e.values, e.stores if check_stores else ())
 
 
-def compare_traces(expected, actual):
+def compare_traces(expected, actual, check_stores=True):
     """Compare two commit traces warp by warp. Returns None if they match, or a
-    string describing the first mismatch."""
+    string describing the first mismatch. Pass check_stores=False when one side
+    (the RTL tracer of Chapter 32) does not record store data; compare final
+    memory contents instead."""
     def split(trace):
         streams = {}
         for e in trace:
@@ -335,13 +337,99 @@ def compare_traces(expected, actual):
     for key in sorted(set(exp) | set(act)):
         es, as_ = exp.get(key, []), act.get(key, [])
         for i, (x, y) in enumerate(zip(es, as_)):
-            if commit_key(x) != commit_key(y):
+            if commit_key(x, check_stores) != commit_key(y, check_stores):
                 return (f'wg{key[0]} warp{key[1]} instruction #{i}:\n'
                         f'  expected {format_entry(x)}\n  actual   {format_entry(y)}')
         if len(es) != len(as_):
             return (f'wg{key[0]} warp{key[1]}: expected {len(es)} instructions, '
                     f'got {len(as_)}')
     return None
+
+
+def read_rtl_trace(paths, words, code_addr=0x1000, offsets=None):
+    """Rebuild program-order commit traces from the files written by the RTL's
+    simulation-only tracer (Chapter 32), one file per core. Two kinds of line,
+    pc, mask and lane values in hex, everything else decimal:
+        I cycle wg warp pc mask we rd           a warp-instruction issued
+        W cycle wg warp rd mask v0 v1 ... v7    a register-file write
+    `words` and `code_addr` give the program, so that entries carry the
+    instruction word like the model's. Writes can arrive out of program order,
+    because a warp keeps issuing while an older load is in flight. Each write is
+    matched with the oldest unfinished instruction of its warp that writes the
+    same register (the scoreboard allows only one), and an instruction is
+    emitted once it and all older instructions of its warp are complete: the
+    retirement rule of a reorder buffer. offsets, if given, are byte positions
+    to start each file from (to read only what the latest kernel wrote)."""
+    code = {code_addr + 4 * i: w for i, w in enumerate(words)}
+    out = []
+    for core, path in enumerate(paths):
+        queues = {}                       # (wg, warp) -> [[entry, complete], ...]
+        with open(path) as fh:
+            if offsets:
+                fh.seek(offsets[core])
+            for n, line in enumerate(fh, 1):
+                f = line.split()
+                if not f:
+                    continue
+                try:
+                    kind = f[0]
+                    cycle, wg, warp = int(f[1]), int(f[2]), int(f[3])
+                    if kind == 'I':
+                        pc, mask, we, rd = int(f[4], 16), int(f[5], 16), int(f[6]), int(f[7])
+                    elif kind == 'W':
+                        rd, mask = int(f[4]), int(f[5], 16)
+                        lanes = [int(x, 16) for x in f[6:6 + WARP_SIZE]]
+                        if len(lanes) != WARP_SIZE:
+                            raise ValueError
+                    else:
+                        raise ValueError
+                except (ValueError, IndexError):
+                    raise ValueError(f'{path}:{n}: cannot parse {line.strip()!r} '
+                                     f'(X or Z values in the RTL?)') from None
+                q = queues.setdefault((wg, warp), [])
+                if kind == 'I':
+                    writes = bool(we) and rd != 0
+                    e = TraceEntry(cycle, core, wg, warp, pc, code.get(pc, 0), mask,
+                                   rd if writes else 0, None, ())
+                    q.append([e, not writes])
+                else:
+                    slot = next((s for s in q if not s[1] and s[0].rd == rd), None)
+                    if slot is None:
+                        raise ValueError(f'{path}:{n}: write to r{rd} by wg{wg} warp{warp} '
+                                         f'matches no issued instruction')
+                    slot[0] = slot[0]._replace(values=tuple(
+                        v if (mask >> l) & 1 else None for l, v in enumerate(lanes)))
+                    slot[1] = True
+                while q and q[0][1]:
+                    out.append(q.pop(0)[0])
+        for (wg, warp), q in queues.items():
+            if q:
+                raise ValueError(f'{path}: wg{wg} warp{warp} has {len(q)} instruction(s) '
+                                 f'without a register write, first at pc=0x{q[0][0].pc:x}')
+    return out
+
+
+def write_rtl_style_trace(trace, paths, seed=1):
+    """The inverse of read_rtl_trace, for testing it: write a model trace in the
+    RTL tracer's format, delaying each register write by a random latency (as
+    the FPU and LSU would) while keeping writes to one register in order."""
+    rng = random.Random(seed)
+    records = [[] for _ in paths]
+    last = {}
+    for e in trace:
+        rec = records[e.core]
+        we = int(e.values is not None)
+        rec.append((e.cycle, 0, f'I {e.cycle} {e.wg} {e.warp} {e.pc:08x} {e.mask:02x} {we} {e.rd}'))
+        if we:
+            key = (e.wg, e.warp, e.rd)
+            t = max(e.cycle + rng.choice([1, 1, 4, 4, 9, 40]), last.get(key, 0) + 1)
+            last[key] = t
+            lanes = ' '.join(f'{v:08x}' if v is not None else 'deadbeef' for v in e.values)
+            rec.append((t, 1, f'W {t} {e.wg} {e.warp} {e.rd} {e.mask:02x} {lanes}'))
+    for path, rec in zip(paths, records):
+        with open(path, 'w') as fh:
+            for _, _, text in sorted(rec, key=lambda r: (r[0], r[1])):
+                fh.write(text + '\n')
 
 
 # =============================================================================
@@ -399,6 +487,7 @@ class EmberSim:
         self.mem = {}                       # sparse global memory: word index -> u32
         self.trace = []
         self.stats = {}
+        self.cover = Counter()              # functional-coverage events (Chapter 32)
         self.fault = None                   # text describing the last error
         self._reset_regs()
 
@@ -473,6 +562,7 @@ class EmberSim:
         self.stats = {'warp_insts': 0, 'thread_insts': 0, 'global_requests': 0,
                       'shared_passes': 0, 'divergent_branches': 0, 'max_stack': 0,
                       'barriers': 0, 'atomics': 0}
+        self.cover = Counter()
         pc, nwg, wgs = self.regs[KERNEL_PC], self.regs[NUM_WG], self.regs[WG_SIZE]
         if wgs < 8 or wgs > 64 or wgs % 8 or nwg == 0 or pc & 3:
             self._set_error(ERR_BAD_LAUNCH,
@@ -546,6 +636,10 @@ class EmberSim:
         where = f'wg{wg.wgid} warp{w.slot} pc=0x{pc:x}'
         if op is None:
             raise GpuFault(ERR_ILLEGAL, f'{where}: illegal opcode 0x{opc:02x} (word 0x{word:08x})')
+        cov = self.cover
+        cov[('op', op)] += 1
+        if mask != FULL_MASK:
+            cov[('op-partial-mask', op)] += 1
 
         next_pc = (pc + 4) & MASK32
         result = None                       # per-lane values to write to rd
@@ -562,17 +656,22 @@ class EmberSim:
             off = sext16(imm16)
             addrs = {l: (R[l][rs1] + off) & MASK32 for l in lanes}
             self._check_aligned(addrs, where, op)
+            if op in ('LDW', 'STW'):
+                nlines = len({a // LINE_BYTES for a in addrs.values()})
+                st['global_requests'] += nlines
+                if mask == FULL_MASK:
+                    cov[('full-warp-lines', nlines)] += 1
             if op == 'LDW':
                 result = {l: self.read_word(a) for l, a in addrs.items()}
-                st['global_requests'] += len({a // LINE_BYTES for a in addrs.values()})
             elif op == 'STW':
                 for l, a in addrs.items():          # lane order: last lane wins a tie
                     self.write_word(a, R[l][rd])
                     stores.append(('g', a, R[l][rd]))
-                st['global_requests'] += len({a // LINE_BYTES for a in addrs.values()})
             else:
                 idx = {l: (a % SHARED_BYTES) >> 2 for l, a in addrs.items()}
-                st['shared_passes'] += self._bank_passes(idx.values())
+                passes = self._bank_passes(idx.values())
+                st['shared_passes'] += passes
+                cov[('bank-passes', passes)] += 1
                 if op == 'LDS':
                     result = {l: wg.shared[i] for l, i in idx.items()}
                 else:
@@ -609,6 +708,8 @@ class EmberSim:
                 if (R[l][rs1] == 0) == want_zero:
                     taken |= 1 << l
             not_taken = mask & ~taken
+            cov[('branch', op, 'not taken' if taken == 0 else
+                 'taken' if not_taken == 0 else 'divergent')] += 1
             if not_taken == 0:
                 next_pc = target                    # uniform taken
             elif taken == 0:
@@ -666,6 +767,7 @@ class EmberSim:
             raise GpuFault(ERR_STACK_OVERFLOW,
                            f'{where}: SIMT stack overflow (pushing entry {STACK_DEPTH + 1})')
         w.stack.append(entry)
+        self.cover[('stack-depth', len(w.stack))] += 1
         if len(w.stack) > self.stats['max_stack']:
             self.stats['max_stack'] = len(w.stack)
 

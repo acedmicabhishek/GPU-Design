@@ -105,7 +105,6 @@
   <text class="s" x="460" y="330" text-anchor="middle">Examples: multicore CPU programs, servers</text>
   <text class="h" x="760" y="76" text-anchor="middle">Pipeline parallelism</text>
   <text class="s" x="760" y="94" text-anchor="middle">stages work on different items at once</text>
-  <text class="s" x="690" y="124" text-anchor="end"></text>
   <text class="s" x="713" y="124" text-anchor="middle">t1</text>
   <text class="s" x="747" y="124" text-anchor="middle">t2</text>
   <text class="s" x="781" y="124" text-anchor="middle">t3</text>

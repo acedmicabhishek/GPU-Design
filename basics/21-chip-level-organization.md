@@ -100,7 +100,7 @@ A **topology** is the shape of the network: which nodes have direct links to whi
 
 ### 21.3.3 What GPUs actually do
 
-GPUs have a few dozen high-bandwidth endpoints at the top level and traffic that is close to all-to-all (any CU may touch any address, and addresses are spread over all slices on purpose). That favours crossbars. In practice large GPUs build a **hierarchy**: a small local crossbar or bus inside each cluster, and a large crossbar between clusters and L2 slices. Very large dies may split the L2 into two halves, each wired to the clusters nearest to it, with a link between the halves. NVIDIA's A100, for example, divides its L2 into two partitions, each serving the GPCs directly connected to it. The result is a non-uniform L2: a hit in the near half is faster than a hit in the far half.
+GPUs have a few dozen high-bandwidth endpoints at the top level and traffic that is close to all-to-all (any CU may touch any address, and addresses are spread over all slices on purpose). That favours crossbars. In practice large GPUs build a **hierarchy**: a small local crossbar or bus inside each cluster, and a large crossbar between clusters and L2 slices. Very large dies may split the L2 into two halves, each wired to the clusters nearest to it, with a link between the halves. NVIDIA's A100, for example, divides its L2 into two partitions, each caching data for the GPCs directly connected to it, with hardware coherence keeping the two partitions consistent. The result is a non-uniform L2: data in the near half is reached faster than data in the far half.
 
 Some numbers give a feel for the scale. Suppose a chip has 64 CUs at 2 GHz and each CU can accept 64 bytes per cycle from L2 (illustrative but typical in order of magnitude). The peak demand is
 
@@ -118,7 +118,7 @@ Three good things follow from slicing by address:
 
 1. **Bandwidth adds up.** 32 slices each serving 64 bytes per cycle give 2 KB per cycle in total.
 2. **Each slice sits in front of one memory channel.** If slice addresses are chosen to match channel addresses, an L2 miss goes straight down to the controller below it. No second network is needed between L2 and DRAM. Figure 21.1 shows two slices per memory controller.
-3. **No coherence between slices.** Every address has exactly one home slice, so there is never more than one L2 copy of a line. Slices never need to talk to each other to stay consistent. (Coherence between the many L1s is a separate story; see Chapter 12.)
+3. **No coherence between slices.** Every address has exactly one home slice, so there is never more than one L2 copy of a line. Slices never need to talk to each other to stay consistent. (Split-L2 designs such as the A100's, where both halves may cache a line, are the exception and need coherence between the halves. Coherence between the many L1s is a separate story; see Chapter 12.)
 
 ### 21.4.2 Picking the slice: interleaving and hashing
 
@@ -303,7 +303,7 @@ The balance argument from Section 21.7 applies directly. Ember's peak is 6.4 GFL
 6. Why do L2 slices not need a coherence protocol among themselves, when the L1 caches in different CUs do have a coherence problem?
    <details><summary>Answer</summary>
 
-   Every address maps to exactly one L2 slice, its home slice, so there is at most one L2 copy of any line. The L1s are private to each CU, and any number of them can hold copies of the same line, which is why L1 copies can become stale and need invalidation rules (Chapter 12).
+   In a sliced L2, every address maps to exactly one slice, its home slice, so there is at most one L2 copy of any line. The L1s are private to each CU, and any number of them can hold copies of the same line, which is why L1 copies can become stale and need invalidation rules (Chapter 12).
 
    </details>
 

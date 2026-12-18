@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550" role="img" aria-label="Tree reduction in shared memory: 16 values summed in four steps with a barrier between steps">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="549" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">Tree reduction in shared memory (workgroup of 16 threads = 2 warps)</text>
+  <text class="s" x="311.0" y="60" text-anchor="middle">warp 0 (tid 0-7)</text>
+  <text class="s" x="679.0" y="60" text-anchor="middle">warp 1 (tid 8-15)</text>
+  <line class="die" x1="130" y1="66" x2="492" y2="66"/>
+  <line class="die" x1="498" y1="66" x2="860" y2="66"/>
+  <text class="m" x="30" y="111">sh[tid] = x</text>
+  <rect class="compute" x="130" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="150.0" y="111" text-anchor="middle">1</text>
+  <rect class="compute" x="176" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="196.0" y="111" text-anchor="middle">2</text>
+  <rect class="compute" x="222" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="242.0" y="111" text-anchor="middle">3</text>
+  <rect class="compute" x="268" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="288.0" y="111" text-anchor="middle">4</text>
+  <rect class="compute" x="314" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="334.0" y="111" text-anchor="middle">5</text>
+  <rect class="compute" x="360" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="380.0" y="111" text-anchor="middle">6</text>
+  <rect class="compute" x="406" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="426.0" y="111" text-anchor="middle">7</text>
+  <rect class="compute" x="452" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="472.0" y="111" text-anchor="middle">8</text>
+  <rect class="compute" x="498" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="518.0" y="111" text-anchor="middle">9</text>
+  <rect class="compute" x="544" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="564.0" y="111" text-anchor="middle">10</text>
+  <rect class="compute" x="590" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="610.0" y="111" text-anchor="middle">11</text>
+  <rect class="compute" x="636" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="656.0" y="111" text-anchor="middle">12</text>
+  <rect class="compute" x="682" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="702.0" y="111" text-anchor="middle">13</text>
+  <rect class="compute" x="728" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="748.0" y="111" text-anchor="middle">14</text>
+  <rect class="compute" x="774" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="794.0" y="111" text-anchor="middle">15</text>
+  <rect class="compute" x="820" y="92" width="40" height="28" rx="4"/>
+  <text class="m" x="840.0" y="111" text-anchor="middle">16</text>
+  <text class="m" x="30" y="197">s = 8</text>
+  <line class="wire" x1="150.0" y1="120" x2="150.0" y2="176"/>
+  <polyline class="wire" points="518.0,120 154.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="196.0" y1="120" x2="196.0" y2="176"/>
+  <polyline class="wire" points="564.0,120 200.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="242.0" y1="120" x2="242.0" y2="176"/>
+  <polyline class="wire" points="610.0,120 246.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="288.0" y1="120" x2="288.0" y2="176"/>
+  <polyline class="wire" points="656.0,120 292.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="334.0" y1="120" x2="334.0" y2="176"/>
+  <polyline class="wire" points="702.0,120 338.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="380.0" y1="120" x2="380.0" y2="176"/>
+  <polyline class="wire" points="748.0,120 384.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="426.0" y1="120" x2="426.0" y2="176"/>
+  <polyline class="wire" points="794.0,120 430.0,176" marker-end="url(#arr)"/>
+  <line class="wire" x1="472.0" y1="120" x2="472.0" y2="176"/>
+  <polyline class="wire" points="840.0,120 476.0,176" marker-end="url(#arr)"/>
+  <text class="s" x="30" y="148">BAR</text>
+  <line class="die" x1="26" y1="134" x2="870" y2="134"/>
+  <rect class="compute" x="130" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="150.0" y="197" text-anchor="middle">10</text>
+  <rect class="compute" x="176" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="196.0" y="197" text-anchor="middle">12</text>
+  <rect class="compute" x="222" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="242.0" y="197" text-anchor="middle">14</text>
+  <rect class="compute" x="268" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="288.0" y="197" text-anchor="middle">16</text>
+  <rect class="compute" x="314" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="334.0" y="197" text-anchor="middle">18</text>
+  <rect class="compute" x="360" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="380.0" y="197" text-anchor="middle">20</text>
+  <rect class="compute" x="406" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="426.0" y="197" text-anchor="middle">22</text>
+  <rect class="compute" x="452" y="178" width="40" height="28" rx="4"/>
+  <text class="m" x="472.0" y="197" text-anchor="middle">24</text>
+  <rect class="io" x="498" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="518.0" y="197" text-anchor="middle">9</text>
+  <rect class="io" x="544" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="564.0" y="197" text-anchor="middle">10</text>
+  <rect class="io" x="590" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="610.0" y="197" text-anchor="middle">11</text>
+  <rect class="io" x="636" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="656.0" y="197" text-anchor="middle">12</text>
+  <rect class="io" x="682" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="702.0" y="197" text-anchor="middle">13</text>
+  <rect class="io" x="728" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="748.0" y="197" text-anchor="middle">14</text>
+  <rect class="io" x="774" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="794.0" y="197" text-anchor="middle">15</text>
+  <rect class="io" x="820" y="178" width="40" height="28" rx="4"/>
+  <text class="s" x="840.0" y="197" text-anchor="middle">16</text>
+  <text class="m" x="30" y="283">s = 4</text>
+  <line class="wire" x1="150.0" y1="206" x2="150.0" y2="262"/>
+  <polyline class="wire" points="334.0,206 154.0,262" marker-end="url(#arr)"/>
+  <line class="wire" x1="196.0" y1="206" x2="196.0" y2="262"/>
+  <polyline class="wire" points="380.0,206 200.0,262" marker-end="url(#arr)"/>
+  <line class="wire" x1="242.0" y1="206" x2="242.0" y2="262"/>
+  <polyline class="wire" points="426.0,206 246.0,262" marker-end="url(#arr)"/>
+  <line class="wire" x1="288.0" y1="206" x2="288.0" y2="262"/>
+  <polyline class="wire" points="472.0,206 292.0,262" marker-end="url(#arr)"/>
+  <text class="s" x="30" y="234">BAR</text>
+  <line class="die" x1="26" y1="220" x2="870" y2="220"/>
+  <rect class="compute" x="130" y="264" width="40" height="28" rx="4"/>
+  <text class="m" x="150.0" y="283" text-anchor="middle">28</text>
+  <rect class="compute" x="176" y="264" width="40" height="28" rx="4"/>
+  <text class="m" x="196.0" y="283" text-anchor="middle">32</text>
+  <rect class="compute" x="222" y="264" width="40" height="28" rx="4"/>
+  <text class="m" x="242.0" y="283" text-anchor="middle">36</text>
+  <rect class="compute" x="268" y="264" width="40" height="28" rx="4"/>
+  <text class="m" x="288.0" y="283" text-anchor="middle">40</text>
+  <rect class="io" x="314" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="334.0" y="283" text-anchor="middle">18</text>
+  <rect class="io" x="360" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="380.0" y="283" text-anchor="middle">20</text>
+  <rect class="io" x="406" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="426.0" y="283" text-anchor="middle">22</text>
+  <rect class="io" x="452" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="472.0" y="283" text-anchor="middle">24</text>
+  <rect class="io" x="498" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="518.0" y="283" text-anchor="middle">9</text>
+  <rect class="io" x="544" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="564.0" y="283" text-anchor="middle">10</text>
+  <rect class="io" x="590" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="610.0" y="283" text-anchor="middle">11</text>
+  <rect class="io" x="636" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="656.0" y="283" text-anchor="middle">12</text>
+  <rect class="io" x="682" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="702.0" y="283" text-anchor="middle">13</text>
+  <rect class="io" x="728" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="748.0" y="283" text-anchor="middle">14</text>
+  <rect class="io" x="774" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="794.0" y="283" text-anchor="middle">15</text>
+  <rect class="io" x="820" y="264" width="40" height="28" rx="4"/>
+  <text class="s" x="840.0" y="283" text-anchor="middle">16</text>
+  <text class="m" x="30" y="369">s = 2</text>
+  <line class="wire" x1="150.0" y1="292" x2="150.0" y2="348"/>
+  <polyline class="wire" points="242.0,292 154.0,348" marker-end="url(#arr)"/>
+  <line class="wire" x1="196.0" y1="292" x2="196.0" y2="348"/>
+  <polyline class="wire" points="288.0,292 200.0,348" marker-end="url(#arr)"/>
+  <text class="s" x="30" y="320">BAR</text>
+  <line class="die" x1="26" y1="306" x2="870" y2="306"/>
+  <rect class="compute" x="130" y="350" width="40" height="28" rx="4"/>
+  <text class="m" x="150.0" y="369" text-anchor="middle">64</text>
+  <rect class="compute" x="176" y="350" width="40" height="28" rx="4"/>
+  <text class="m" x="196.0" y="369" text-anchor="middle">72</text>
+  <rect class="io" x="222" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="242.0" y="369" text-anchor="middle">36</text>
+  <rect class="io" x="268" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="288.0" y="369" text-anchor="middle">40</text>
+  <rect class="io" x="314" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="334.0" y="369" text-anchor="middle">18</text>
+  <rect class="io" x="360" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="380.0" y="369" text-anchor="middle">20</text>
+  <rect class="io" x="406" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="426.0" y="369" text-anchor="middle">22</text>
+  <rect class="io" x="452" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="472.0" y="369" text-anchor="middle">24</text>
+  <rect class="io" x="498" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="518.0" y="369" text-anchor="middle">9</text>
+  <rect class="io" x="544" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="564.0" y="369" text-anchor="middle">10</text>
+  <rect class="io" x="590" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="610.0" y="369" text-anchor="middle">11</text>
+  <rect class="io" x="636" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="656.0" y="369" text-anchor="middle">12</text>
+  <rect class="io" x="682" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="702.0" y="369" text-anchor="middle">13</text>
+  <rect class="io" x="728" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="748.0" y="369" text-anchor="middle">14</text>
+  <rect class="io" x="774" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="794.0" y="369" text-anchor="middle">15</text>
+  <rect class="io" x="820" y="350" width="40" height="28" rx="4"/>
+  <text class="s" x="840.0" y="369" text-anchor="middle">16</text>
+  <text class="m" x="30" y="455">s = 1</text>
+  <line class="wire" x1="150.0" y1="378" x2="150.0" y2="434"/>
+  <polyline class="wire" points="196.0,378 154.0,434" marker-end="url(#arr)"/>
+  <text class="s" x="30" y="406">BAR</text>
+  <line class="die" x1="26" y1="392" x2="870" y2="392"/>
+  <rect class="compute" x="130" y="436" width="40" height="28" rx="4"/>
+  <text class="m" x="150.0" y="455" text-anchor="middle">136</text>
+  <rect class="io" x="176" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="196.0" y="455" text-anchor="middle">72</text>
+  <rect class="io" x="222" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="242.0" y="455" text-anchor="middle">36</text>
+  <rect class="io" x="268" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="288.0" y="455" text-anchor="middle">40</text>
+  <rect class="io" x="314" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="334.0" y="455" text-anchor="middle">18</text>
+  <rect class="io" x="360" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="380.0" y="455" text-anchor="middle">20</text>
+  <rect class="io" x="406" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="426.0" y="455" text-anchor="middle">22</text>
+  <rect class="io" x="452" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="472.0" y="455" text-anchor="middle">24</text>
+  <rect class="io" x="498" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="518.0" y="455" text-anchor="middle">9</text>
+  <rect class="io" x="544" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="564.0" y="455" text-anchor="middle">10</text>
+  <rect class="io" x="590" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="610.0" y="455" text-anchor="middle">11</text>
+  <rect class="io" x="636" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="656.0" y="455" text-anchor="middle">12</text>
+  <rect class="io" x="682" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="702.0" y="455" text-anchor="middle">13</text>
+  <rect class="io" x="728" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="748.0" y="455" text-anchor="middle">14</text>
+  <rect class="io" x="774" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="794.0" y="455" text-anchor="middle">15</text>
+  <rect class="io" x="820" y="436" width="40" height="28" rx="4"/>
+  <text class="s" x="840.0" y="455" text-anchor="middle">16</text>
+  <text class="s" x="30" y="490">Step s: threads with tid &lt; s do sh[tid] += sh[tid + s]. Blue = written in this step; gray = no longer used.</text>
+  <text class="s" x="30" y="508">At s = 8 warp 1 is idle as a whole (no divergence); from s = 4 on, warp 0 diverges and warp 1 still has to reach every BAR.</text>
+  <text class="s" x="30" y="526">Thread 0 then holds the sum 1 + 2 + ... + 16 = 136 and adds it to the global total with ATOMADD.</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Suggested roadmap for Ember after v1: measure and feed the cores, make it easier to program, add new workloads, then scale up">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="559" rx="12"/>
+  <text class="title" x="480" y="28" text-anchor="middle">Where Ember goes after v1: a suggested roadmap</text>
+  <rect class="io" x="19" y="44" width="170" height="44" rx="6"/>
+  <text class="h" x="104.0" y="63.5" text-anchor="middle">Built: Ember v1</text>
+  <text class="s" x="104.0" y="78.5" text-anchor="middle">Chapters 27-32</text>
+  <rect class="io" x="207" y="44" width="170" height="44" rx="6"/>
+  <text class="h" x="292.0" y="63.5" text-anchor="middle">Step 1: measure</text>
+  <text class="s" x="292.0" y="78.5" text-anchor="middle">and feed the cores</text>
+  <rect class="io" x="395" y="44" width="170" height="44" rx="6"/>
+  <text class="h" x="480.0" y="63.5" text-anchor="middle">Step 2: easier</text>
+  <text class="s" x="480.0" y="78.5" text-anchor="middle">to program</text>
+  <rect class="io" x="583" y="44" width="170" height="44" rx="6"/>
+  <text class="h" x="668.0" y="63.5" text-anchor="middle">Step 3: new</text>
+  <text class="s" x="668.0" y="78.5" text-anchor="middle">workloads</text>
+  <rect class="io" x="771" y="44" width="170" height="44" rx="6"/>
+  <text class="h" x="856.0" y="63.5" text-anchor="middle">Step 4: scale</text>
+  <text class="s" x="856.0" y="78.5" text-anchor="middle">up and out</text>
+  <line class="wire" x1="191" y1="66" x2="205" y2="66" marker-end="url(#arrow)"/>
+  <line class="wire" x1="379" y1="66" x2="393" y2="66" marker-end="url(#arrow)"/>
+  <line class="wire" x1="567" y1="66" x2="581" y2="66" marker-end="url(#arrow)"/>
+  <line class="wire" x1="755" y1="66" x2="769" y2="66" marker-end="url(#arrow)"/>
+  <rect class="compute" x="19" y="104" width="170" height="360" rx="6"/>
+  <text class="h" x="104.0" y="229.0" text-anchor="middle">Ember v1</text>
+  <text class="s" x="104.0" y="244.0" text-anchor="middle">4 cores x 8 lanes</text>
+  <text class="s" x="104.0" y="259.0" text-anchor="middle">8 warps per core</text>
+  <text class="s" x="104.0" y="274.0" text-anchor="middle">INT32 + FP32</text>
+  <text class="s" x="104.0" y="289.0" text-anchor="middle">write-through L1s</text>
+  <text class="s" x="104.0" y="304.0" text-anchor="middle">no L2, no MMU</text>
+  <text class="s" x="104.0" y="319.0" text-anchor="middle">one workgroup per core</text>
+  <text class="s" x="104.0" y="334.0" text-anchor="middle">compute only</text>
+  <text class="s" x="104.0" y="349.0" text-anchor="middle">6.4 GFLOP/s peak</text>
+  <rect class="control" x="207" y="104" width="170" height="56" rx="6"/>
+  <text class="t" x="292.0" y="129.0" text-anchor="middle">Performance counters</text>
+  <text class="s" x="292.0" y="144.0" text-anchor="middle">Ch. 25</text>
+  <rect class="memory" x="207" y="180" width="170" height="56" rx="6"/>
+  <text class="t" x="292.0" y="205.0" text-anchor="middle">Non-blocking L1, MSHRs</text>
+  <text class="s" x="292.0" y="220.0" text-anchor="middle">Ch. 13</text>
+  <rect class="memory" x="207" y="256" width="170" height="56" rx="6"/>
+  <text class="t" x="292.0" y="281.0" text-anchor="middle">L2 cache</text>
+  <text class="s" x="292.0" y="296.0" text-anchor="middle">Ch. 11, 12</text>
+  <rect class="control" x="207" y="332" width="170" height="56" rx="6"/>
+  <text class="t" x="292.0" y="357.0" text-anchor="middle">Multiple WGs per core</text>
+  <text class="s" x="292.0" y="372.0" text-anchor="middle">Ch. 6, 21</text>
+  <rect class="memory" x="395" y="104" width="170" height="56" rx="6"/>
+  <text class="t" x="480.0" y="129.0" text-anchor="middle">Byte / halfword loads</text>
+  <text class="s" x="480.0" y="144.0" text-anchor="middle">Ch. 8, 13</text>
+  <rect class="fixed" x="395" y="180" width="170" height="56" rx="6"/>
+  <text class="t" x="480.0" y="205.0" text-anchor="middle">Integer divide</text>
+  <text class="s" x="480.0" y="220.0" text-anchor="middle">Ch. 9</text>
+  <rect class="fixed" x="395" y="256" width="170" height="56" rx="6"/>
+  <text class="t" x="480.0" y="273.5" text-anchor="middle">Special function unit</text>
+  <text class="s" x="480.0" y="288.5" text-anchor="middle">RCP, RSQRT, SIN, EXP</text>
+  <text class="s" x="480.0" y="303.5" text-anchor="middle">Ch. 9</text>
+  <rect class="control" x="395" y="332" width="170" height="56" rx="6"/>
+  <text class="t" x="480.0" y="357.0" text-anchor="middle">Function calls</text>
+  <text class="s" x="480.0" y="372.0" text-anchor="middle">Ch. 8</text>
+  <rect class="memory" x="395" y="408" width="170" height="56" rx="6"/>
+  <text class="t" x="480.0" y="433.0" text-anchor="middle">Virtual memory, MMU</text>
+  <text class="s" x="480.0" y="448.0" text-anchor="middle">Ch. 15</text>
+  <rect class="compute" x="583" y="104" width="170" height="56" rx="6"/>
+  <text class="t" x="668.0" y="129.0" text-anchor="middle">Matrix (tensor) unit</text>
+  <text class="s" x="668.0" y="144.0" text-anchor="middle">Ch. 9</text>
+  <rect class="compute" x="583" y="180" width="170" height="56" rx="6"/>
+  <text class="t" x="668.0" y="197.5" text-anchor="middle">Software rasterizer</text>
+  <text class="s" x="668.0" y="212.5" text-anchor="middle">a kernel first</text>
+  <text class="s" x="668.0" y="227.5" text-anchor="middle">Ch. 17, 19</text>
+  <rect class="fixed" x="583" y="256" width="170" height="56" rx="6"/>
+  <text class="t" x="668.0" y="281.0" text-anchor="middle">Texture unit</text>
+  <text class="s" x="668.0" y="296.0" text-anchor="middle">Ch. 18</text>
+  <rect class="fixed" x="583" y="332" width="170" height="56" rx="6"/>
+  <text class="t" x="668.0" y="357.0" text-anchor="middle">Hardware rasterizer</text>
+  <text class="s" x="668.0" y="372.0" text-anchor="middle">Ch. 18</text>
+  <rect class="fixed" x="583" y="408" width="170" height="56" rx="6"/>
+  <text class="t" x="668.0" y="433.0" text-anchor="middle">ROP: depth, blend</text>
+  <text class="s" x="668.0" y="448.0" text-anchor="middle">Ch. 18</text>
+  <rect class="compute" x="771" y="104" width="170" height="56" rx="6"/>
+  <text class="t" x="856.0" y="129.0" text-anchor="middle">More cores</text>
+  <text class="s" x="856.0" y="144.0" text-anchor="middle">Ch. 21</text>
+  <rect class="io" x="771" y="180" width="170" height="56" rx="6"/>
+  <text class="t" x="856.0" y="205.0" text-anchor="middle">Network-on-chip</text>
+  <text class="s" x="856.0" y="220.0" text-anchor="middle">Ch. 21, 23</text>
+  <rect class="io" x="771" y="256" width="170" height="56" rx="6"/>
+  <text class="t" x="856.0" y="281.0" text-anchor="middle">Toward silicon</text>
+  <text class="s" x="856.0" y="296.0" text-anchor="middle">this chapter</text>
+  <line class="wire" x1="292.0" y1="237" x2="292.0" y2="255" marker-end="url(#arrow)"/>
+  <line class="wire" x1="668.0" y1="237" x2="668.0" y2="255" marker-end="url(#arrow)"/>
+  <line class="wire" x1="668.0" y1="313" x2="668.0" y2="331" marker-end="url(#arrow)"/>
+  <line class="wire" x1="668.0" y1="389" x2="668.0" y2="407" marker-end="url(#arrow)"/>
+  <line class="wire" x1="856.0" y1="161" x2="856.0" y2="179" marker-end="url(#arrow)"/>
+  <line class="wire" x1="856.0" y1="237" x2="856.0" y2="255" marker-end="url(#arrow)"/>
+  <text class="s" x="207" y="414">Arrows inside a column: build</text>
+  <text class="s" x="207" y="428">the upper item first.</text>
+  <text class="s" x="19" y="490">The order is a suggestion, not part of the spec. Each item can be built and tested on its own against the reference simulator;</text>
+  <text class="s" x="19" y="506">add performance counters first so every later change can be measured.</text>
+  <rect class="compute" x="60" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="84" y="539">Compute</text>
+  <rect class="memory" x="153.0" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="177.0" y="539">Memory system</text>
+  <rect class="control" x="288.0" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="312.0" y="539">Control / scheduling</text>
+  <rect class="fixed" x="472.0" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="496.0" y="539">Special and graphics units</text>
+  <rect class="io" x="698.0" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="722.0" y="539">Interconnect, chip</text>
+</svg>

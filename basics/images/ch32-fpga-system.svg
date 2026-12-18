@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Ember on the Arty A7-100T: host PC, USB bridge, FPGA design with AXI interconnect, and DDR3 memory">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="599" rx="12"/>
+  <text class="title" x="480" y="30" text-anchor="middle">Ember on the Arty A7-100T board</text>
+  <rect class="io" x="20" y="270" width="130" height="104" rx="6"/>
+  <text class="h" x="85.0" y="298.5" text-anchor="middle">Host PC</text>
+  <text class="s" x="85.0" y="312.5" text-anchor="middle">ember_rt.py</text>
+  <text class="s" x="85.0" y="326.5" text-anchor="middle">UartAxiBackend</text>
+  <text class="s" x="85.0" y="340.5" text-anchor="middle">Vivado hardware</text>
+  <text class="s" x="85.0" y="354.5" text-anchor="middle">manager (JTAG)</text>
+  <rect class="die" x="170" y="48" width="770" height="500" rx="6"/>
+  <text class="s" x="184" y="68">Arty A7-100T board</text>
+  <rect class="io" x="186" y="104" width="90" height="52" rx="6"/>
+  <text class="t" x="231.0" y="127.0" text-anchor="middle">100 MHz</text>
+  <text class="s" x="231.0" y="141.0" text-anchor="middle">oscillator</text>
+  <rect class="io" x="186" y="270" width="90" height="104" rx="6"/>
+  <text class="t" x="231.0" y="305.0" text-anchor="middle">USB bridge</text>
+  <text class="s" x="231.0" y="319.0" text-anchor="middle">FT2232H</text>
+  <text class="s" x="231.0" y="333.0" text-anchor="middle">A: JTAG</text>
+  <text class="s" x="231.0" y="347.0" text-anchor="middle">B: UART</text>
+  <rect class="io" x="186" y="462" width="90" height="64" rx="6"/>
+  <text class="t" x="231.0" y="484.0" text-anchor="middle">LEDs</text>
+  <text class="s" x="231.0" y="498.0" text-anchor="middle">calibrated,</text>
+  <text class="s" x="231.0" y="512.0" text-anchor="middle">busy, error</text>
+  <rect class="memory" x="800" y="450" width="120" height="56" rx="6"/>
+  <text class="h" x="860.0" y="475.5" text-anchor="middle">DDR3L</text>
+  <text class="s" x="860.0" y="489.5" text-anchor="middle">256 MiB, 16-bit</text>
+  <rect class="die" x="316" y="64" width="444" height="470" rx="6"/>
+  <text class="s" x="330" y="80">XC7A100T FPGA</text>
+  <rect class="control" x="346" y="100" width="140" height="60" rx="6"/>
+  <text class="t" x="416.0" y="120.0" text-anchor="middle">Clocking wizard</text>
+  <text class="s" x="416.0" y="134.0" text-anchor="middle">MMCM: core clock</text>
+  <text class="s" x="416.0" y="148.0" text-anchor="middle">and MIG clocks</text>
+  <rect class="control" x="346" y="200" width="140" height="60" rx="6"/>
+  <text class="t" x="416.0" y="227.0" text-anchor="middle">ILA debug core</text>
+  <text class="s" x="416.0" y="241.0" text-anchor="middle">probes in ember_top</text>
+  <rect class="io" x="346" y="300" width="140" height="60" rx="6"/>
+  <text class="t" x="416.0" y="327.0" text-anchor="middle">UART-to-AXI</text>
+  <text class="s" x="416.0" y="341.0" text-anchor="middle">bridge (Section 32.8)</text>
+  <rect class="compute" x="514" y="100" width="190" height="230" rx="6"/>
+  <text class="h" x="609" y="122" text-anchor="middle">ember_top</text>
+  <text class="s" x="609" y="138" text-anchor="middle">100 MHz domain</text>
+  <rect class="io" x="526" y="148" width="166" height="30" rx="4"/>
+  <text class="s" x="609.0" y="166.0" text-anchor="middle">host interface + registers</text>
+  <rect class="control" x="526" y="184" width="166" height="30" rx="4"/>
+  <text class="s" x="609.0" y="202.0" text-anchor="middle">dispatcher</text>
+  <rect class="compute" x="526" y="220" width="166" height="30" rx="4"/>
+  <text class="s" x="609.0" y="238.0" text-anchor="middle">4 cores</text>
+  <rect class="control" x="526" y="256" width="166" height="30" rx="4"/>
+  <text class="s" x="609.0" y="274.0" text-anchor="middle">arbiter + atomic unit</text>
+  <rect class="io" x="526" y="292" width="166" height="30" rx="4"/>
+  <text class="s" x="609.0" y="310.0" text-anchor="middle">memory controller wrapper</text>
+  <rect class="io" x="514" y="364" width="190" height="56" rx="6"/>
+  <text class="t" x="609.0" y="382.0" text-anchor="middle">AXI interconnect</text>
+  <text class="s" x="609.0" y="396.0" text-anchor="middle">host: registers and DRAM</text>
+  <text class="s" x="609.0" y="410.0" text-anchor="middle">GPU: DRAM</text>
+  <rect class="io" x="514" y="450" width="190" height="56" rx="6"/>
+  <text class="t" x="609.0" y="475.0" text-anchor="middle">DDR3 controller (MIG)</text>
+  <text class="s" x="609.0" y="489.0" text-anchor="middle">own clock: ui_clk</text>
+  <polyline class="wire" points="150,322 184,322" marker-end="url(#arr)"/>
+  <text class="s" x="167" y="314" text-anchor="middle">USB</text>
+  <polyline class="wire" points="276,130 344,130" marker-end="url(#arr)"/>
+  <polyline class="wire" points="276,330 344,330" marker-end="url(#arr)"/>
+  <text class="s" x="296" y="322" text-anchor="middle">UART</text>
+  <polyline class="wire" points="276,290 292,290 292,230 344,230" marker-end="url(#arr)" stroke-dasharray="4 3"/>
+  <text class="s" x="287" y="255" text-anchor="end">JTAG</text>
+  <polyline class="wire" points="486,130 512,130" marker-end="url(#arr)"/>
+  <polyline class="wire" points="470,100 470,88 730,88 730,434 680,434 680,448" marker-end="url(#arr)"/>
+  <polyline class="wire" points="486,230 512,230" marker-end="url(#arr)" stroke-dasharray="4 3"/>
+  <polyline class="wire" points="486,330 500,330 500,392 512,392" marker-end="url(#arr)"/>
+  <polyline class="wire" points="560,362 560,332" marker-end="url(#arr)"/>
+  <text class="s" x="566" y="351">registers</text>
+  <polyline class="wire" points="660,332 660,362" marker-end="url(#arr)"/>
+  <text class="s" x="666" y="351">GPU</text>
+  <polyline class="wire" points="609,420 609,448" marker-end="url(#arr)"/>
+  <text class="s" x="601" y="438" text-anchor="end">clock crossing</text>
+  <polyline class="wire" points="704,478 798,478" marker-end="url(#arr)"/>
+  <polyline class="wire" points="514,494 278,494" marker-end="url(#arr)"/>
+  <text class="s" x="400" y="512" text-anchor="middle">calibration done</text>
+  <rect class="compute" x="220" y="576" width="16" height="16" rx="3"/>
+  <text class="t" x="244" y="589">Ember RTL</text>
+  <rect class="control" x="339.5" y="576" width="16" height="16" rx="3"/>
+  <text class="t" x="363.5" y="589">clocking / debug</text>
+  <rect class="io" x="511.5" y="576" width="16" height="16" rx="3"/>
+  <text class="t" x="535.5" y="589">interfaces and IP</text>
+  <rect class="memory" x="691.0" y="576" width="16" height="16" rx="3"/>
+  <text class="t" x="715.0" y="589">DRAM</text>
+</svg>

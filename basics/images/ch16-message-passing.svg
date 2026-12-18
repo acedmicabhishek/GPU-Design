@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" role="img" aria-label="Message passing failing on a GPU: the flag store reaches its L2 slice before the data store, and the consumer reads stale data from its own L1; release and acquire fix it">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="579" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="30" text-anchor="middle">Why plain message passing fails on a GPU</text>
+  <rect class="die" x="20" y="46" width="250" height="196" rx="8"/>
+  <text class="h" x="145" y="66" text-anchor="middle">Compute unit A (producer)</text>
+  <rect class="io" x="36" y="78" width="218" height="58" rx="4"/>
+  <text class="m" x="48" y="100" xml:space="preserve">data = 42;  (1)</text>
+  <text class="m" x="48" y="122" xml:space="preserve">flag = 1;   (2)</text>
+  <rect class="memory" x="36" y="150" width="218" height="74" rx="6"/>
+  <text class="t" x="145" y="183.5" text-anchor="middle">L1 cache (write-through)</text>
+  <text class="s" x="145" y="199.5" text-anchor="middle">stores pass through to the L2</text>
+  <rect class="die" x="630" y="46" width="250" height="196" rx="8"/>
+  <text class="h" x="755" y="66" text-anchor="middle">Compute unit B (consumer)</text>
+  <rect class="io" x="646" y="78" width="218" height="58" rx="4"/>
+  <text class="m" x="658" y="100" xml:space="preserve">r1 = flag;  (3) -&gt; 1</text>
+  <text class="m" x="658" y="122" xml:space="preserve">r2 = data;  (4) -&gt; 0</text>
+  <rect class="memory" x="646" y="150" width="218" height="74" rx="6"/>
+  <text class="t" x="720" y="168" text-anchor="middle">L1 cache</text>
+  <rect class="alert" x="660" y="178" width="190" height="34" rx="6"/>
+  <text class="m" x="755" y="199.5" text-anchor="middle">stale copy: data = 0</text>
+  <line class="wire" x1="826" y1="136" x2="826" y2="176" marker-end="url(#arrow)"/>
+  <text class="s" x="820" y="160" text-anchor="end">(4) hit</text>
+  <rect class="memory" x="340" y="290" width="230" height="64" rx="6"/>
+  <text class="t" x="455" y="312" text-anchor="middle">L2 slice 0 (owns data)</text>
+  <text class="s" x="455" y="332" text-anchor="middle">busy: the data store waits in a queue</text>
+  <text class="m" x="455" y="348" text-anchor="middle">data = 0 ... 42 later</text>
+  <rect class="memory" x="340" y="390" width="230" height="64" rx="6"/>
+  <text class="t" x="455" y="412" text-anchor="middle">L2 slice 1 (owns flag)</text>
+  <text class="m" x="455" y="434" text-anchor="middle">flag = 1  (arrives first)</text>
+  <path class="wire" d="M200,224 L200,322 L338,322" marker-end="url(#arrow)"/>
+  <text class="s" x="212" y="314">(1) store data</text>
+  <path class="wire" d="M100,224 L100,422 L338,422" marker-end="url(#arrow)"/>
+  <text class="s" x="112" y="414">(2) store flag</text>
+  <path class="wire" d="M572,422 L800,422 L800,226" marker-end="url(#arrow)"/>
+  <text class="s" x="588" y="414">(3) load flag: L1 miss, reads 1</text>
+  <text class="t" x="690" y="266" text-anchor="middle">B sees flag = 1 but data = 0</text>
+  <line class="die" x1="24" y1="478" x2="876" y2="478"/>
+  <text class="h" x="24" y="502">The fix: release on the flag store, acquire on the flag load (device scope)</text>
+  <text class="t" x="24" y="526">Release in A: wait until slice 0 acknowledges the data store, then send the flag store.</text>
+  <text class="t" x="24" y="548">Acquire in B: read the flag at the L2, then invalidate B's L1, so the data load misses and reads 42.</text>
+</svg>

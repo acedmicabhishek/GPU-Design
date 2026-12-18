@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" width="920" height="530" role="img" aria-label="Ember L1 data cache: address 0x80001234 split into tag 0x80001, line index 8 and byte offset 52, and a direct-mapped lookup">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="529" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">Ember's L1 data cache: 4 KiB, direct-mapped, 64 B lines, 64 lines</text>
+  <rect class="io" x="170" y="52" width="400" height="32" rx="0"/>
+  <text class="t" x="370" y="73" text-anchor="middle">tag [31:12], 20 bits</text>
+  <rect class="io" x="570" y="52" width="120" height="32" rx="0"/>
+  <text class="t" x="630" y="73" text-anchor="middle">index [11:6]</text>
+  <rect class="io" x="690" y="52" width="120" height="32" rx="0"/>
+  <text class="t" x="750" y="73" text-anchor="middle">offset [5:0]</text>
+  <text class="h" x="158" y="66" text-anchor="end">address</text>
+  <text class="m" x="158" y="82" text-anchor="end">0x80001234</text>
+  <text class="m" x="370" y="104" text-anchor="middle">10000000000000000001</text>
+  <text class="m" x="630" y="104" text-anchor="middle">001000</text>
+  <text class="m" x="750" y="104" text-anchor="middle">110100</text>
+  <text class="t" x="370" y="122" text-anchor="middle">= 0x80001</text>
+  <text class="t" x="630" y="122" text-anchor="middle">= line 8</text>
+  <text class="t" x="750" y="122" text-anchor="middle">= byte 52</text>
+  <text class="s" x="175" y="168" text-anchor="middle">V</text>
+  <text class="s" x="270" y="168" text-anchor="middle">tag (20 bits)</text>
+  <text class="s" x="570" y="168" text-anchor="middle">data: 64 B = 16 words (word 0 on the left)</text>
+  <text class="s" x="150" y="194" text-anchor="end">line 0</text>
+  <rect class="bg" x="160" y="176" width="30" height="28" rx="0"/>
+  <rect class="bg" x="190" y="176" width="160" height="28" rx="0"/>
+  <rect class="bg" x="350" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="377.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="405" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="432.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="460" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="487.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="515" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="542.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="570" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="597.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="625" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="652.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="680" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="707.5" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="735" y="176" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="762.5" y="176" width="27.5" height="28" rx="0"/>
+  <text class="s" x="150" y="222" text-anchor="end">line 1</text>
+  <rect class="bg" x="160" y="204" width="30" height="28" rx="0"/>
+  <rect class="bg" x="190" y="204" width="160" height="28" rx="0"/>
+  <rect class="bg" x="350" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="377.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="405" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="432.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="460" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="487.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="515" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="542.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="570" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="597.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="625" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="652.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="680" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="707.5" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="735" y="204" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="762.5" y="204" width="27.5" height="28" rx="0"/>
+  <text class="s" x="150" y="250" text-anchor="end">...</text>
+  <text class="s" x="150" y="278" text-anchor="end">line 8</text>
+  <rect class="memory" x="160" y="260" width="30" height="28" rx="0"/>
+  <rect class="memory" x="190" y="260" width="160" height="28" rx="0"/>
+  <rect class="memory" x="350" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="377.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="405" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="432.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="460" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="487.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="515" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="542.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="570" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="597.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="625" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="652.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="680" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="735" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="memory" x="762.5" y="260" width="27.5" height="28" rx="0"/>
+  <rect class="compute" x="707.5" y="260" width="27.5" height="28" rx="0"/>
+  <text class="s" x="175" y="278" text-anchor="middle">1</text>
+  <text class="m" x="270" y="279" text-anchor="middle">0x80001</text>
+  <text class="s" x="721.25" y="278" text-anchor="middle">13</text>
+  <text class="s" x="150" y="306" text-anchor="end">...</text>
+  <text class="s" x="150" y="334" text-anchor="end">line 63</text>
+  <rect class="bg" x="160" y="316" width="30" height="28" rx="0"/>
+  <rect class="bg" x="190" y="316" width="160" height="28" rx="0"/>
+  <rect class="bg" x="350" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="377.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="405" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="432.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="460" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="487.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="515" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="542.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="570" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="597.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="625" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="652.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="680" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="707.5" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="735" y="316" width="27.5" height="28" rx="0"/>
+  <rect class="bg" x="762.5" y="316" width="27.5" height="28" rx="0"/>
+  <path class="wire" d="M680,84 V140 H70 V274 H104" marker-end="url(#arrow)"/>
+  <text class="s" x="78" y="156">index picks the only slot this address can use</text>
+  <path class="wire" d="M185,84 V132 H40 V392 H178" marker-end="url(#arrow)"/>
+  <path class="wire" d="M270,344 L270,370" marker-end="url(#arrow)"/>
+  <rect class="control" x="180" y="372" width="180" height="40" rx="5"/>
+  <text class="t" x="270" y="389" text-anchor="middle">compare tags</text>
+  <text class="s" x="270" y="404" text-anchor="middle">and check V = 1</text>
+  <path class="wire" d="M270,412 L270,438" marker-end="url(#arrow)"/>
+  <text class="s" x="278" y="432">hit or miss</text>
+  <path class="wire" d="M570,344 L570,370" marker-end="url(#arrow)"/>
+  <rect class="control" x="480" y="372" width="180" height="40" rx="5"/>
+  <text class="t" x="570" y="389" text-anchor="middle">select word 13</text>
+  <text class="s" x="570" y="404" text-anchor="middle">offset[5:2] = 1101</text>
+  <path class="wire" d="M800,84 V392 H662" marker-end="url(#arrow)"/>
+  <path class="wire" d="M570,412 L570,438" marker-end="url(#arrow)"/>
+  <text class="s" x="578" y="432">to the lane (on a hit)</text>
+  <text class="t" x="40" y="466">Loads: a hit returns the word; a miss fetches the 64 B line from DRAM, fills line 8, then returns the word.</text>
+  <text class="t" x="40" y="486">Stores: write-through, no-write-allocate. Every store goes to memory; a hit also updates the line; a miss leaves it alone.</text>
+  <text class="s" x="40" y="508">Storage: 64 lines x 64 B = 4 KiB of data plus 64 x 21 bits of tag and valid. Blocking: at most one miss outstanding per core.</text>
+</svg>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" role="img" aria-label="Ember register file: eight lane slices, each with three replicated block RAM copies sharing one write port">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="559" rx="12"/>
+
+  <text class="title" x="470" y="30" text-anchor="middle">Ember register file: 8 lane slices × 3 replicated copies</text>
+  <rect class="die" x="58" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="106" y="64" text-anchor="middle">lane 0</text>
+  <rect class="memory" x="64" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="76" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="94" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="106" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="124" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="136" y="97.5" text-anchor="middle">3</text>
+  <rect class="die" x="162" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="210" y="64" text-anchor="middle">lane 1</text>
+  <rect class="memory" x="168" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="180" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="198" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="210" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="228" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="240" y="97.5" text-anchor="middle">3</text>
+  <rect class="die" x="266" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="314" y="64" text-anchor="middle">lane 2</text>
+  <rect class="memory" x="272" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="284" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="302" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="314" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="332" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="344" y="97.5" text-anchor="middle">3</text>
+  <rect class="control" x="370" y="48" width="96" height="78" rx="6"/>
+  <text class="t" x="418" y="64" text-anchor="middle">lane 3</text>
+  <rect class="memory" x="376" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="388" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="406" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="418" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="436" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="448" y="97.5" text-anchor="middle">3</text>
+  <rect class="die" x="474" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="522" y="64" text-anchor="middle">lane 4</text>
+  <rect class="memory" x="480" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="492" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="510" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="522" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="540" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="552" y="97.5" text-anchor="middle">3</text>
+  <rect class="die" x="578" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="626" y="64" text-anchor="middle">lane 5</text>
+  <rect class="memory" x="584" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="596" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="614" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="626" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="644" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="656" y="97.5" text-anchor="middle">3</text>
+  <rect class="die" x="682" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="730" y="64" text-anchor="middle">lane 6</text>
+  <rect class="memory" x="688" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="700" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="718" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="730" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="748" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="760" y="97.5" text-anchor="middle">3</text>
+  <rect class="die" x="786" y="48" width="96" height="78" rx="6"/>
+  <text class="s" x="834" y="64" text-anchor="middle">lane 7</text>
+  <rect class="memory" x="792" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="804" y="97.5" text-anchor="middle">1</text>
+  <rect class="memory" x="822" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="834" y="97.5" text-anchor="middle">2</text>
+  <rect class="memory" x="852" y="74" width="24" height="40" rx="2"/>
+  <text class="s" x="864" y="97.5" text-anchor="middle">3</text>
+  <polyline class="die" points="370,126 180,156"/>
+  <polyline class="die" points="466,126 900,156"/>
+  <rect class="die" x="20" y="156" width="900" height="360" rx="8"/>
+  <text class="h" x="470" y="178" text-anchor="middle">Lane slice 3, expanded</text>
+  <rect class="control" x="200" y="192" width="560" height="44" rx="6"/>
+  <text class="t" x="480" y="211" text-anchor="middle">One write port (from the W stage)</text>
+  <text class="s" x="480" y="226" text-anchor="middle">address {warp, rd}, 32-bit data, enable = active[3] AND rd ≠ 0</text>
+  <polyline class="wire" points="480,236 480,250"/>
+  <polyline class="wire" points="270,250 690,250"/>
+  <polyline class="wire" points="270,250 270,270" marker-end="url(#arrow)"/>
+  <rect class="memory" x="190" y="270" width="160" height="62" rx="6"/>
+  <text class="t" x="270" y="290.5" text-anchor="middle">Copy 1</text>
+  <text class="s" x="270" y="305.5" text-anchor="middle">256 × 32 bits (1 KiB)</text>
+  <text class="s" x="270" y="320.5" text-anchor="middle">1 read + 1 write port</text>
+  <polyline class="wire" points="226,370 226,332" marker-end="url(#arrow)"/>
+  <text class="m" x="226" y="386" text-anchor="middle">{warp, rs1}</text>
+  <text class="s" x="226" y="402" text-anchor="middle">read address</text>
+  <polyline class="wire" points="312,332 312,352" marker-end="url(#arrow)"/>
+  <rect class="control" x="280" y="352" width="64" height="30" rx="4"/>
+  <text class="s" x="312" y="370.5" text-anchor="middle">r0 → 0</text>
+  <polyline class="wire" points="312,382 312,446" marker-end="url(#arrow)"/>
+  <text class="s" x="320" y="420">rs1 data</text>
+  <polyline class="wire" points="480,250 480,270" marker-end="url(#arrow)"/>
+  <rect class="memory" x="400" y="270" width="160" height="62" rx="6"/>
+  <text class="t" x="480" y="290.5" text-anchor="middle">Copy 2</text>
+  <text class="s" x="480" y="305.5" text-anchor="middle">256 × 32 bits (1 KiB)</text>
+  <text class="s" x="480" y="320.5" text-anchor="middle">1 read + 1 write port</text>
+  <polyline class="wire" points="436,370 436,332" marker-end="url(#arrow)"/>
+  <text class="m" x="436" y="386" text-anchor="middle">{warp, rs2}</text>
+  <text class="s" x="436" y="402" text-anchor="middle">read address</text>
+  <polyline class="wire" points="522,332 522,352" marker-end="url(#arrow)"/>
+  <rect class="control" x="490" y="352" width="64" height="30" rx="4"/>
+  <text class="s" x="522" y="370.5" text-anchor="middle">r0 → 0</text>
+  <polyline class="wire" points="522,382 522,446" marker-end="url(#arrow)"/>
+  <text class="s" x="530" y="420">rs2 data</text>
+  <polyline class="wire" points="690,250 690,270" marker-end="url(#arrow)"/>
+  <rect class="memory" x="610" y="270" width="160" height="62" rx="6"/>
+  <text class="t" x="690" y="290.5" text-anchor="middle">Copy 3</text>
+  <text class="s" x="690" y="305.5" text-anchor="middle">256 × 32 bits (1 KiB)</text>
+  <text class="s" x="690" y="320.5" text-anchor="middle">1 read + 1 write port</text>
+  <polyline class="wire" points="646,370 646,332" marker-end="url(#arrow)"/>
+  <text class="m" x="646" y="386" text-anchor="middle">{warp, rs3}</text>
+  <text class="s" x="646" y="402" text-anchor="middle">read address</text>
+  <polyline class="wire" points="732,332 732,352" marker-end="url(#arrow)"/>
+  <rect class="control" x="700" y="352" width="64" height="30" rx="4"/>
+  <text class="s" x="732" y="370.5" text-anchor="middle">r0 → 0</text>
+  <polyline class="wire" points="732,382 732,446" marker-end="url(#arrow)"/>
+  <text class="s" x="740" y="420">rs3 data</text>
+  <rect class="compute" x="190" y="446" width="580" height="44" rx="6"/>
+  <text class="t" x="480" y="465" text-anchor="middle">Lane 3 of the ALU, FPU and LSU</text>
+  <text class="s" x="480" y="480" text-anchor="middle">up to three 32-bit operands per cycle</text>
+  <text class="t" x="36" y="214">Per copy:</text>
+  <text class="s" x="36" y="234">8 warps × 32 regs</text>
+  <text class="s" x="36" y="252">= 256 words</text>
+  <text class="s" x="36" y="270">= 1 KiB</text>
+  <text class="t" x="36" y="302">Per core:</text>
+  <text class="s" x="36" y="322">8 slices × 3 copies</text>
+  <text class="s" x="36" y="340">= 24 KiB of</text>
+  <text class="s" x="36" y="358">block RAM for</text>
+  <text class="s" x="36" y="376">8 KiB of registers</text>
+  <text class="s" x="790" y="300">All three copies</text>
+  <text class="s" x="790" y="316">receive every write,</text>
+  <text class="s" x="790" y="332">so they always hold</text>
+  <text class="s" x="790" y="348">the same values.</text>
+  <rect class="memory" x="230" y="528" width="16" height="16" rx="3"/>
+  <text class="t" x="254" y="541">Block RAM copy</text>
+  <rect class="control" x="378.6" y="528" width="16" height="16" rx="3"/>
+  <text class="t" x="402.6" y="541">Control / mux</text>
+  <rect class="compute" x="520.3" y="528" width="16" height="16" rx="3"/>
+  <text class="t" x="544.3" y="541">Execution lane</text>
+</svg>

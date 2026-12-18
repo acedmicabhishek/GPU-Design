@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" width="940" height="580" role="img" aria-label="Shared memory banking: stride-1 access in one pass, stride-2 access in two passes, broadcast in one pass">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="579" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="26" text-anchor="middle">Eight banks, one word per bank per pass: conflicts cost passes, broadcasts do not</text>
+  <text class="h" x="20" y="72">(a) stride 1</text>
+  <text class="s" x="20" y="92">lane i reads word i</text>
+  <text class="s" x="20" y="108">banks 0..7, all different</text>
+  <text class="t" x="20" y="134">1 pass</text>
+  <rect class="compute" x="250" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="282.0" y="68.9" text-anchor="middle">lane 0</text>
+  <text class="m" x="282.0" y="83.6" text-anchor="middle">0x000</text>
+  <rect class="compute" x="332" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="364.0" y="68.9" text-anchor="middle">lane 1</text>
+  <text class="m" x="364.0" y="83.6" text-anchor="middle">0x004</text>
+  <rect class="compute" x="414" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="446.0" y="68.9" text-anchor="middle">lane 2</text>
+  <text class="m" x="446.0" y="83.6" text-anchor="middle">0x008</text>
+  <rect class="compute" x="496" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="528.0" y="68.9" text-anchor="middle">lane 3</text>
+  <text class="m" x="528.0" y="83.6" text-anchor="middle">0x00C</text>
+  <rect class="compute" x="578" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="610.0" y="68.9" text-anchor="middle">lane 4</text>
+  <text class="m" x="610.0" y="83.6" text-anchor="middle">0x010</text>
+  <rect class="compute" x="660" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="692.0" y="68.9" text-anchor="middle">lane 5</text>
+  <text class="m" x="692.0" y="83.6" text-anchor="middle">0x014</text>
+  <rect class="compute" x="742" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="774.0" y="68.9" text-anchor="middle">lane 6</text>
+  <text class="m" x="774.0" y="83.6" text-anchor="middle">0x018</text>
+  <rect class="compute" x="824" y="56" width="64" height="34" rx="4"/>
+  <text class="s" x="856.0" y="68.9" text-anchor="middle">lane 7</text>
+  <text class="m" x="856.0" y="83.6" text-anchor="middle">0x01C</text>
+  <rect class="memory" x="250" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="282.0" y="172.4" text-anchor="middle">bank 0</text>
+  <rect class="memory" x="332" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="364.0" y="172.4" text-anchor="middle">bank 1</text>
+  <rect class="memory" x="414" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="446.0" y="172.4" text-anchor="middle">bank 2</text>
+  <rect class="memory" x="496" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="528.0" y="172.4" text-anchor="middle">bank 3</text>
+  <rect class="memory" x="578" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="610.0" y="172.4" text-anchor="middle">bank 4</text>
+  <rect class="memory" x="660" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="692.0" y="172.4" text-anchor="middle">bank 5</text>
+  <rect class="memory" x="742" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="774.0" y="172.4" text-anchor="middle">bank 6</text>
+  <rect class="memory" x="824" y="152" width="64" height="34" rx="4"/>
+  <text class="s" x="856.0" y="172.4" text-anchor="middle">bank 7</text>
+  <path class="wire" d="M282.0,90 L282.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M364.0,90 L364.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M446.0,90 L446.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M528.0,90 L528.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M610.0,90 L610.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M692.0,90 L692.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M774.0,90 L774.0,151" marker-end="url(#arrow)"/>
+  <path class="wire" d="M856.0,90 L856.0,151" marker-end="url(#arrow)"/>
+  <text class="h" x="20" y="242">(b) stride 2</text>
+  <text class="s" x="20" y="262">lane i reads word 2i</text>
+  <text class="s" x="20" y="278">banks 0,2,4,6,0,2,4,6</text>
+  <text class="s" x="20" y="294">solid: pass 1, dashed: pass 2</text>
+  <text class="t" x="20" y="320">2 passes</text>
+  <rect class="compute" x="250" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="282.0" y="238.9" text-anchor="middle">lane 0</text>
+  <text class="m" x="282.0" y="253.6" text-anchor="middle">0x000</text>
+  <rect class="compute" x="332" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="364.0" y="238.9" text-anchor="middle">lane 1</text>
+  <text class="m" x="364.0" y="253.6" text-anchor="middle">0x008</text>
+  <rect class="compute" x="414" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="446.0" y="238.9" text-anchor="middle">lane 2</text>
+  <text class="m" x="446.0" y="253.6" text-anchor="middle">0x010</text>
+  <rect class="compute" x="496" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="528.0" y="238.9" text-anchor="middle">lane 3</text>
+  <text class="m" x="528.0" y="253.6" text-anchor="middle">0x018</text>
+  <rect class="compute" x="578" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="610.0" y="238.9" text-anchor="middle">lane 4</text>
+  <text class="m" x="610.0" y="253.6" text-anchor="middle">0x020</text>
+  <rect class="compute" x="660" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="692.0" y="238.9" text-anchor="middle">lane 5</text>
+  <text class="m" x="692.0" y="253.6" text-anchor="middle">0x028</text>
+  <rect class="compute" x="742" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="774.0" y="238.9" text-anchor="middle">lane 6</text>
+  <text class="m" x="774.0" y="253.6" text-anchor="middle">0x030</text>
+  <rect class="compute" x="824" y="226" width="64" height="34" rx="4"/>
+  <text class="s" x="856.0" y="238.9" text-anchor="middle">lane 7</text>
+  <text class="m" x="856.0" y="253.6" text-anchor="middle">0x038</text>
+  <rect class="alert" x="250" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="282.0" y="342.4" text-anchor="middle">bank 0</text>
+  <rect class="memory" x="332" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="364.0" y="342.4" text-anchor="middle">bank 1</text>
+  <rect class="alert" x="414" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="446.0" y="342.4" text-anchor="middle">bank 2</text>
+  <rect class="memory" x="496" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="528.0" y="342.4" text-anchor="middle">bank 3</text>
+  <rect class="alert" x="578" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="610.0" y="342.4" text-anchor="middle">bank 4</text>
+  <rect class="memory" x="660" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="692.0" y="342.4" text-anchor="middle">bank 5</text>
+  <rect class="alert" x="742" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="774.0" y="342.4" text-anchor="middle">bank 6</text>
+  <rect class="memory" x="824" y="322" width="64" height="34" rx="4"/>
+  <text class="s" x="856.0" y="342.4" text-anchor="middle">bank 7</text>
+  <path class="wire" d="M282.0,260 L278.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" d="M364.0,260 L442.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" d="M446.0,260 L606.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" d="M528.0,260 L770.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M610.0,260 L286.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M692.0,260 L450.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M774.0,260 L614.0,321" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M856.0,260 L778.0,321" marker-end="url(#arrow)"/>
+  <text class="h" x="20" y="412">(c) broadcast</text>
+  <text class="s" x="20" y="432">all lanes read one word</text>
+  <text class="s" x="20" y="448">(0x040: bank 0)</text>
+  <text class="t" x="20" y="474">1 pass</text>
+  <rect class="compute" x="250" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="282.0" y="408.9" text-anchor="middle">lane 0</text>
+  <text class="m" x="282.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="332" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="364.0" y="408.9" text-anchor="middle">lane 1</text>
+  <text class="m" x="364.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="414" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="446.0" y="408.9" text-anchor="middle">lane 2</text>
+  <text class="m" x="446.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="496" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="528.0" y="408.9" text-anchor="middle">lane 3</text>
+  <text class="m" x="528.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="578" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="610.0" y="408.9" text-anchor="middle">lane 4</text>
+  <text class="m" x="610.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="660" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="692.0" y="408.9" text-anchor="middle">lane 5</text>
+  <text class="m" x="692.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="742" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="774.0" y="408.9" text-anchor="middle">lane 6</text>
+  <text class="m" x="774.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="compute" x="824" y="396" width="64" height="34" rx="4"/>
+  <text class="s" x="856.0" y="408.9" text-anchor="middle">lane 7</text>
+  <text class="m" x="856.0" y="423.6" text-anchor="middle">0x040</text>
+  <rect class="memory" x="250" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="282.0" y="512.4" text-anchor="middle">bank 0</text>
+  <rect class="memory" x="332" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="364.0" y="512.4" text-anchor="middle">bank 1</text>
+  <rect class="memory" x="414" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="446.0" y="512.4" text-anchor="middle">bank 2</text>
+  <rect class="memory" x="496" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="528.0" y="512.4" text-anchor="middle">bank 3</text>
+  <rect class="memory" x="578" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="610.0" y="512.4" text-anchor="middle">bank 4</text>
+  <rect class="memory" x="660" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="692.0" y="512.4" text-anchor="middle">bank 5</text>
+  <rect class="memory" x="742" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="774.0" y="512.4" text-anchor="middle">bank 6</text>
+  <rect class="memory" x="824" y="492" width="64" height="34" rx="4"/>
+  <text class="s" x="856.0" y="512.4" text-anchor="middle">bank 7</text>
+  <path class="wire" d="M282.0,430 L282.0,468"/>
+  <path class="wire" d="M364.0,430 L282.0,468"/>
+  <path class="wire" d="M446.0,430 L282.0,468"/>
+  <path class="wire" d="M528.0,430 L282.0,468"/>
+  <path class="wire" d="M610.0,430 L282.0,468"/>
+  <path class="wire" d="M692.0,430 L282.0,468"/>
+  <path class="wire" d="M774.0,430 L282.0,468"/>
+  <path class="wire" d="M856.0,430 L282.0,468"/>
+  <path class="wire" d="M282.0,468 L282.0,491" marker-end="url(#arrow)"/>
+  <text class="s" x="296.0" y="484">one read; the word goes to all 8 lanes</text>
+  <rect class="compute" x="174.8" y="548" width="16" height="16" rx="3"/>
+  <text class="t" x="198.8" y="561">lane address</text>
+  <rect class="memory" x="321.2" y="548" width="16" height="16" rx="3"/>
+  <text class="t" x="345.2" y="561">bank, one word per pass</text>
+  <rect class="alert" x="546.8" y="548" width="16" height="16" rx="3"/>
+  <text class="t" x="570.8" y="561">bank with 2 different words</text>
+</svg>

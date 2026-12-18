@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" role="img" aria-label="A full adder built from logic gates, and a 4-bit ripple-carry adder whose carry chain is the critical path">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="419" rx="12"/>
+  <text class="title" x="470" y="30" text-anchor="middle">From gates to an adder</text>
+  <rect class="die" x="16" y="48" width="470" height="356" rx="8"/>
+  <text class="h" x="251" y="72" text-anchor="middle">A. One full adder (1 bit)</text>
+  <text class="m" x="50" y="116" text-anchor="end">A</text>
+  <text class="m" x="50" y="132" text-anchor="end">B</text>
+  <text class="m" x="50" y="330" text-anchor="end">Cin</text>
+  <polyline class="wire" points="56,112 122,112"/>
+  <polyline class="wire" points="56,128 122,128"/>
+  <polyline class="wire" points="70,112 70,262 122,262"/>
+  <circle cx="70" cy="112" r="3" fill="#334E68"/>
+  <polyline class="wire" points="88,128 88,278 122,278"/>
+  <circle cx="88" cy="128" r="3" fill="#334E68"/>
+  <polyline class="wire" points="172,120 230,120 230,152 282,152"/>
+  <polyline class="wire" points="230,152 230,212 282,212"/>
+  <circle cx="230" cy="152" r="3" fill="#334E68"/>
+  <text class="s" x="186" y="112">P = A ⊕ B</text>
+  <polyline class="wire" points="56,326 250,326 250,168 282,168"/>
+  <polyline class="wire" points="250,228 282,228"/>
+  <circle cx="250" cy="228" r="3" fill="#334E68"/>
+  <polyline class="wire" points="332,160 440,160" marker-end="url(#arrow)"/>
+  <text class="m" x="448" y="164">S</text>
+  <polyline class="wire" points="321,220 350,220 350,252 382,252"/>
+  <polyline class="wire" points="161,270 198,270 198,290 366,290 366,268 382,268"/>
+  <text class="s" x="168" y="262">G = A·B</text>
+  <polyline class="wire" points="426,260 440,260" marker-end="url(#arrow)"/>
+  <text class="m" x="448" y="264">Cout</text>
+  <path class="wire" d="M116,140 Q128,120 116,100"/>
+  <path class="compute" d="M122,100 Q152,100 172,120 Q152,140 122,140 Q134,120 122,100 Z"/>
+  <text class="s" x="146" y="124" text-anchor="middle">XOR</text>
+  <path class="wire" d="M276,180 Q288,160 276,140"/>
+  <path class="compute" d="M282,140 Q312,140 332,160 Q312,180 282,180 Q294,160 282,140 Z"/>
+  <text class="s" x="306" y="164" text-anchor="middle">XOR</text>
+  <path class="compute" d="M276,200 H301 A20,20 0 0 1 301,240 H276 Z"/>
+  <text class="s" x="296" y="224" text-anchor="middle">AND</text>
+  <path class="compute" d="M116,250 H141 A20,20 0 0 1 141,290 H116 Z"/>
+  <text class="s" x="136" y="274" text-anchor="middle">AND</text>
+  <path class="compute" d="M376,240 Q406,240 426,260 Q406,280 376,280 Q388,260 376,240 Z"/>
+  <text class="s" x="400" y="264" text-anchor="middle">OR</text>
+  <text class="m" x="251" y="362" text-anchor="middle">S    = A ⊕ B ⊕ Cin</text>
+  <text class="m" x="251" y="382" text-anchor="middle">Cout = A·B + Cin·(A ⊕ B)</text>
+  <rect class="die" x="500" y="48" width="424" height="356" rx="8"/>
+  <text class="h" x="712" y="72" text-anchor="middle">B. Four full adders: a 4-bit ripple-carry adder</text>
+  <rect class="alert" x="508" y="190" width="404" height="24" rx="12"/>
+  <line class="wire" x1="546" y1="118" x2="546" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="570" y1="118" x2="570" y2="168" marker-end="url(#arrow)"/>
+  <text class="m" x="546" y="112" text-anchor="middle">A3</text>
+  <text class="m" x="570" y="112" text-anchor="middle">B3</text>
+  <rect class="compute" x="526" y="170" width="64" height="64" rx="6"/>
+  <text class="t" x="558" y="207" text-anchor="middle">FA</text>
+  <line class="wire" x1="558" y1="234" x2="558" y2="260" marker-end="url(#arrow)"/>
+  <text class="m" x="558" y="276" text-anchor="middle">S3</text>
+  <line class="wire" x1="642" y1="118" x2="642" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="666" y1="118" x2="666" y2="168" marker-end="url(#arrow)"/>
+  <text class="m" x="642" y="112" text-anchor="middle">A2</text>
+  <text class="m" x="666" y="112" text-anchor="middle">B2</text>
+  <rect class="compute" x="622" y="170" width="64" height="64" rx="6"/>
+  <text class="t" x="654" y="207" text-anchor="middle">FA</text>
+  <line class="wire" x1="654" y1="234" x2="654" y2="260" marker-end="url(#arrow)"/>
+  <text class="m" x="654" y="276" text-anchor="middle">S2</text>
+  <line class="wire" x1="738" y1="118" x2="738" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="762" y1="118" x2="762" y2="168" marker-end="url(#arrow)"/>
+  <text class="m" x="738" y="112" text-anchor="middle">A1</text>
+  <text class="m" x="762" y="112" text-anchor="middle">B1</text>
+  <rect class="compute" x="718" y="170" width="64" height="64" rx="6"/>
+  <text class="t" x="750" y="207" text-anchor="middle">FA</text>
+  <line class="wire" x1="750" y1="234" x2="750" y2="260" marker-end="url(#arrow)"/>
+  <text class="m" x="750" y="276" text-anchor="middle">S1</text>
+  <line class="wire" x1="834" y1="118" x2="834" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="858" y1="118" x2="858" y2="168" marker-end="url(#arrow)"/>
+  <text class="m" x="834" y="112" text-anchor="middle">A0</text>
+  <text class="m" x="858" y="112" text-anchor="middle">B0</text>
+  <rect class="compute" x="814" y="170" width="64" height="64" rx="6"/>
+  <text class="t" x="846" y="207" text-anchor="middle">FA</text>
+  <line class="wire" x1="846" y1="234" x2="846" y2="260" marker-end="url(#arrow)"/>
+  <text class="m" x="846" y="276" text-anchor="middle">S0</text>
+  <line class="wire" x1="622" y1="202" x2="592" y2="202" marker-end="url(#arrow)"/>
+  <line class="wire" x1="718" y1="202" x2="688" y2="202" marker-end="url(#arrow)"/>
+  <line class="wire" x1="814" y1="202" x2="784" y2="202" marker-end="url(#arrow)"/>
+  <line class="wire" x1="916" y1="202" x2="880" y2="202" marker-end="url(#arrow)"/>
+  <text class="m" x="900" y="182" text-anchor="middle">C0</text>
+  <line class="wire" x1="526" y1="202" x2="508" y2="202" marker-end="url(#arrow)"/>
+  <text class="m" x="514" y="182" text-anchor="middle">C4</text>
+  <text class="m" x="606" y="182" text-anchor="middle">C3</text>
+  <text class="m" x="702" y="182" text-anchor="middle">C2</text>
+  <text class="m" x="798" y="182" text-anchor="middle">C1</text>
+  <text class="t" x="712" y="312" text-anchor="middle">Critical path: the carry ripples through every bit,</text>
+  <text class="t" x="712" y="330" text-anchor="middle">so delay grows linearly with width.</text>
+  <text class="s" x="712" y="356" text-anchor="middle">A 32-bit ripple adder chains 32 full adders. Faster adders</text>
+  <text class="s" x="712" y="372" text-anchor="middle">(carry-lookahead, prefix adders) compute carries in</text>
+  <text class="s" x="712" y="388" text-anchor="middle">about log₂(n) gate levels, at the cost of more area.</text>
+</svg>

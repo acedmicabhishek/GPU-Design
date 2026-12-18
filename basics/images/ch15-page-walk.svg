@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="Four-level page-table walk translating virtual address 0x7F1234567ABC to physical address 0x2ABCDEABC">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="919" height="499" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="460" y="30" text-anchor="middle">Four-level page-table walk: VA 0x7F12_3456_7ABC</text>
+  <text class="s" x="140" y="72" text-anchor="end">virtual</text>
+  <text class="s" x="140" y="86" text-anchor="end">address</text>
+  <rect class="io" x="150" y="46" width="160" height="60" rx="3"/>
+  <text class="t" x="230" y="64" text-anchor="middle">L4 index</text>
+  <text class="m" x="230" y="82" text-anchor="middle">254 (0xFE)</text>
+  <text class="s" x="230" y="98" text-anchor="middle">bits 47-39</text>
+  <rect class="io" x="310" y="46" width="160" height="60" rx="3"/>
+  <text class="t" x="390" y="64" text-anchor="middle">L3 index</text>
+  <text class="m" x="390" y="82" text-anchor="middle">72 (0x48)</text>
+  <text class="s" x="390" y="98" text-anchor="middle">bits 38-30</text>
+  <rect class="io" x="470" y="46" width="160" height="60" rx="3"/>
+  <text class="t" x="550" y="64" text-anchor="middle">L2 index</text>
+  <text class="m" x="550" y="82" text-anchor="middle">418 (0x1A2)</text>
+  <text class="s" x="550" y="98" text-anchor="middle">bits 29-21</text>
+  <rect class="io" x="630" y="46" width="160" height="60" rx="3"/>
+  <text class="t" x="710" y="64" text-anchor="middle">L1 index</text>
+  <text class="m" x="710" y="82" text-anchor="middle">359 (0x167)</text>
+  <text class="s" x="710" y="98" text-anchor="middle">bits 20-12</text>
+  <rect class="io" x="790" y="46" width="110" height="60" rx="3"/>
+  <text class="t" x="845" y="64" text-anchor="middle">offset</text>
+  <text class="m" x="845" y="82" text-anchor="middle">0xABC</text>
+  <text class="s" x="845" y="98" text-anchor="middle">bits 11-0</text>
+  <rect class="memory" x="150" y="170" width="130" height="200" rx="4"/>
+  <line class="die" x1="154" y1="190" x2="276" y2="190" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="210" x2="276" y2="210" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="230" x2="276" y2="230" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="250" x2="276" y2="250" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="270" x2="276" y2="270" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="290" x2="276" y2="290" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="310" x2="276" y2="310" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="330" x2="276" y2="330" stroke-width="0.8"/>
+  <line class="die" x1="154" y1="350" x2="276" y2="350" stroke-width="0.8"/>
+  <rect class="fixed" x="154" y="252.219" width="122" height="34" rx="3"/>
+  <text class="s" x="215" y="266.219" text-anchor="middle">entry 254</text>
+  <text class="m" x="215" y="281.219" text-anchor="middle">0x23_4000</text>
+  <text class="h" x="215" y="390" text-anchor="middle">L4 table (root)</text>
+  <text class="m" x="215" y="408" text-anchor="middle">base 0x10_0000</text>
+  <line class="wire" x1="258" y1="106" x2="258" y2="251.219" marker-end="url(#arrow)"/>
+  <line class="wire" x1="276" y1="269.219" x2="308" y2="269.219" marker-end="url(#arrow)"/>
+  <rect class="memory" x="310" y="170" width="130" height="200" rx="4"/>
+  <line class="die" x1="314" y1="190" x2="436" y2="190" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="210" x2="436" y2="210" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="230" x2="436" y2="230" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="250" x2="436" y2="250" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="270" x2="436" y2="270" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="290" x2="436" y2="290" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="310" x2="436" y2="310" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="330" x2="436" y2="330" stroke-width="0.8"/>
+  <line class="die" x1="314" y1="350" x2="436" y2="350" stroke-width="0.8"/>
+  <rect class="fixed" x="314" y="181.125" width="122" height="34" rx="3"/>
+  <text class="s" x="375" y="195.125" text-anchor="middle">entry 72</text>
+  <text class="m" x="375" y="210.125" text-anchor="middle">0x45_6000</text>
+  <text class="h" x="375" y="390" text-anchor="middle">L3 table</text>
+  <text class="m" x="375" y="408" text-anchor="middle">base 0x23_4000</text>
+  <line class="wire" x1="418" y1="106" x2="418" y2="180.125" marker-end="url(#arrow)"/>
+  <line class="wire" x1="436" y1="198.125" x2="468" y2="198.125" marker-end="url(#arrow)"/>
+  <rect class="memory" x="470" y="170" width="130" height="200" rx="4"/>
+  <line class="die" x1="474" y1="190" x2="596" y2="190" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="210" x2="596" y2="210" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="230" x2="596" y2="230" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="250" x2="596" y2="250" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="270" x2="596" y2="270" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="290" x2="596" y2="290" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="310" x2="596" y2="310" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="330" x2="596" y2="330" stroke-width="0.8"/>
+  <line class="die" x1="474" y1="350" x2="596" y2="350" stroke-width="0.8"/>
+  <rect class="fixed" x="474" y="316.281" width="122" height="34" rx="3"/>
+  <text class="s" x="535" y="330.281" text-anchor="middle">entry 418</text>
+  <text class="m" x="535" y="345.281" text-anchor="middle">0x67_8000</text>
+  <text class="h" x="535" y="390" text-anchor="middle">L2 table</text>
+  <text class="m" x="535" y="408" text-anchor="middle">base 0x45_6000</text>
+  <line class="wire" x1="578" y1="106" x2="578" y2="315.281" marker-end="url(#arrow)"/>
+  <line class="wire" x1="596" y1="333.281" x2="628" y2="333.281" marker-end="url(#arrow)"/>
+  <rect class="memory" x="630" y="170" width="130" height="200" rx="4"/>
+  <line class="die" x1="634" y1="190" x2="756" y2="190" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="210" x2="756" y2="210" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="230" x2="756" y2="230" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="250" x2="756" y2="250" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="270" x2="756" y2="270" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="290" x2="756" y2="290" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="310" x2="756" y2="310" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="330" x2="756" y2="330" stroke-width="0.8"/>
+  <line class="die" x1="634" y1="350" x2="756" y2="350" stroke-width="0.8"/>
+  <rect class="fixed" x="634" y="293.234" width="122" height="34" rx="3"/>
+  <text class="s" x="695" y="307.234" text-anchor="middle">entry 359</text>
+  <text class="m" x="695" y="322.234" text-anchor="middle">0x2_ABCD_E000</text>
+  <text class="h" x="695" y="390" text-anchor="middle">L1 table</text>
+  <text class="m" x="695" y="408" text-anchor="middle">base 0x67_8000</text>
+  <line class="wire" x1="738" y1="106" x2="738" y2="292.234" marker-end="url(#arrow)"/>
+  <line class="wire" x1="756" y1="310.234" x2="788" y2="310.234" marker-end="url(#arrow)"/>
+  <rect class="memory" x="790" y="170" width="110" height="200" rx="4"/>
+  <rect class="fixed" x="794" y="294.18" width="102" height="22" rx="3"/>
+  <text class="m" x="845" y="309.18" text-anchor="middle">+0xABC</text>
+  <text class="h" x="845" y="390" text-anchor="middle">Data page</text>
+  <text class="m" x="845" y="408" text-anchor="middle">0x2_ABCD_E000</text>
+  <line class="wire" x1="870" y1="106" x2="870" y2="293.18" marker-end="url(#arrow)"/>
+  <rect class="control" x="16" y="222" width="116" height="64" rx="6"/>
+  <text class="t" x="74" y="241.5" text-anchor="middle">Page-table</text>
+  <text class="t" x="74" y="258.5" text-anchor="middle">base register</text>
+  <text class="t" x="74" y="275.5" text-anchor="middle">0x10_0000</text>
+  <line class="wire" x1="132" y1="254" x2="148" y2="254" marker-end="url(#arrow)"/>
+  <text class="t" x="460" y="446" text-anchor="middle">PA = 0x2_ABCD_E000 + 0xABC = 0x2_ABCD_EABC</text>
+  <text class="s" x="460" y="466" text-anchor="middle">entry address = table base + index x 8; four dependent memory reads happen before the data access itself</text>
+  <rect class="fixed" x="330" y="477" width="14" height="14" rx="3"/>
+  <text class="s" x="350" y="488">entry selected by the index</text>
+  <rect class="memory" x="520" y="477" width="14" height="14" rx="3"/>
+  <text class="s" x="540" y="488">4 KiB table or page in memory</text>
+</svg>

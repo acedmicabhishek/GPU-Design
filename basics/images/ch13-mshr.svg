@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="Miss status holding registers: two misses to the same line merge into one entry, so three misses send two requests; the fill answers every waiting request">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="469" rx="12"/>
+  <text class="title" x="470" y="28" text-anchor="middle">MSHRs: three misses, two memory requests</text>
+  <text class="h" x="20" y="56">Misses arriving from L1</text>
+  <rect class="io" x="20" y="70" width="260" height="44" rx="5"/>
+  <text class="m" x="32" y="89">w3: load into r8</text>
+  <text class="s" x="32" y="106">line 0x1A80: primary miss</text>
+  <rect class="io" x="20" y="126" width="260" height="44" rx="5"/>
+  <text class="m" x="32" y="145">w5: load into r2</text>
+  <text class="s" x="32" y="162">line 0x1A80: secondary, merges</text>
+  <rect class="io" x="20" y="182" width="260" height="44" rx="5"/>
+  <text class="m" x="32" y="201">w7: load into r4</text>
+  <text class="s" x="32" y="218">line 0x2B00: primary miss</text>
+  <text class="h" x="340" y="56">MSHR table</text>
+  <text class="s" x="348" y="80">V</text>
+  <text class="s" x="372" y="80">line</text>
+  <text class="s" x="470" y="80">waiting requests</text>
+  <rect class="control" x="340" y="88" width="24" height="44" rx="0"/>
+  <rect class="control" x="364" y="88" width="96" height="44" rx="0"/>
+  <rect class="control" x="460" y="88" width="220" height="44" rx="0"/>
+  <text class="s" x="352" y="115" text-anchor="middle">1</text>
+  <text class="m" x="412" y="115" text-anchor="middle">0x1A80</text>
+  <text class="s" x="470" y="107">w3 r8, lanes 0-31</text>
+  <text class="s" x="470" y="123">w5 r2, lanes 0-15</text>
+  <rect class="control" x="340" y="132" width="24" height="44" rx="0"/>
+  <rect class="control" x="364" y="132" width="96" height="44" rx="0"/>
+  <rect class="control" x="460" y="132" width="220" height="44" rx="0"/>
+  <text class="s" x="352" y="159" text-anchor="middle">1</text>
+  <text class="m" x="412" y="159" text-anchor="middle">0x2B00</text>
+  <text class="s" x="470" y="159">w7 r4, lanes 0-31</text>
+  <rect class="bg" x="340" y="176" width="24" height="44" rx="0"/>
+  <rect class="bg" x="364" y="176" width="96" height="44" rx="0"/>
+  <rect class="bg" x="460" y="176" width="220" height="44" rx="0"/>
+  <text class="s" x="352" y="203" text-anchor="middle">0</text>
+  <rect class="bg" x="340" y="220" width="24" height="44" rx="0"/>
+  <rect class="bg" x="364" y="220" width="96" height="44" rx="0"/>
+  <rect class="bg" x="460" y="220" width="220" height="44" rx="0"/>
+  <text class="s" x="352" y="247" text-anchor="middle">0</text>
+  <text class="s" x="470" y="203">free</text>
+  <text class="s" x="470" y="247">free</text>
+  <path class="wire" d="M280,92 L338,104" marker-end="url(#arrow)"/>
+  <path class="wire" d="M280,148 L338,118" marker-end="url(#arrow)"/>
+  <path class="wire" d="M280,204 L338,150" marker-end="url(#arrow)"/>
+  <rect class="io" x="780" y="88" width="140" height="88" rx="6"/>
+  <text class="t" x="850" y="128" text-anchor="middle">L2 / DRAM</text>
+  <text class="s" x="850" y="146" text-anchor="middle">one request per line</text>
+  <path class="wire" d="M680,110 L778,110" marker-end="url(#arrow)"/>
+  <text class="s" x="729" y="102" text-anchor="middle">read 0x1A80</text>
+  <path class="wire" d="M680,154 L778,154" marker-end="url(#arrow)"/>
+  <text class="s" x="729" y="146" text-anchor="middle">read 0x2B00</text>
+  <path class="wire" d="M850,176 V299 H702" marker-end="url(#arrow)"/>
+  <text class="s" x="858" y="232">data returns</text>
+  <rect class="control" x="400" y="280" width="300" height="38" rx="6"/>
+  <text class="t" x="550" y="304" text-anchor="middle">line 0x1A80 arrives: entry 0 is done</text>
+  <rect class="memory" x="60" y="358" width="220" height="36" rx="5"/>
+  <text class="t" x="170" y="381" text-anchor="middle">write the line into L1</text>
+  <rect class="memory" x="300" y="358" width="220" height="36" rx="5"/>
+  <text class="t" x="410" y="381" text-anchor="middle">w3.r8: 32 lanes get data</text>
+  <rect class="memory" x="540" y="358" width="220" height="36" rx="5"/>
+  <text class="t" x="650" y="381" text-anchor="middle">w5.r2: 16 lanes get data</text>
+  <path class="wire" d="M400,299 H170 V356" marker-end="url(#arrow)"/>
+  <path class="wire" d="M410,318 L410,356" marker-end="url(#arrow)"/>
+  <path class="wire" d="M650,318 L650,356" marker-end="url(#arrow)"/>
+  <text class="t" x="20" y="428">Then the scoreboard bits for w3.r8 and w5.r2 clear, so both warps may issue again, and entry 0 becomes free.</text>
+  <text class="t" x="20" y="448">If every entry is busy (or an entry has no room for another waiter), the next miss must stall the load/store unit.</text>
+</svg>

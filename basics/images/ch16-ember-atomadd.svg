@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Ember ATOMADD: one warp adds flags 1,0,1,1,0,0,1,0 to a counter holding 100; the atomic unit applies lanes 0 to 7 in order, returning old values 100,101,101,102,103,103,103,104 and leaving 104">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="419" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="30" text-anchor="middle">Ember ATOMADD r21, r20, r8: lanes are applied one at a time, in lane order</text>
+  <text class="t" x="24" y="86">lanes</text>
+  <text class="s" x="24" y="102">r20 = &amp;counter</text>
+  <rect class="fixed" x="150" y="128" width="720" height="84" rx="8"/>
+  <text class="t" x="24" y="166">atomic unit</text>
+  <text class="s" x="24" y="182">next to the DRAM</text>
+  <text class="s" x="24" y="196">controller</text>
+  <text class="t" x="24" y="276">r21 returned</text>
+  <text class="s" x="24" y="292">(old value)</text>
+  <rect class="compute" x="160" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="199" y="80" text-anchor="middle">lane 0</text>
+  <text class="m" x="199" y="98" text-anchor="middle">r8 = 1</text>
+  <line class="wire" x1="199" y1="106" x2="199" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="160" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="199" y="158" text-anchor="middle">step 1</text>
+  <text class="m" x="199" y="175" text-anchor="middle">read 100</text>
+  <text class="m" x="199" y="191" text-anchor="middle">write 101</text>
+  <line class="wire" x1="199" y1="198" x2="199" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="160" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="199" y="274" text-anchor="middle">100</text>
+  <rect class="compute" x="248" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="287" y="80" text-anchor="middle">lane 1</text>
+  <text class="m" x="287" y="98" text-anchor="middle">r8 = 0</text>
+  <line class="wire" x1="287" y1="106" x2="287" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="248" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="287" y="158" text-anchor="middle">step 2</text>
+  <text class="m" x="287" y="175" text-anchor="middle">read 101</text>
+  <text class="m" x="287" y="191" text-anchor="middle">write 101</text>
+  <line class="wire" x1="287" y1="198" x2="287" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="248" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="287" y="274" text-anchor="middle">101</text>
+  <rect class="compute" x="336" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="375" y="80" text-anchor="middle">lane 2</text>
+  <text class="m" x="375" y="98" text-anchor="middle">r8 = 1</text>
+  <line class="wire" x1="375" y1="106" x2="375" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="336" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="375" y="158" text-anchor="middle">step 3</text>
+  <text class="m" x="375" y="175" text-anchor="middle">read 101</text>
+  <text class="m" x="375" y="191" text-anchor="middle">write 102</text>
+  <line class="wire" x1="375" y1="198" x2="375" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="336" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="375" y="274" text-anchor="middle">101</text>
+  <rect class="compute" x="424" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="463" y="80" text-anchor="middle">lane 3</text>
+  <text class="m" x="463" y="98" text-anchor="middle">r8 = 1</text>
+  <line class="wire" x1="463" y1="106" x2="463" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="424" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="463" y="158" text-anchor="middle">step 4</text>
+  <text class="m" x="463" y="175" text-anchor="middle">read 102</text>
+  <text class="m" x="463" y="191" text-anchor="middle">write 103</text>
+  <line class="wire" x1="463" y1="198" x2="463" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="424" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="463" y="274" text-anchor="middle">102</text>
+  <rect class="compute" x="512" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="551" y="80" text-anchor="middle">lane 4</text>
+  <text class="m" x="551" y="98" text-anchor="middle">r8 = 0</text>
+  <line class="wire" x1="551" y1="106" x2="551" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="512" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="551" y="158" text-anchor="middle">step 5</text>
+  <text class="m" x="551" y="175" text-anchor="middle">read 103</text>
+  <text class="m" x="551" y="191" text-anchor="middle">write 103</text>
+  <line class="wire" x1="551" y1="198" x2="551" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="512" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="551" y="274" text-anchor="middle">103</text>
+  <rect class="compute" x="600" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="639" y="80" text-anchor="middle">lane 5</text>
+  <text class="m" x="639" y="98" text-anchor="middle">r8 = 0</text>
+  <line class="wire" x1="639" y1="106" x2="639" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="600" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="639" y="158" text-anchor="middle">step 6</text>
+  <text class="m" x="639" y="175" text-anchor="middle">read 103</text>
+  <text class="m" x="639" y="191" text-anchor="middle">write 103</text>
+  <line class="wire" x1="639" y1="198" x2="639" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="600" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="639" y="274" text-anchor="middle">103</text>
+  <rect class="compute" x="688" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="727" y="80" text-anchor="middle">lane 6</text>
+  <text class="m" x="727" y="98" text-anchor="middle">r8 = 1</text>
+  <line class="wire" x1="727" y1="106" x2="727" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="688" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="727" y="158" text-anchor="middle">step 7</text>
+  <text class="m" x="727" y="175" text-anchor="middle">read 103</text>
+  <text class="m" x="727" y="191" text-anchor="middle">write 104</text>
+  <line class="wire" x1="727" y1="198" x2="727" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="688" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="727" y="274" text-anchor="middle">103</text>
+  <rect class="compute" x="776" y="62" width="78" height="44" rx="4"/>
+  <text class="t" x="815" y="80" text-anchor="middle">lane 7</text>
+  <text class="m" x="815" y="98" text-anchor="middle">r8 = 0</text>
+  <line class="wire" x1="815" y1="106" x2="815" y2="140" marker-end="url(#arrow)"/>
+  <rect class="memory" x="776" y="142" width="78" height="56" rx="4"/>
+  <text class="s" x="815" y="158" text-anchor="middle">step 8</text>
+  <text class="m" x="815" y="175" text-anchor="middle">read 104</text>
+  <text class="m" x="815" y="191" text-anchor="middle">write 104</text>
+  <line class="wire" x1="815" y1="198" x2="815" y2="250" marker-end="url(#arrow)"/>
+  <rect class="memory" x="776" y="252" width="78" height="34" rx="4"/>
+  <text class="m" x="815" y="274" text-anchor="middle">104</text>
+  <text class="t" x="24" y="328">Counter in DRAM: 100 before, 104 after. Each lane receives the value just before its own add, so results are</text>
+  <text class="t" x="24" y="348">deterministic, but the warp costs 8 read-modify-writes in a row. The L1 is bypassed (its line invalidated if present).</text>
+  <text class="t" x="24" y="380">Aggregated instead: the workgroup sums its flags first and one lane executes ATOMADD with +4:</text>
+  <text class="t" x="24" y="400">one read-modify-write, old value 100, counter 104.</text>
+</svg>

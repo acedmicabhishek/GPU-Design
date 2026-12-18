@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 480" width="910" height="480" role="img" aria-label="Inside a memory controller: address decode, read and write queues, an FR-FCFS scheduler using bank state and timing counters, the DRAM command and data buses, and a data path with ECC and compression">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="909" height="479" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="455" y="32" text-anchor="middle">Inside one memory controller</text>
+  <rect class="io" x="20" y="150" width="120" height="72" rx="6"/>
+  <text class="h" x="80" y="174.5" text-anchor="middle">L2 slice</text>
+  <text class="s" x="80" y="190.5" text-anchor="middle">misses and</text>
+  <text class="s" x="80" y="206.5" text-anchor="middle">writebacks</text>
+  <line class="wire" x1="140" y1="186" x2="163" y2="186" marker-end="url(#arrow)"/>
+  <rect class="control" x="165" y="150" width="130" height="72" rx="6"/>
+  <text class="t" x="230" y="174.5" text-anchor="middle">Address decode</text>
+  <text class="s" x="230" y="190.5" text-anchor="middle">channel, bank,</text>
+  <text class="s" x="230" y="206.5" text-anchor="middle">row, column</text>
+  <rect class="memory" x="325" y="64" width="170" height="136" rx="6"/>
+  <text class="h" x="410" y="84" text-anchor="middle">Read queue</text>
+  <rect class="io" x="337" y="94" width="146" height="20" rx="3"/>
+  <text class="m" x="410" y="108" text-anchor="middle">bank 0  row 7</text>
+  <rect class="io" x="337" y="119" width="146" height="20" rx="3"/>
+  <text class="m" x="410" y="133" text-anchor="middle">bank 0  row 5</text>
+  <rect class="io" x="337" y="144" width="146" height="20" rx="3"/>
+  <text class="m" x="410" y="158" text-anchor="middle">bank 2  row 9</text>
+  <rect class="io" x="337" y="169" width="146" height="20" rx="3"/>
+  <text class="m" x="410" y="183" text-anchor="middle">bank 0  row 5</text>
+  <rect class="memory" x="325" y="222" width="170" height="112" rx="6"/>
+  <text class="h" x="410" y="242" text-anchor="middle">Write queue</text>
+  <rect class="io" x="337" y="252" width="146" height="20" rx="3"/>
+  <text class="m" x="410" y="266" text-anchor="middle">bank 1  row 4</text>
+  <rect class="io" x="337" y="277" width="146" height="20" rx="3"/>
+  <text class="m" x="410" y="291" text-anchor="middle">bank 3  row 2</text>
+  <text class="s" x="410" y="322" text-anchor="middle">drained in batches</text>
+  <path class="wire" d="M295,176 L310,176 L310,132 L323,132" marker-end="url(#arrow)"/>
+  <path class="wire" d="M295,196 L310,196 L310,278 L323,278" marker-end="url(#arrow)"/>
+  <rect class="control" x="535" y="64" width="150" height="136" rx="6"/>
+  <text class="h" x="610" y="86" text-anchor="middle">Scheduler</text>
+  <text class="t" x="610" y="104" text-anchor="middle">FR-FCFS</text>
+  <text class="s" x="610" y="126" text-anchor="middle">1. ready row hits first</text>
+  <text class="s" x="610" y="142" text-anchor="middle">2. then the oldest</text>
+  <text class="s" x="610" y="158" text-anchor="middle">one legal command</text>
+  <text class="s" x="610" y="174" text-anchor="middle">per DRAM clock</text>
+  <line class="wire" x1="495" y1="132" x2="533" y2="132" marker-end="url(#arrow)"/>
+  <path class="wire" d="M495,262 L515,262 L515,184 L533,184" marker-end="url(#arrow)"/>
+  <rect class="control" x="535" y="222" width="150" height="104" rx="6"/>
+  <text class="h" x="610" y="242" text-anchor="middle">Bank state</text>
+  <text class="m" x="610" y="262" text-anchor="middle">B0: row 5 open</text>
+  <text class="m" x="610" y="278" text-anchor="middle">B1: closed</text>
+  <text class="m" x="610" y="294" text-anchor="middle">B2: row 9 open</text>
+  <text class="s" x="610" y="314" text-anchor="middle">+ timing and refresh timers</text>
+  <line class="wire" x1="610" y1="222" x2="610" y2="202" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="760" y="64" width="130" height="196" rx="6"/>
+  <text class="t" x="825" y="84" text-anchor="middle">DRAM chip(s)</text>
+  <rect class="memory" x="770" y="96" width="52" height="52" rx="6"/>
+  <text class="s" x="796" y="119.5" text-anchor="middle">Bank</text>
+  <text class="s" x="796" y="133.5" text-anchor="middle">0</text>
+  <rect class="memory" x="828" y="96" width="52" height="52" rx="6"/>
+  <text class="s" x="854" y="119.5" text-anchor="middle">Bank</text>
+  <text class="s" x="854" y="133.5" text-anchor="middle">1</text>
+  <rect class="memory" x="770" y="160" width="52" height="52" rx="6"/>
+  <text class="s" x="796" y="183.5" text-anchor="middle">Bank</text>
+  <text class="s" x="796" y="197.5" text-anchor="middle">2</text>
+  <rect class="memory" x="828" y="160" width="52" height="52" rx="6"/>
+  <text class="s" x="854" y="183.5" text-anchor="middle">Bank</text>
+  <text class="s" x="854" y="197.5" text-anchor="middle">3</text>
+  <text class="s" x="825" y="246" text-anchor="middle">... more banks</text>
+  <line class="wire" x1="685" y1="132" x2="758" y2="132" marker-end="url(#arrow)"/>
+  <text class="s" x="722" y="116" text-anchor="middle">command</text>
+  <text class="s" x="722" y="150" text-anchor="middle">ACT RD WR</text>
+  <text class="s" x="722" y="164" text-anchor="middle">PRE REF</text>
+  <rect class="fixed" x="760" y="300" width="130" height="64" rx="6"/>
+  <text class="t" x="825" y="320" text-anchor="middle">Data path</text>
+  <text class="s" x="825" y="338" text-anchor="middle">ECC check / generate</text>
+  <text class="s" x="825" y="354" text-anchor="middle">(de)compression</text>
+  <line class="wire" x1="825" y1="260" x2="825" y2="298" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="833" y="284">data bus</text>
+  <path class="wire" d="M495,312 L522,312 L522,346 L758,346" marker-end="url(#arrow)"/>
+  <text class="s" x="638" y="362" text-anchor="middle">write data</text>
+  <path class="wire" d="M825,364 L825,410 L80,410 L80,224" marker-end="url(#arrow)"/>
+  <text class="s" x="450" y="402" text-anchor="middle">read data back to the L2 slice</text>
+  <rect class="control" x="160" y="447" width="14" height="14" rx="3"/>
+  <text class="s" x="180" y="458">decode, scheduling, state</text>
+  <rect class="memory" x="354" y="447" width="14" height="14" rx="3"/>
+  <text class="s" x="374" y="458">queues / DRAM banks</text>
+  <rect class="fixed" x="512" y="447" width="14" height="14" rx="3"/>
+  <text class="s" x="532" y="458">data processing</text>
+  <rect class="io" x="646" y="447" width="14" height="14" rx="3"/>
+  <text class="s" x="666" y="458">external / neutral</text>
+</svg>

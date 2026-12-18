@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-label="Three multi-GPU topologies: GPUs under a PCIe switch, GPUs fully connected by direct links, and GPUs connected through link switches">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+    <marker id="arrowrev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="429" rx="12"/>
+  <text class="title" x="470" y="30" text-anchor="middle">Connecting several GPUs</text>
+  <rect class="die" x="20" y="46" width="280" height="364" rx="8"/>
+  <rect class="die" x="330" y="46" width="280" height="364" rx="8"/>
+  <rect class="die" x="640" y="46" width="280" height="364" rx="8"/>
+  <text class="h" x="160" y="70" text-anchor="middle">PCIe tree</text>
+  <text class="h" x="470" y="70" text-anchor="middle">Direct GPU-to-GPU links</text>
+  <text class="h" x="780" y="70" text-anchor="middle">Switched GPU fabric</text>
+
+  <!-- pcie tree -->
+  <rect class="io" x="90" y="86" width="140" height="40" rx="4"/>
+  <text class="s" x="160" y="109.5" text-anchor="middle">CPU + root complex</text>
+  <rect class="io" x="100" y="160" width="120" height="34" rx="4"/>
+  <text class="s" x="160" y="180.5" text-anchor="middle">PCIe switch</text>
+  <path class="wire" d="M160,128 L160,158" marker-end="url(#arrow)" marker-start="url(#arrowrev)"/>
+  <path class="wire" d="M160,196 L160,214"/>
+  <path class="wire" d="M66,214 L264,214"/>
+  <path class="wire" d="M66,214 L66,238" marker-end="url(#arrow)"/>
+  <rect class="compute" x="40" y="240" width="52" height="36" rx="4"/>
+  <text class="s" x="66" y="261.5" text-anchor="middle">GPU 0</text>
+  <path class="wire" d="M132,214 L132,238" marker-end="url(#arrow)"/>
+  <rect class="compute" x="106" y="240" width="52" height="36" rx="4"/>
+  <text class="s" x="132" y="261.5" text-anchor="middle">GPU 1</text>
+  <path class="wire" d="M198,214 L198,238" marker-end="url(#arrow)"/>
+  <rect class="compute" x="172" y="240" width="52" height="36" rx="4"/>
+  <text class="s" x="198" y="261.5" text-anchor="middle">GPU 2</text>
+  <path class="wire" d="M264,214 L264,238" marker-end="url(#arrow)"/>
+  <rect class="compute" x="238" y="240" width="52" height="36" rx="4"/>
+  <text class="s" x="264" y="261.5" text-anchor="middle">GPU 3</text>
+  <path class="wire" d="M46,238 L46,177 L98,177" stroke-dasharray="5 4"/>
+  <path class="wire" d="M222,177 L282,177 L282,238" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+  <text class="s" x="160" y="300" text-anchor="middle">dashed: peer-to-peer from GPU 0</text>
+  <text class="s" x="160" y="316" text-anchor="middle">to GPU 3 through the switch</text>
+  <text class="s" x="160" y="342" text-anchor="middle">GPU-to-GPU traffic shares the</text>
+  <text class="s" x="160" y="359" text-anchor="middle">PCIe lanes, at PCIe speed (for</text>
+  <text class="s" x="160" y="376" text-anchor="middle">example about 63 GB/s each way</text>
+  <text class="s" x="160" y="393" text-anchor="middle">for PCIe 5.0 x16).</text>
+
+  <!-- direct links -->
+  <path class="wire" d="M430,128 L570,128"/>
+  <path class="wire" d="M430,128 L430,248"/>
+  <path class="wire" d="M430,128 L570,248"/>
+  <path class="wire" d="M570,128 L430,248"/>
+  <path class="wire" d="M570,128 L570,248"/>
+  <path class="wire" d="M430,248 L570,248"/>
+  <rect class="compute" x="400" y="110" width="60" height="36" rx="4"/>
+  <text class="s" x="430" y="131.5" text-anchor="middle">GPU 0</text>
+  <rect class="compute" x="540" y="110" width="60" height="36" rx="4"/>
+  <text class="s" x="570" y="131.5" text-anchor="middle">GPU 1</text>
+  <rect class="compute" x="400" y="230" width="60" height="36" rx="4"/>
+  <text class="s" x="430" y="251.5" text-anchor="middle">GPU 2</text>
+  <rect class="compute" x="540" y="230" width="60" height="36" rx="4"/>
+  <text class="s" x="570" y="251.5" text-anchor="middle">GPU 3</text>
+  <text class="s" x="470" y="300" text-anchor="middle">every pair has its own link</text>
+  <text class="s" x="470" y="342" text-anchor="middle">Each GPU has several high-speed</text>
+  <text class="s" x="470" y="359" text-anchor="middle">ports. Full connection is practical</text>
+  <text class="s" x="470" y="376" text-anchor="middle">for a handful of GPUs; links to the</text>
+  <text class="s" x="470" y="393" text-anchor="middle">CPU still use PCIe or a host link.</text>
+
+  <!-- switched fabric -->
+  <path class="wire" d="M686,126 L730,170"/>
+  <path class="wire" d="M686,240 L730,200"/>
+  <path class="wire" d="M750,126 L730,170"/>
+  <path class="wire" d="M750,240 L730,200"/>
+  <path class="wire" d="M814,126 L730,170"/>
+  <path class="wire" d="M814,240 L730,200"/>
+  <path class="wire" d="M878,126 L730,170"/>
+  <path class="wire" d="M878,240 L730,200"/>
+  <path class="wire" d="M686,126 L840,170"/>
+  <path class="wire" d="M686,240 L840,200"/>
+  <path class="wire" d="M750,126 L840,170"/>
+  <path class="wire" d="M750,240 L840,200"/>
+  <path class="wire" d="M814,126 L840,170"/>
+  <path class="wire" d="M814,240 L840,200"/>
+  <path class="wire" d="M878,126 L840,170"/>
+  <path class="wire" d="M878,240 L840,200"/>
+  <rect class="io" x="690" y="170" width="80" height="30" rx="4"/>
+  <text class="s" x="730" y="188.5" text-anchor="middle">switch</text>
+  <rect class="io" x="800" y="170" width="80" height="30" rx="4"/>
+  <text class="s" x="840" y="188.5" text-anchor="middle">switch</text>
+  <rect class="compute" x="662" y="90" width="48" height="36" rx="4"/>
+  <text class="s" x="686" y="111.5" text-anchor="middle">GPU 0</text>
+  <rect class="compute" x="662" y="240" width="48" height="36" rx="4"/>
+  <text class="s" x="686" y="261.5" text-anchor="middle">GPU 4</text>
+  <rect class="compute" x="726" y="90" width="48" height="36" rx="4"/>
+  <text class="s" x="750" y="111.5" text-anchor="middle">GPU 1</text>
+  <rect class="compute" x="726" y="240" width="48" height="36" rx="4"/>
+  <text class="s" x="750" y="261.5" text-anchor="middle">GPU 5</text>
+  <rect class="compute" x="790" y="90" width="48" height="36" rx="4"/>
+  <text class="s" x="814" y="111.5" text-anchor="middle">GPU 2</text>
+  <rect class="compute" x="790" y="240" width="48" height="36" rx="4"/>
+  <text class="s" x="814" y="261.5" text-anchor="middle">GPU 6</text>
+  <rect class="compute" x="854" y="90" width="48" height="36" rx="4"/>
+  <text class="s" x="878" y="111.5" text-anchor="middle">GPU 3</text>
+  <rect class="compute" x="854" y="240" width="48" height="36" rx="4"/>
+  <text class="s" x="878" y="261.5" text-anchor="middle">GPU 7</text>
+  <text class="s" x="780" y="300" text-anchor="middle">every GPU links to every switch</text>
+  <text class="s" x="780" y="342" text-anchor="middle">Any GPU reaches any other at full</text>
+  <text class="s" x="780" y="359" text-anchor="middle">link bandwidth in two hops. More</text>
+  <text class="s" x="780" y="376" text-anchor="middle">switches and tiers extend the same</text>
+  <text class="s" x="780" y="393" text-anchor="middle">domain to whole racks.</text>
+</svg>

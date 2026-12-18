@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 664" width="940" height="664" role="img" aria-label="Four-stage fused multiply-add pipeline used for FADD, FSUB, FMUL and FFMA">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="663" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="26" text-anchor="middle">One lane of the FMA pipeline: FADD, FSUB, FMUL and FFMA share it</text>
+  <rect class="io" x="170" y="44" width="740" height="30" rx="6"/>
+  <text class="t" x="540.0" y="62.8" text-anchor="middle">inputs per lane: a = rs1, b = rs2, c = rs3, and the opcode</text>
+  <text class="h" x="22" y="131.1">Stage 1</text>
+  <text class="s" x="22" y="145.9">cycle X1</text>
+  <text class="s" x="22" y="159.9">select, unpack,</text>
+  <text class="s" x="22" y="173.9">multiply</text>
+  <rect class="control" x="170" y="100" width="220" height="96" rx="6"/>
+  <text class="h" x="280.0" y="122.1" text-anchor="middle">Operand select</text>
+  <text class="m" x="280.0" y="137.6" text-anchor="middle">FADD  a × 1.0 + b</text>
+  <text class="m" x="280.0" y="152.6" text-anchor="middle">FSUB  a × 1.0 + (-b)</text>
+  <text class="m" x="280.0" y="167.6" text-anchor="middle">FMUL  a × b + (-0.0)</text>
+  <text class="m" x="280.0" y="182.6" text-anchor="middle">FFMA  a × b + c</text>
+  <rect class="compute" x="410" y="100" width="150" height="96" rx="6"/>
+  <text class="h" x="485.0" y="131.1" text-anchor="middle">Unpack</text>
+  <text class="s" x="485.0" y="145.9" text-anchor="middle">sign, exponent,</text>
+  <text class="s" x="485.0" y="159.9" text-anchor="middle">significand;</text>
+  <text class="s" x="485.0" y="173.9" text-anchor="middle">denormal = 0</text>
+  <rect class="compute" x="580" y="100" width="160" height="96" rx="6"/>
+  <text class="h" x="660.0" y="131.1" text-anchor="middle">24 × 24 multiply</text>
+  <text class="s" x="660.0" y="145.9" text-anchor="middle">exact 48-bit product</text>
+  <text class="s" x="660.0" y="159.9" text-anchor="middle">(DSP blocks)</text>
+  <text class="s" x="660.0" y="173.9" text-anchor="middle">E = ea + eb - 127</text>
+  <rect class="control" x="760" y="100" width="150" height="96" rx="6"/>
+  <text class="h" x="835.0" y="131.1" text-anchor="middle">Special cases</text>
+  <text class="s" x="835.0" y="145.9" text-anchor="middle">NaN, inf,</text>
+  <text class="s" x="835.0" y="159.9" text-anchor="middle">inf × 0, inf - inf</text>
+  <text class="s" x="835.0" y="173.9" text-anchor="middle">become flags</text>
+  <path class="wire" d="M280,74 L280,99" marker-end="url(#arrow)"/>
+  <path class="wire" d="M835,74 L835,99" marker-end="url(#arrow)"/>
+  <path class="wire" d="M390,148 L409,148" marker-end="url(#arrow)"/>
+  <path class="wire" d="M560,148 L579,148" marker-end="url(#arrow)"/>
+  <path class="wire" d="M660,196 L660,215" marker-end="url(#arrow)"/>
+  <path class="wire" d="M835,196 L835,215" marker-end="url(#arrow)"/>
+  <text class="s" x="668" y="210">product + addend</text>
+  <rect class="io" x="170" y="216" width="740" height="8" rx="2"/>
+  <text class="s" x="160" y="224" text-anchor="end">register</text>
+  <text class="h" x="22" y="264.1">Stage 2</text>
+  <text class="s" x="22" y="278.9">cycle X2</text>
+  <text class="s" x="22" y="292.9">order and</text>
+  <text class="s" x="22" y="306.9">align</text>
+  <path class="wire" d="M270,224 L270,245" marker-end="url(#arrow)"/>
+  <rect class="compute" x="170" y="246" width="200" height="70" rx="6"/>
+  <text class="h" x="270.0" y="271.1" text-anchor="middle">Normalize product</text>
+  <text class="s" x="270.0" y="285.9" text-anchor="middle">leading 1 to bit 47</text>
+  <text class="s" x="270.0" y="299.9" text-anchor="middle">(product lies in [1, 4))</text>
+  <rect class="compute" x="390" y="246" width="200" height="70" rx="6"/>
+  <text class="h" x="490.0" y="271.1" text-anchor="middle">Order by magnitude</text>
+  <text class="s" x="490.0" y="285.9" text-anchor="middle">big term, small term</text>
+  <text class="s" x="490.0" y="299.9" text-anchor="middle">d = E_big - E_small</text>
+  <rect class="compute" x="610" y="246" width="300" height="70" rx="6"/>
+  <text class="h" x="760.0" y="271.1" text-anchor="middle">Align the small term</text>
+  <text class="s" x="760.0" y="285.9" text-anchor="middle">shift right by min(d, 52)</text>
+  <text class="s" x="760.0" y="299.9" text-anchor="middle">bits shifted out are ORed into sticky</text>
+  <path class="wire" d="M370,281 L389,281" marker-end="url(#arrow)"/>
+  <path class="wire" d="M590,281 L609,281" marker-end="url(#arrow)"/>
+  <path class="wire" d="M760,316 L760,337" marker-end="url(#arrow)"/>
+  <text class="s" x="768" y="332">two 51-bit terms</text>
+  <rect class="io" x="170" y="338" width="740" height="8" rx="2"/>
+  <text class="s" x="160" y="346" text-anchor="end">register</text>
+  <text class="h" x="22" y="376.1">Stage 3</text>
+  <text class="s" x="22" y="390.9">cycle X3</text>
+  <text class="s" x="22" y="404.9">add, count</text>
+  <text class="s" x="22" y="418.9">zeros</text>
+  <path class="wire" d="M335,346 L335,365" marker-end="url(#arrow)"/>
+  <rect class="compute" x="170" y="366" width="330" height="54" rx="6"/>
+  <text class="h" x="335.0" y="390.1" text-anchor="middle">Add or subtract</text>
+  <text class="s" x="335.0" y="404.9" text-anchor="middle">52 bits: carry, 48 bits, guard, round, sticky</text>
+  <rect class="compute" x="520" y="366" width="390" height="54" rx="6"/>
+  <text class="h" x="715.0" y="390.1" text-anchor="middle">Count leading zeros</text>
+  <text class="s" x="715.0" y="404.9" text-anchor="middle">how far to shift left to normalize</text>
+  <path class="wire" d="M500,393 L519,393" marker-end="url(#arrow)"/>
+  <path class="wire" d="M335,420 L335,439" marker-end="url(#arrow)"/>
+  <path class="wire" d="M715,420 L715,439" marker-end="url(#arrow)"/>
+  <text class="s" x="343" y="434">52-bit sum</text>
+  <text class="s" x="723" y="434">6-bit count</text>
+  <rect class="io" x="170" y="440" width="740" height="8" rx="2"/>
+  <text class="s" x="160" y="448" text-anchor="end">register</text>
+  <text class="h" x="22" y="494.1">Stage 4</text>
+  <text class="s" x="22" y="508.9">cycle X4</text>
+  <text class="s" x="22" y="522.9">normalize,</text>
+  <text class="s" x="22" y="536.9">round, pack</text>
+  <path class="wire" d="M270,448 L270,469" marker-end="url(#arrow)"/>
+  <rect class="compute" x="170" y="470" width="200" height="82" rx="6"/>
+  <text class="h" x="270.0" y="501.1" text-anchor="middle">Normalize</text>
+  <text class="s" x="270.0" y="515.9" text-anchor="middle">left by the count, or</text>
+  <text class="s" x="270.0" y="529.9" text-anchor="middle">right by 1 on a carry</text>
+  <rect class="compute" x="390" y="470" width="230" height="82" rx="6"/>
+  <text class="h" x="505.0" y="494.1" text-anchor="middle">Round to nearest even</text>
+  <text class="s" x="505.0" y="508.9" text-anchor="middle">up if guard and</text>
+  <text class="s" x="505.0" y="522.9" text-anchor="middle">(sticky or lsb)</text>
+  <text class="s" x="505.0" y="536.9" text-anchor="middle">may bump the exponent</text>
+  <rect class="compute" x="640" y="470" width="270" height="82" rx="6"/>
+  <text class="h" x="775.0" y="494.1" text-anchor="middle">Pack</text>
+  <text class="s" x="775.0" y="508.9" text-anchor="middle">E &gt;= 255: infinity</text>
+  <text class="s" x="775.0" y="522.9" text-anchor="middle">E &lt;= 0: flush to signed zero</text>
+  <text class="s" x="775.0" y="536.9" text-anchor="middle">flags win; NaN = 0x7FC00000</text>
+  <path class="wire" d="M370,511 L389,511" marker-end="url(#arrow)"/>
+  <path class="wire" d="M620,511 L639,511" marker-end="url(#arrow)"/>
+  <path class="wire" d="M775,552 L774.9,573" marker-end="url(#arrow)"/>
+  <text class="s" x="783" y="568">32 bits</text>
+  <rect class="io" x="170" y="574" width="740" height="8" rx="2"/>
+  <text class="s" x="160" y="582" text-anchor="end">output register</text>
+  <path class="wire" d="M540,582 L540,595" marker-end="url(#arrow)"/>
+  <rect class="io" x="420" y="596" width="240" height="28" rx="6"/>
+  <text class="t" x="540.0" y="613.8" text-anchor="middle">y: FP32 result, to the W stage</text>
+  <rect class="control" x="174.8" y="636" width="16" height="16" rx="3"/>
+  <text class="t" x="198.8" y="649">Selection and special cases</text>
+  <rect class="compute" x="429.2" y="636" width="16" height="16" rx="3"/>
+  <text class="t" x="453.2" y="649">Arithmetic</text>
+  <rect class="io" x="561.2" y="636" width="16" height="16" rx="3"/>
+  <text class="t" x="585.2" y="649">Inputs, registers, output</text>
+</svg>

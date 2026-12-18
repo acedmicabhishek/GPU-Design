@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 690" width="900" height="690" role="img" aria-label="The emberc and ember_as pipeline applied to one statement of vadd">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="689" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">From one line of Ember-C to machine code</text>
+  <rect class="io" x="30" y="56" width="200" height="48" rx="6"/>
+  <text class="h" x="130.0" y="77.5" text-anchor="middle">Source text</text>
+  <text class="s" x="130.0" y="91.5" text-anchor="middle">kernels/vadd.ec, line 5</text>
+  <rect class="io" x="260" y="56" width="610" height="48" rx="6"/>
+  <text class="m" x="565.0" y="85" text-anchor="middle">c[i] = a[i] + b[i];</text>
+  <polyline class="wire" points="130.0,104 130.0,140" marker-end="url(#arr)"/>
+  <rect class="control" x="144.0" y="110.0" width="170" height="24" rx="12"/>
+  <text class="s" x="229.0" y="125.0" text-anchor="middle">lexer: tokenize()</text>
+  <rect class="io" x="30" y="142" width="200" height="64" rx="6"/>
+  <text class="h" x="130.0" y="171.5" text-anchor="middle">Tokens</text>
+  <text class="s" x="130.0" y="185.5" text-anchor="middle">(kind, text, line)</text>
+  <rect class="io" x="260" y="142" width="610" height="64" rx="6"/>
+  <rect class="memory" x="278" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="294" y="169" text-anchor="middle">c</text>
+  <text class="s" x="294" y="195" text-anchor="middle">id</text>
+  <rect class="memory" x="317" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="333" y="169" text-anchor="middle">[</text>
+  <text class="s" x="333" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="356" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="372" y="169" text-anchor="middle">i</text>
+  <text class="s" x="372" y="195" text-anchor="middle">id</text>
+  <rect class="memory" x="395" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="411" y="169" text-anchor="middle">]</text>
+  <text class="s" x="411" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="434" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="450" y="169" text-anchor="middle">=</text>
+  <text class="s" x="450" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="473" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="489" y="169" text-anchor="middle">a</text>
+  <text class="s" x="489" y="195" text-anchor="middle">id</text>
+  <rect class="memory" x="512" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="528" y="169" text-anchor="middle">[</text>
+  <text class="s" x="528" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="551" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="567" y="169" text-anchor="middle">i</text>
+  <text class="s" x="567" y="195" text-anchor="middle">id</text>
+  <rect class="memory" x="590" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="606" y="169" text-anchor="middle">]</text>
+  <text class="s" x="606" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="629" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="645" y="169" text-anchor="middle">+</text>
+  <text class="s" x="645" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="668" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="684" y="169" text-anchor="middle">b</text>
+  <text class="s" x="684" y="195" text-anchor="middle">id</text>
+  <rect class="memory" x="707" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="723" y="169" text-anchor="middle">[</text>
+  <text class="s" x="723" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="746" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="762" y="169" text-anchor="middle">i</text>
+  <text class="s" x="762" y="195" text-anchor="middle">id</text>
+  <rect class="memory" x="785" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="801" y="169" text-anchor="middle">]</text>
+  <text class="s" x="801" y="195" text-anchor="middle">op</text>
+  <rect class="memory" x="824" y="151" width="32" height="26" rx="4"/>
+  <text class="m" x="840" y="169" text-anchor="middle">;</text>
+  <text class="s" x="840" y="195" text-anchor="middle">op</text>
+  <polyline class="wire" points="130.0,206 130.0,242" marker-end="url(#arr)"/>
+  <rect class="control" x="144.0" y="212.0" width="170" height="24" rx="12"/>
+  <text class="s" x="229.0" y="227.0" text-anchor="middle">parser: recursive descent</text>
+  <rect class="io" x="30" y="244" width="200" height="150" rx="6"/>
+  <text class="h" x="130.0" y="316.5" text-anchor="middle">Syntax tree (AST)</text>
+  <text class="s" x="130.0" y="330.5" text-anchor="middle">Node objects</text>
+  <rect class="io" x="260" y="244" width="610" height="150" rx="6"/>
+  <line class="wire" x1="565" y1="284" x2="430" y2="308"/>
+  <line class="wire" x1="565" y1="284" x2="700" y2="308"/>
+  <line class="wire" x1="700" y1="336" x2="610" y2="354"/>
+  <line class="wire" x1="700" y1="336" x2="790" y2="354"/>
+  <rect class="memory" x="510.0" y="256" width="110" height="28" rx="6"/>
+  <text class="m" x="565" y="275" text-anchor="middle">assign</text>
+  <rect class="memory" x="375.0" y="308" width="110" height="28" rx="6"/>
+  <text class="m" x="430" y="327" text-anchor="middle">index c[i]</text>
+  <rect class="memory" x="645.0" y="308" width="110" height="28" rx="6"/>
+  <text class="m" x="700" y="327" text-anchor="middle">bin +</text>
+  <rect class="memory" x="555.0" y="354" width="110" height="28" rx="6"/>
+  <text class="m" x="610" y="373" text-anchor="middle">index a[i]</text>
+  <rect class="memory" x="735.0" y="354" width="110" height="28" rx="6"/>
+  <text class="m" x="790" y="373" text-anchor="middle">index b[i]</text>
+  <text class="s" x="274" y="300">target</text>
+  <text class="s" x="274" y="314">(store here)</text>
+  <text class="s" x="856" y="300" text-anchor="end">value</text>
+  <text class="s" x="856" y="314" text-anchor="end">(compute this)</text>
+  <polyline class="wire" points="130.0,394 130.0,430" marker-end="url(#arr)"/>
+  <rect class="control" x="144.0" y="400.0" width="170" height="24" rx="12"/>
+  <text class="s" x="229.0" y="415.0" text-anchor="middle">code generator: CodeGen</text>
+  <rect class="io" x="30" y="432" width="200" height="124" rx="6"/>
+  <text class="h" x="130.0" y="491.5" text-anchor="middle">Ember assembly</text>
+  <text class="s" x="130.0" y="505.5" text-anchor="middle">text, one line each</text>
+  <rect class="io" x="260" y="432" width="610" height="124" rx="6"/>
+  <text class="s" x="276" y="452">registers: r1 = a, r2 = b, r3 = c (parameters), r5 = i;  r6-r9 are temporaries</text>
+  <text class="m" x="276" y="474">SHLI r6, r5, 2</text>
+  <text class="m" x="408" y="474">; i * 4</text>
+  <text class="m" x="276" y="490">ADD  r6, r3, r6</text>
+  <text class="m" x="408" y="490">; &amp;c[i]</text>
+  <text class="m" x="276" y="506">SHLI r7, r5, 2</text>
+  <text class="m" x="276" y="522">ADD  r7, r1, r7</text>
+  <text class="m" x="408" y="522">; &amp;a[i]</text>
+  <text class="m" x="276" y="538">LDW  r8, 0(r7)</text>
+  <text class="m" x="408" y="538">; a[i]</text>
+  <text class="m" x="576" y="474">SHLI r7, r5, 2</text>
+  <text class="m" x="576" y="490">ADD  r7, r2, r7</text>
+  <text class="m" x="708" y="490">; &amp;b[i]</text>
+  <text class="m" x="576" y="506">LDW  r9, 0(r7)</text>
+  <text class="m" x="708" y="506">; b[i]</text>
+  <text class="m" x="576" y="522">FADD r7, r8, r9</text>
+  <text class="m" x="708" y="522">; a[i] + b[i]</text>
+  <text class="m" x="576" y="538">STW  r7, 0(r6)</text>
+  <text class="m" x="708" y="538">; c[i] = ...</text>
+  <polyline class="wire" points="130.0,556 130.0,592" marker-end="url(#arr)"/>
+  <rect class="control" x="144.0" y="562.0" width="170" height="24" rx="12"/>
+  <text class="s" x="229.0" y="577.0" text-anchor="middle">assembler: two passes</text>
+  <rect class="io" x="30" y="594" width="200" height="64" rx="6"/>
+  <text class="h" x="130.0" y="623.5" text-anchor="middle">Machine code</text>
+  <text class="s" x="130.0" y="637.5" text-anchor="middle">32-bit words</text>
+  <rect class="memory" x="260" y="594" width="610" height="64" rx="6"/>
+  <text class="m" x="326" y="620" text-anchor="middle">0x50c50002</text>
+  <text class="m" x="444" y="620" text-anchor="middle">0x04c33000</text>
+  <text class="m" x="562" y="620" text-anchor="middle">0x50e50002</text>
+  <text class="m" x="680" y="620" text-anchor="middle">0x04e13800</text>
+  <text class="m" x="798" y="620" text-anchor="middle">0xc1070000</text>
+  <text class="m" x="326" y="642" text-anchor="middle">0x50e50002</text>
+  <text class="m" x="444" y="642" text-anchor="middle">0x04e23800</text>
+  <text class="m" x="562" y="642" text-anchor="middle">0xc1270000</text>
+  <text class="m" x="680" y="642" text-anchor="middle">0x80e84800</text>
+  <text class="m" x="798" y="642" text-anchor="middle">0xc4e60000</text>
+</svg>

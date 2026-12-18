@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" width="940" height="380" role="img" aria-label="Variable-rate shading: a shading-rate image and the shader runs it saves">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="379" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="250" y="40" text-anchor="middle">A shading-rate image (one entry per screen tile)</text>
+  <rect class="io" x="26" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="54" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="82" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="110" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="138" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="166" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="194" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="222" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="250" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="278" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="306" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="334" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="362" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="390" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="418" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="62" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="54" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="82" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="110" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="138" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="166" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="194" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="222" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="250" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="278" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="306" y="90" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="334" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="362" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="390" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="418" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="90" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="118" width="28" height="28" rx="0"/>
+  <rect class="io" x="54" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="82" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="110" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="138" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="166" y="118" width="28" height="28" rx="0"/>
+  <rect class="compute" x="194" y="118" width="28" height="28" rx="0"/>
+  <rect class="compute" x="222" y="118" width="28" height="28" rx="0"/>
+  <rect class="compute" x="250" y="118" width="28" height="28" rx="0"/>
+  <rect class="compute" x="278" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="306" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="334" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="362" y="118" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="390" y="118" width="28" height="28" rx="0"/>
+  <rect class="io" x="418" y="118" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="118" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="146" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="54" y="146" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="82" y="146" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="110" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="138" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="166" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="194" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="222" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="250" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="278" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="306" y="146" width="28" height="28" rx="0"/>
+  <rect class="compute" x="334" y="146" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="362" y="146" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="390" y="146" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="418" y="146" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="146" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="174" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="54" y="174" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="82" y="174" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="110" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="138" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="166" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="194" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="222" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="250" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="278" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="306" y="174" width="28" height="28" rx="0"/>
+  <rect class="compute" x="334" y="174" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="362" y="174" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="390" y="174" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="418" y="174" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="174" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="202" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="54" y="202" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="82" y="202" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="110" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="138" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="166" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="194" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="222" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="250" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="278" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="306" y="202" width="28" height="28" rx="0"/>
+  <rect class="compute" x="334" y="202" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="362" y="202" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="390" y="202" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="418" y="202" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="202" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="230" width="28" height="28" rx="0"/>
+  <rect class="io" x="54" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="82" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="110" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="138" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="166" y="230" width="28" height="28" rx="0"/>
+  <rect class="compute" x="194" y="230" width="28" height="28" rx="0"/>
+  <rect class="compute" x="222" y="230" width="28" height="28" rx="0"/>
+  <rect class="compute" x="250" y="230" width="28" height="28" rx="0"/>
+  <rect class="compute" x="278" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="306" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="334" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="362" y="230" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="390" y="230" width="28" height="28" rx="0"/>
+  <rect class="io" x="418" y="230" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="230" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="54" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="82" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="110" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="138" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="166" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="194" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="222" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="250" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="278" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="306" y="258" width="28" height="28" rx="0"/>
+  <rect class="fixed" x="334" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="362" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="390" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="418" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="258" width="28" height="28" rx="0"/>
+  <rect class="io" x="26" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="54" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="82" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="110" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="138" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="166" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="194" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="222" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="250" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="278" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="306" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="334" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="362" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="390" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="418" y="286" width="28" height="28" rx="0"/>
+  <rect class="io" x="446" y="286" width="28" height="28" rx="0"/>
+  <text class="s" x="250" y="336" text-anchor="middle">foveated example: full rate in the middle, coarser toward the edges</text>
+  <rect class="compute" x="26" y="344" width="16" height="16" rx="3"/>
+  <text class="t" x="50" y="357">1×1 (32 tiles)</text>
+  <rect class="fixed" x="176" y="344" width="16" height="16" rx="3"/>
+  <text class="t" x="200" y="357">2×2 (50 tiles)</text>
+  <rect class="io" x="326" y="344" width="16" height="16" rx="3"/>
+  <text class="t" x="350" y="357">4×4 (62 tiles)</text>
+  <text class="h" x="720" y="40" text-anchor="middle">One 4×4-pixel block at each rate</text>
+  <rect class="bg" x="530" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="530" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="530" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="530" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="546" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="546" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="546" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="546" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="562" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="562" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="562" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="562" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="578" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="578" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="578" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="578" y="118" width="16" height="16" rx="0"/>
+  <rect class="wire" x="530" y="70" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="538" cy="78" r="3.5"/>
+  <rect class="wire" x="530" y="86" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="538" cy="94" r="3.5"/>
+  <rect class="wire" x="530" y="102" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="538" cy="110" r="3.5"/>
+  <rect class="wire" x="530" y="118" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="538" cy="126" r="3.5"/>
+  <rect class="wire" x="546" y="70" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="554" cy="78" r="3.5"/>
+  <rect class="wire" x="546" y="86" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="554" cy="94" r="3.5"/>
+  <rect class="wire" x="546" y="102" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="554" cy="110" r="3.5"/>
+  <rect class="wire" x="546" y="118" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="554" cy="126" r="3.5"/>
+  <rect class="wire" x="562" y="70" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="570" cy="78" r="3.5"/>
+  <rect class="wire" x="562" y="86" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="570" cy="94" r="3.5"/>
+  <rect class="wire" x="562" y="102" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="570" cy="110" r="3.5"/>
+  <rect class="wire" x="562" y="118" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="570" cy="126" r="3.5"/>
+  <rect class="wire" x="578" y="70" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="586" cy="78" r="3.5"/>
+  <rect class="wire" x="578" y="86" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="586" cy="94" r="3.5"/>
+  <rect class="wire" x="578" y="102" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="586" cy="110" r="3.5"/>
+  <rect class="wire" x="578" y="118" width="16" height="16" rx="0"/>
+  <circle class="dot" cx="586" cy="126" r="3.5"/>
+  <text class="t" x="562" y="158" text-anchor="middle">1×1: 16 runs</text>
+  <rect class="bg" x="665" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="665" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="665" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="665" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="681" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="681" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="681" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="681" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="697" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="697" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="697" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="697" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="713" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="713" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="713" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="713" y="118" width="16" height="16" rx="0"/>
+  <rect class="wire" x="665" y="70" width="32" height="32" rx="0"/>
+  <circle class="dot" cx="681" cy="86" r="3.5"/>
+  <rect class="wire" x="665" y="102" width="32" height="32" rx="0"/>
+  <circle class="dot" cx="681" cy="118" r="3.5"/>
+  <rect class="wire" x="697" y="70" width="32" height="32" rx="0"/>
+  <circle class="dot" cx="713" cy="86" r="3.5"/>
+  <rect class="wire" x="697" y="102" width="32" height="32" rx="0"/>
+  <circle class="dot" cx="713" cy="118" r="3.5"/>
+  <text class="t" x="697" y="158" text-anchor="middle">2×2: 4 runs</text>
+  <rect class="bg" x="800" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="800" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="800" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="800" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="816" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="816" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="816" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="816" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="832" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="832" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="832" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="832" y="118" width="16" height="16" rx="0"/>
+  <rect class="bg" x="848" y="70" width="16" height="16" rx="0"/>
+  <rect class="bg" x="848" y="86" width="16" height="16" rx="0"/>
+  <rect class="bg" x="848" y="102" width="16" height="16" rx="0"/>
+  <rect class="bg" x="848" y="118" width="16" height="16" rx="0"/>
+  <rect class="wire" x="800" y="70" width="64" height="64" rx="0"/>
+  <circle class="dot" cx="832" cy="102" r="3.5"/>
+  <text class="t" x="832" y="158" text-anchor="middle">4×4: 1 run</text>
+  <text class="s" x="530" y="200">Dots = fragment shader runs. A coarse run's color is</text>
+  <text class="s" x="530" y="216">written to every pixel it covers; depth and coverage</text>
+  <text class="s" x="530" y="232">are still per pixel, so edges stay sharp.</text>
+  <text class="t" x="530" y="266">For this image: 22% of tiles at 1×1, 35% at 2×2, 43% at 4×4,</text>
+  <text class="t" x="530" y="286">so the shader runs 34% as often as at full rate.</text>
+  <text class="s" x="530" y="318">The rate can also be set per draw and per triangle;</text>
+  <text class="s" x="530" y="334">the API combines the three sources with set rules.</text>
+</svg>

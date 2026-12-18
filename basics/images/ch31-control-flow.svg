@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 728" width="900" height="728" role="img" aria-label="How if/else and while compile to SSY, BZ and SYNC, with the SIMT stack at every step">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="727" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">if / else and while on the SIMT stack (one warp, lanes 0-7)</text>
+  <text class="h" x="30" y="68">if (x &amp; 1) { then } else { else }</text>
+  <text class="s" x="870" y="68" text-anchor="end">r7 = x &amp; 1: odd lanes 1, even lanes 0</text>
+  <text class="s" x="30" y="92">#</text>
+  <text class="s" x="56" y="92">instruction issued</text>
+  <text class="s" x="262" y="92">active lanes 0 to 7</text>
+  <text class="s" x="408" y="92">SIMT stack after it (bottom to top)</text>
+  <text class="s" x="740" y="92">what happens</text>
+  <line class="die" x1="30" y1="98" x2="870" y2="98"/>
+  <text class="s" x="30" y="123">1</text>
+  <text class="m" x="56" y="123">SSY join</text>
+  <rect class="compute" x="262" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="111" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="111" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="109" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="123" text-anchor="middle">SYNC -&gt; join, mask ff</text>
+  <text class="s" x="740" y="123">push a SYNC entry</text>
+  <text class="s" x="30" y="153">2</text>
+  <text class="m" x="56" y="153">BZ r7, else</text>
+  <rect class="compute" x="262" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="141" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="141" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="139" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="153" text-anchor="middle">SYNC -&gt; join, mask ff</text>
+  <rect class="fixed" x="570" y="139" width="154" height="20" rx="4"/>
+  <text class="s" x="647" y="153" text-anchor="middle">DIV -&gt; then, mask aa</text>
+  <text class="s" x="740" y="153">diverge: even lanes jump</text>
+  <text class="s" x="30" y="183">3</text>
+  <text class="m" x="56" y="183">else: ...else body...</text>
+  <rect class="compute" x="262" y="171" width="13" height="16" rx="2"/>
+  <rect class="io" x="278" y="171" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="171" width="13" height="16" rx="2"/>
+  <rect class="io" x="310" y="171" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="171" width="13" height="16" rx="2"/>
+  <rect class="io" x="342" y="171" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="171" width="13" height="16" rx="2"/>
+  <rect class="io" x="374" y="171" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="169" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="183" text-anchor="middle">SYNC -&gt; join, mask ff</text>
+  <rect class="fixed" x="570" y="169" width="154" height="20" rx="4"/>
+  <text class="s" x="647" y="183" text-anchor="middle">DIV -&gt; then, mask aa</text>
+  <text class="s" x="740" y="183">taken side runs first</text>
+  <text class="s" x="30" y="213">4</text>
+  <text class="m" x="56" y="213">SYNC</text>
+  <rect class="compute" x="262" y="201" width="13" height="16" rx="2"/>
+  <rect class="io" x="278" y="201" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="201" width="13" height="16" rx="2"/>
+  <rect class="io" x="310" y="201" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="201" width="13" height="16" rx="2"/>
+  <rect class="io" x="342" y="201" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="201" width="13" height="16" rx="2"/>
+  <rect class="io" x="374" y="201" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="199" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="213" text-anchor="middle">SYNC -&gt; join, mask ff</text>
+  <text class="s" x="740" y="213">pop DIV: odd lanes</text>
+  <text class="s" x="30" y="243">5</text>
+  <text class="m" x="56" y="243">then: ...then body...</text>
+  <rect class="io" x="262" y="231" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="231" width="13" height="16" rx="2"/>
+  <rect class="io" x="294" y="231" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="231" width="13" height="16" rx="2"/>
+  <rect class="io" x="326" y="231" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="231" width="13" height="16" rx="2"/>
+  <rect class="io" x="358" y="231" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="231" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="229" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="243" text-anchor="middle">SYNC -&gt; join, mask ff</text>
+  <text class="s" x="740" y="243"></text>
+  <text class="s" x="30" y="273">6</text>
+  <text class="m" x="56" y="273">SYNC</text>
+  <rect class="io" x="262" y="261" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="261" width="13" height="16" rx="2"/>
+  <rect class="io" x="294" y="261" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="261" width="13" height="16" rx="2"/>
+  <rect class="io" x="326" y="261" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="261" width="13" height="16" rx="2"/>
+  <rect class="io" x="358" y="261" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="261" width="13" height="16" rx="2"/>
+  <text class="s" x="408" y="273">(empty)</text>
+  <text class="s" x="740" y="273">pop SYNC: all lanes</text>
+  <text class="s" x="30" y="303">7</text>
+  <text class="m" x="56" y="303">join: ...</text>
+  <rect class="compute" x="262" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="291" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="291" width="13" height="16" rx="2"/>
+  <text class="s" x="408" y="303">(empty)</text>
+  <text class="s" x="740" y="303">reconverged</text>
+  <text class="h" x="30" y="356">while (n &gt; 0) { n = n - 1; }</text>
+  <text class="s" x="870" y="356" text-anchor="end">n = 1 in even lanes, 2 in odd lanes; r8 = (n &gt; 0)</text>
+  <text class="s" x="30" y="380">#</text>
+  <text class="s" x="56" y="380">instruction issued</text>
+  <text class="s" x="262" y="380">active lanes 0 to 7</text>
+  <text class="s" x="408" y="380">SIMT stack after it (bottom to top)</text>
+  <text class="s" x="740" y="380">what happens</text>
+  <line class="die" x1="30" y1="386" x2="870" y2="386"/>
+  <text class="s" x="30" y="411">1</text>
+  <text class="m" x="56" y="411">SSY done</text>
+  <rect class="compute" x="262" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="399" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="399" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="397" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="411" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <text class="s" x="740" y="411">push a SYNC entry</text>
+  <text class="s" x="30" y="441">2</text>
+  <text class="m" x="56" y="441">top: ... BZ r8, leave</text>
+  <rect class="compute" x="262" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="429" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="429" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="427" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="441" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <text class="s" x="740" y="441">uniform: all stay</text>
+  <text class="s" x="30" y="471">3</text>
+  <text class="m" x="56" y="471">...body... JMP top</text>
+  <rect class="compute" x="262" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="459" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="459" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="457" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="471" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <text class="s" x="740" y="471">n = n - 1</text>
+  <text class="s" x="30" y="501">4</text>
+  <text class="m" x="56" y="501">top: ... BZ r8, leave</text>
+  <rect class="compute" x="262" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="489" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="489" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="487" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="501" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <rect class="fixed" x="570" y="487" width="154" height="20" rx="4"/>
+  <text class="s" x="647" y="501" text-anchor="middle">DIV -&gt; body, mask aa</text>
+  <text class="s" x="740" y="501">diverge: even lanes leave</text>
+  <text class="s" x="30" y="531">5</text>
+  <text class="m" x="56" y="531">leave: SYNC</text>
+  <rect class="compute" x="262" y="519" width="13" height="16" rx="2"/>
+  <rect class="io" x="278" y="519" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="519" width="13" height="16" rx="2"/>
+  <rect class="io" x="310" y="519" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="519" width="13" height="16" rx="2"/>
+  <rect class="io" x="342" y="519" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="519" width="13" height="16" rx="2"/>
+  <rect class="io" x="374" y="519" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="517" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="531" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <text class="s" x="740" y="531">pop DIV: odd lanes</text>
+  <text class="s" x="30" y="561">6</text>
+  <text class="m" x="56" y="561">...body... JMP top</text>
+  <rect class="io" x="262" y="549" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="549" width="13" height="16" rx="2"/>
+  <rect class="io" x="294" y="549" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="549" width="13" height="16" rx="2"/>
+  <rect class="io" x="326" y="549" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="549" width="13" height="16" rx="2"/>
+  <rect class="io" x="358" y="549" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="549" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="547" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="561" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <text class="s" x="740" y="561">n = n - 1</text>
+  <text class="s" x="30" y="591">7</text>
+  <text class="m" x="56" y="591">top: ... BZ r8, leave</text>
+  <rect class="io" x="262" y="579" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="579" width="13" height="16" rx="2"/>
+  <rect class="io" x="294" y="579" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="579" width="13" height="16" rx="2"/>
+  <rect class="io" x="326" y="579" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="579" width="13" height="16" rx="2"/>
+  <rect class="io" x="358" y="579" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="579" width="13" height="16" rx="2"/>
+  <rect class="control" x="408" y="577" width="154" height="20" rx="4"/>
+  <text class="s" x="485" y="591" text-anchor="middle">SYNC -&gt; done, mask ff</text>
+  <text class="s" x="740" y="591">uniform: all leave</text>
+  <text class="s" x="30" y="621">8</text>
+  <text class="m" x="56" y="621">leave: SYNC</text>
+  <rect class="io" x="262" y="609" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="609" width="13" height="16" rx="2"/>
+  <rect class="io" x="294" y="609" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="609" width="13" height="16" rx="2"/>
+  <rect class="io" x="326" y="609" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="609" width="13" height="16" rx="2"/>
+  <rect class="io" x="358" y="609" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="609" width="13" height="16" rx="2"/>
+  <text class="s" x="408" y="621">(empty)</text>
+  <text class="s" x="740" y="621">pop SYNC: all lanes</text>
+  <text class="s" x="30" y="651">9</text>
+  <text class="m" x="56" y="651">done: ...</text>
+  <rect class="compute" x="262" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="278" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="294" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="310" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="326" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="342" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="358" y="639" width="13" height="16" rx="2"/>
+  <rect class="compute" x="374" y="639" width="13" height="16" rx="2"/>
+  <text class="s" x="408" y="651">(empty)</text>
+  <text class="s" x="740" y="651">reconverged</text>
+  <rect class="compute" x="150" y="680" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="693">active lane</text>
+  <rect class="io" x="284.5" y="680" width="16" height="16" rx="3"/>
+  <text class="t" x="308.5" y="693">masked lane</text>
+  <rect class="control" x="419.0" y="680" width="16" height="16" rx="3"/>
+  <text class="t" x="443.0" y="693">SYNC entry (from SSY)</text>
+  <rect class="fixed" x="628.5" y="680" width="16" height="16" rx="3"/>
+  <text class="t" x="652.5" y="693">DIV entry (from BZ)</text>
+</svg>

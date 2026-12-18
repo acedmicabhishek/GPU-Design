@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Ember top level: host interface, dispatcher, four cores, memory arbiter, atomic unit, AXI4 memory wrapper, reset synchronizer">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="559" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="480" y="26" text-anchor="middle">ember_top: every module and every bus</text>
+  <rect class="die" x="150" y="44" width="680" height="456" rx="10"/>
+  <text class="s" x="160" y="492">ember_top</text>
+  <rect class="control" x="170" y="64" width="170" height="116" rx="6"/>
+  <text class="h" x="255.0" y="91.1" text-anchor="middle">ember_host_if</text>
+  <text class="s" x="255.0" y="105.9" text-anchor="middle">AXI4-Lite registers</text>
+  <text class="s" x="255.0" y="119.9" text-anchor="middle">CTRL, STATUS, KERNEL_PC</text>
+  <text class="s" x="255.0" y="133.9" text-anchor="middle">ARGS_PTR, NUM_WG</text>
+  <text class="s" x="255.0" y="147.9" text-anchor="middle">WG_SIZE, CYCLES</text>
+  <text class="s" x="255.0" y="161.9" text-anchor="middle">ERROR_CODE, CONFIG</text>
+  <rect class="control" x="170" y="230" width="170" height="110" rx="6"/>
+  <text class="h" x="255.0" y="261.1" text-anchor="middle">ember_dispatcher</text>
+  <text class="s" x="255.0" y="275.9" text-anchor="middle">one workgroup</text>
+  <text class="s" x="255.0" y="289.9" text-anchor="middle">per core at a time</text>
+  <text class="s" x="255.0" y="303.9" text-anchor="middle">counts finished</text>
+  <text class="s" x="255.0" y="317.9" text-anchor="middle">workgroups, sets DONE</text>
+  <rect class="control" x="170" y="390" width="170" height="90" rx="6"/>
+  <text class="h" x="255.0" y="423.6" text-anchor="middle">reset</text>
+  <text class="h" x="255.0" y="440.6" text-anchor="middle">synchronizer</text>
+  <text class="s" x="255.0" y="455.4" text-anchor="middle">rst_sync_n, gpu_rst_n</text>
+  <path class="wire" d="M190,180 L190,229" marker-end="url(#arrow)"/>
+  <path class="wire" d="M320,229 L320,181" marker-end="url(#arrow)"/>
+  <text class="s" x="196" y="200">start, NUM_WG</text>
+  <text class="s" x="314" y="218" text-anchor="end">done, error</text>
+  <path class="wire" stroke-dasharray="5 4" d="M170,160 L160,160 L160,402 L169,402" marker-end="url(#arrow)"/>
+  <text class="s" x="166" y="369">SOFT_RESET pulse</text>
+  <path class="wire" d="M20,96 L169,96" marker-end="url(#arrow)"/>
+  <text class="s" x="24" y="88">s_axil_ (AXI4-Lite)</text>
+  <path class="wire" d="M170,140 L21,140" marker-end="url(#arrow)"/>
+  <text class="s" x="24" y="132">irq_done</text>
+  <path class="wire" d="M20,420 L169,420" marker-end="url(#arrow)"/>
+  <text class="s" x="24" y="412">clk</text>
+  <path class="wire" d="M20,456 L169,456" marker-end="url(#arrow)"/>
+  <text class="s" x="24" y="448">rst_n (async)</text>
+  <rect class="die" x="380" y="96" width="100" height="180" rx="6"/>
+  <text class="s" x="430" y="113" text-anchor="middle">ember_core 0</text>
+  <rect class="control" x="388" y="122" width="84" height="34" rx="4"/>
+  <text class="s" x="430.0" y="135.4" text-anchor="middle">fetch, decode</text>
+  <text class="s" x="430.0" y="149.4" text-anchor="middle">and issue</text>
+  <rect class="compute" x="388" y="162" width="84" height="34" rx="4"/>
+  <text class="s" x="430.0" y="175.4" text-anchor="middle">8 SIMT lanes</text>
+  <text class="s" x="430.0" y="189.4" text-anchor="middle">ALU + FPU</text>
+  <rect class="memory" x="388" y="202" width="84" height="26" rx="4"/>
+  <text class="s" x="430.0" y="218.4" text-anchor="middle">shared 16 KiB</text>
+  <rect class="memory" x="388" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="408.0" y="254.8" text-anchor="middle">I$</text>
+  <rect class="memory" x="432" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="452.0" y="254.8" text-anchor="middle">D$</text>
+  <path class="wire" d="M408,266 L408,319" marker-end="url(#arrow)"/>
+  <path class="wire" d="M452,266 L452,319" marker-end="url(#arrow)"/>
+  <text class="s" x="412" y="300">p0</text>
+  <text class="s" x="456" y="300">p1</text>
+  <rect class="die" x="490" y="96" width="100" height="180" rx="6"/>
+  <text class="s" x="540" y="113" text-anchor="middle">ember_core 1</text>
+  <rect class="control" x="498" y="122" width="84" height="34" rx="4"/>
+  <text class="s" x="540.0" y="135.4" text-anchor="middle">fetch, decode</text>
+  <text class="s" x="540.0" y="149.4" text-anchor="middle">and issue</text>
+  <rect class="compute" x="498" y="162" width="84" height="34" rx="4"/>
+  <text class="s" x="540.0" y="175.4" text-anchor="middle">8 SIMT lanes</text>
+  <text class="s" x="540.0" y="189.4" text-anchor="middle">ALU + FPU</text>
+  <rect class="memory" x="498" y="202" width="84" height="26" rx="4"/>
+  <text class="s" x="540.0" y="218.4" text-anchor="middle">shared 16 KiB</text>
+  <rect class="memory" x="498" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="518.0" y="254.8" text-anchor="middle">I$</text>
+  <rect class="memory" x="542" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="562.0" y="254.8" text-anchor="middle">D$</text>
+  <path class="wire" d="M518,266 L518,319" marker-end="url(#arrow)"/>
+  <path class="wire" d="M562,266 L562,319" marker-end="url(#arrow)"/>
+  <text class="s" x="522" y="300">p2</text>
+  <text class="s" x="566" y="300">p3</text>
+  <rect class="die" x="600" y="96" width="100" height="180" rx="6"/>
+  <text class="s" x="650" y="113" text-anchor="middle">ember_core 2</text>
+  <rect class="control" x="608" y="122" width="84" height="34" rx="4"/>
+  <text class="s" x="650.0" y="135.4" text-anchor="middle">fetch, decode</text>
+  <text class="s" x="650.0" y="149.4" text-anchor="middle">and issue</text>
+  <rect class="compute" x="608" y="162" width="84" height="34" rx="4"/>
+  <text class="s" x="650.0" y="175.4" text-anchor="middle">8 SIMT lanes</text>
+  <text class="s" x="650.0" y="189.4" text-anchor="middle">ALU + FPU</text>
+  <rect class="memory" x="608" y="202" width="84" height="26" rx="4"/>
+  <text class="s" x="650.0" y="218.4" text-anchor="middle">shared 16 KiB</text>
+  <rect class="memory" x="608" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="628.0" y="254.8" text-anchor="middle">I$</text>
+  <rect class="memory" x="652" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="672.0" y="254.8" text-anchor="middle">D$</text>
+  <path class="wire" d="M628,266 L628,319" marker-end="url(#arrow)"/>
+  <path class="wire" d="M672,266 L672,319" marker-end="url(#arrow)"/>
+  <text class="s" x="632" y="300">p4</text>
+  <text class="s" x="676" y="300">p5</text>
+  <rect class="die" x="710" y="96" width="100" height="180" rx="6"/>
+  <text class="s" x="760" y="113" text-anchor="middle">ember_core 3</text>
+  <rect class="control" x="718" y="122" width="84" height="34" rx="4"/>
+  <text class="s" x="760.0" y="135.4" text-anchor="middle">fetch, decode</text>
+  <text class="s" x="760.0" y="149.4" text-anchor="middle">and issue</text>
+  <rect class="compute" x="718" y="162" width="84" height="34" rx="4"/>
+  <text class="s" x="760.0" y="175.4" text-anchor="middle">8 SIMT lanes</text>
+  <text class="s" x="760.0" y="189.4" text-anchor="middle">ALU + FPU</text>
+  <rect class="memory" x="718" y="202" width="84" height="26" rx="4"/>
+  <text class="s" x="760.0" y="218.4" text-anchor="middle">shared 16 KiB</text>
+  <rect class="memory" x="718" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="738.0" y="254.8" text-anchor="middle">I$</text>
+  <rect class="memory" x="762" y="236" width="40" height="30" rx="4"/>
+  <text class="t" x="782.0" y="254.8" text-anchor="middle">D$</text>
+  <path class="wire" d="M738,266 L738,319" marker-end="url(#arrow)"/>
+  <path class="wire" d="M782,266 L782,319" marker-end="url(#arrow)"/>
+  <text class="s" x="742" y="300">p6</text>
+  <text class="s" x="786" y="300">p7</text>
+  <path class="wire" d="M340,260 L360,260 L360,76 L760,76"/>
+  <path class="wire" d="M430,76 L430,95" marker-end="url(#arrow)"/>
+  <path class="wire" d="M540,76 L540,95" marker-end="url(#arrow)"/>
+  <path class="wire" d="M650,76 L650,95" marker-end="url(#arrow)"/>
+  <path class="wire" d="M760,76 L760,95" marker-end="url(#arrow)"/>
+  <text class="s" x="380" y="66">launch, WG id, kernel PC, args, WG size (down); idle, wg_done, error (up)</text>
+  <rect class="control" x="380" y="320" width="430" height="44" rx="6"/>
+  <text class="h" x="595.0" y="339.1" text-anchor="middle">ember_mem_arbiter</text>
+  <text class="s" x="595.0" y="353.9" text-anchor="middle">round-robin over 8 ports; 512-bit line bus; one transaction at a time</text>
+  <path class="wire" d="M470,364 L470,399" marker-end="url(#arrow)"/>
+  <rect class="fixed" x="380" y="400" width="180" height="70" rx="6"/>
+  <text class="h" x="470.0" y="425.1" text-anchor="middle">ember_atomic_unit</text>
+  <text class="s" x="470.0" y="439.9" text-anchor="middle">ATOMADD read-modify-write</text>
+  <text class="s" x="470.0" y="453.9" text-anchor="middle">READ / WRITE pass through</text>
+  <path class="wire" d="M560,435 L599,435" marker-end="url(#arrow)"/>
+  <rect class="io" x="600" y="400" width="210" height="70" rx="6"/>
+  <text class="h" x="705.0" y="425.1" text-anchor="middle">ember_mem_ctrl_wrapper</text>
+  <text class="s" x="705.0" y="439.9" text-anchor="middle">line request to AXI4 bursts</text>
+  <text class="s" x="705.0" y="453.9" text-anchor="middle">4 beats × 128 bits</text>
+  <path class="wire" d="M810,435 L944,435" marker-end="url(#arrow)"/>
+  <text class="s" x="836" y="426">m_axi_</text>
+  <text class="s" x="836" y="452">AXI4 master</text>
+  <rect class="io" x="846" y="330" width="100" height="64" rx="6"/>
+  <text class="s" x="896.0" y="351.4" text-anchor="middle">to the DDR3</text>
+  <text class="s" x="896.0" y="365.4" text-anchor="middle">controller</text>
+  <text class="s" x="896.0" y="379.4" text-anchor="middle">(vendor IP)</text>
+  <path class="wire" stroke-dasharray="5 4" d="M896,394 L896,434"/>
+  <rect class="control" x="126.4" y="520" width="16" height="16" rx="3"/>
+  <text class="t" x="150.4" y="533">control and arbitration</text>
+  <rect class="compute" x="344.0" y="520" width="16" height="16" rx="3"/>
+  <text class="t" x="368.0" y="533">SIMT lanes</text>
+  <rect class="memory" x="468.0" y="520" width="16" height="16" rx="3"/>
+  <text class="t" x="492.0" y="533">storage</text>
+  <rect class="fixed" x="570.4" y="520" width="16" height="16" rx="3"/>
+  <text class="t" x="594.4" y="533">atomic unit</text>
+  <rect class="io" x="701.6" y="520" width="16" height="16" rx="3"/>
+  <text class="t" x="725.6" y="533">protocol bridge</text>
+</svg>

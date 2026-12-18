@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="Ember core datapath: fetch, decode, issue, register read, execute and writeback stages with their modules">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="469" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="480" y="26" text-anchor="middle">Ember core: one warp-instruction per cycle through F, D, I, R, X, W</text>
+  <text class="h" x="90" y="52" text-anchor="middle">F  fetch</text>
+  <text class="h" x="250" y="52" text-anchor="middle">D  decode</text>
+  <text class="h" x="420" y="52" text-anchor="middle">I  issue</text>
+  <text class="h" x="580" y="52" text-anchor="middle">R  read</text>
+  <text class="h" x="750" y="52" text-anchor="middle">X  execute</text>
+  <text class="h" x="902" y="52" text-anchor="middle">W  write</text>
+
+  <!-- F column -->
+  <rect class="control" x="20" y="80" width="140" height="70" rx="6"/>
+  <text class="h" x="90.0" y="105.1" text-anchor="middle">Fetch</text>
+  <text class="s" x="90.0" y="119.9" text-anchor="middle">round-robin over warps</text>
+  <text class="s" x="90.0" y="133.9" text-anchor="middle">with an empty buffer</text>
+  <rect class="memory" x="20" y="190" width="140" height="60" rx="6"/>
+  <text class="h" x="90.0" y="217.1" text-anchor="middle">I-cache</text>
+  <text class="s" x="90.0" y="231.9" text-anchor="middle">4 KiB, 64 B lines</text>
+  <rect class="control" x="20" y="290" width="140" height="70" rx="6"/>
+  <text class="h" x="90.0" y="315.1" text-anchor="middle">Warp table × 8</text>
+  <text class="s" x="90.0" y="329.9" text-anchor="middle">PC, active mask,</text>
+  <text class="s" x="90.0" y="343.9" text-anchor="middle">wait / barrier / running</text>
+
+  <!-- D column -->
+  <rect class="control" x="185" y="190" width="130" height="60" rx="6"/>
+  <text class="h" x="250.0" y="217.1" text-anchor="middle">Decode</text>
+  <text class="s" x="250.0" y="231.9" text-anchor="middle">fields, immediates</text>
+  <rect class="memory" x="185" y="290" width="130" height="70" rx="6"/>
+  <text class="h" x="250.0" y="322.1" text-anchor="middle">Instr. buffers</text>
+  <text class="s" x="250.0" y="336.9" text-anchor="middle">8 warps × 1 entry</text>
+
+  <!-- I column -->
+  <rect class="control" x="345" y="80" width="150" height="70" rx="6"/>
+  <text class="h" x="420.0" y="112.1" text-anchor="middle">Scoreboard</text>
+  <text class="s" x="420.0" y="126.9" text-anchor="middle">8 × 32 pending bits</text>
+  <rect class="control" x="345" y="190" width="150" height="60" rx="6"/>
+  <text class="h" x="420.0" y="217.1" text-anchor="middle">Warp scheduler</text>
+  <text class="s" x="420.0" y="231.9" text-anchor="middle">loose round-robin</text>
+  <rect class="control" x="345" y="290" width="150" height="70" rx="6"/>
+  <text class="h" x="420.0" y="322.1" text-anchor="middle">WB reservation</text>
+  <text class="s" x="420.0" y="336.9" text-anchor="middle">slots t+1 ... t+6</text>
+
+  <!-- R column -->
+  <rect class="memory" x="520" y="150" width="120" height="150" rx="6"/>
+  <text class="h" x="580.0" y="201.1" text-anchor="middle">Register file</text>
+  <text class="s" x="580.0" y="215.9" text-anchor="middle">8 lane slices</text>
+  <text class="s" x="580.0" y="229.9" text-anchor="middle">x 3 BRAM copies</text>
+  <text class="s" x="580.0" y="243.9" text-anchor="middle">3 read ports,</text>
+  <text class="s" x="580.0" y="257.9" text-anchor="middle">1 write port</text>
+
+  <!-- X column -->
+  <rect class="compute" x="665" y="80" width="170" height="50" rx="6"/>
+  <text class="h" x="750.0" y="102.1" text-anchor="middle">ALU × 8 lanes</text>
+  <text class="s" x="750.0" y="116.9" text-anchor="middle">1 cycle (also S2R)</text>
+  <rect class="compute" x="665" y="145" width="170" height="50" rx="6"/>
+  <text class="h" x="750.0" y="167.1" text-anchor="middle">FPU × 8 lanes</text>
+  <text class="s" x="750.0" y="181.9" text-anchor="middle">4-stage FMA pipeline</text>
+  <rect class="compute" x="665" y="210" width="170" height="60" rx="6"/>
+  <text class="h" x="750.0" y="230.1" text-anchor="middle">LSU</text>
+  <text class="s" x="750.0" y="244.9" text-anchor="middle">shared memory, D-cache</text>
+  <text class="s" x="750.0" y="258.9" text-anchor="middle">(Chapter 29)</text>
+  <rect class="control" x="665" y="290" width="170" height="70" rx="6"/>
+  <text class="h" x="750.0" y="315.1" text-anchor="middle">Branch unit</text>
+  <text class="s" x="750.0" y="329.9" text-anchor="middle">SIMT stacks 8 × 16</text>
+  <text class="s" x="750.0" y="343.9" text-anchor="middle">BAR, EXIT, errors</text>
+
+  <!-- W column -->
+  <rect class="io" x="865" y="150" width="75" height="150" rx="6"/>
+  <text class="h" x="902.5" y="199.6" text-anchor="middle">Write</text>
+  <text class="h" x="902.5" y="216.6" text-anchor="middle">port</text>
+  <text class="s" x="902.5" y="231.4" text-anchor="middle">ALU or</text>
+  <text class="s" x="902.5" y="245.4" text-anchor="middle">FPU or</text>
+  <text class="s" x="902.5" y="259.4" text-anchor="middle">LSU</text>
+
+  <!-- wires -->
+  <path class="wire" d="M90,150 L90,189" marker-end="url(#arrow)"/>
+  <text class="s" x="96" y="174">PC</text>
+  <path class="wire" d="M160,220 L184,220" marker-end="url(#arrow)"/>
+  <path class="wire" d="M250,250 L250,289" marker-end="url(#arrow)"/>
+  <path class="wire" d="M315,325 L330,325 L330,220 L344,220" marker-end="url(#arrow)"/>
+  <path class="wire" d="M20,325 L10,325 L10,115 L19,115" marker-end="url(#arrow)"/>
+  <path class="wire" d="M420,150 L420,189" marker-end="url(#arrow)"/>
+  <text class="s" x="426" y="174">hazard?</text>
+  <path class="wire" d="M420,290 L420,251" marker-end="url(#arrow)"/>
+  <text class="s" x="426" y="274">slot free?</text>
+  <path class="wire" d="M495,220 L519,220" marker-end="url(#arrow)"/>
+  <path class="wire" d="M640,225 L652,225"/>
+  <path class="wire" d="M652,105 L652,325"/>
+  <path class="wire" d="M652,105 L664,105" marker-end="url(#arrow)"/>
+  <path class="wire" d="M652,170 L664,170" marker-end="url(#arrow)"/>
+  <path class="wire" d="M652,240 L664,240" marker-end="url(#arrow)"/>
+  <path class="wire" d="M652,325 L664,325" marker-end="url(#arrow)"/>
+  <path class="wire" d="M850,105 L850,240"/>
+  <path class="wire" d="M835,105 L850,105"/>
+  <path class="wire" d="M835,170 L850,170"/>
+  <path class="wire" d="M835,240 L850,240"/>
+  <path class="wire" d="M850,225 L864,225" marker-end="url(#arrow)"/>
+  <path class="wire" d="M902,150 L902,68 L580,68 L580,149" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M580,68 L420,68 L420,79" marker-end="url(#arrow)"/>
+  <text class="s" x="500" y="63" text-anchor="middle">clear</text>
+  <path class="wire" d="M750,360 L750,400 L90,400 L90,361" marker-end="url(#arrow)"/>
+  <text class="s" x="420" y="394" text-anchor="middle">next PC and active mask (no speculation: the warp waits)</text>
+  <rect class="control" x="140.4" y="428" width="16" height="16" rx="3"/>
+  <text class="t" x="164.4" y="441">Control and state</text>
+  <rect class="memory" x="322.8" y="428" width="16" height="16" rx="3"/>
+  <text class="t" x="346.8" y="441">Storage (SRAM / BRAM)</text>
+  <rect class="compute" x="534.0" y="428" width="16" height="16" rx="3"/>
+  <text class="t" x="558.0" y="441">Execution units</text>
+  <rect class="io" x="702.0" y="428" width="16" height="16" rx="3"/>
+  <text class="t" x="726.0" y="441">Writeback mux</text>
+</svg>

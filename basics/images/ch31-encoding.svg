@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 522" width="900" height="522" role="img" aria-label="Worked encodings of four vadd instructions, field by field">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="521" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">Encoding four instructions of vadd, field by field</text>
+  <text class="m" x="30" y="84">MAD r4, r1, r2, r3</text>
+  <text class="s" x="30" y="102">R4 format</text>
+  <text class="m" x="30" y="124">= 0x388110C0</text>
+  <rect class="control" x="222" y="66" width="120" height="50" rx="4"/>
+  <text class="s" x="282.0" y="82" text-anchor="middle">[31:26] op</text>
+  <text class="m" x="282.0" y="104" text-anchor="middle">001110</text>
+  <text class="s" x="282.0" y="134" text-anchor="middle">MAD = 0x0E</text>
+  <rect class="compute" x="342" y="66" width="100" height="50" rx="4"/>
+  <text class="s" x="392.0" y="82" text-anchor="middle">[25:21]</text>
+  <text class="s" x="392.0" y="82" text-anchor="middle"></text>
+  <text class="m" x="392.0" y="104" text-anchor="middle">00100</text>
+  <text class="s" x="392.0" y="134" text-anchor="middle">rd</text>
+  <text class="s" x="392.0" y="148" text-anchor="middle">r4</text>
+  <rect class="compute" x="442" y="66" width="100" height="50" rx="4"/>
+  <text class="s" x="492.0" y="82" text-anchor="middle">[20:16]</text>
+  <text class="s" x="492.0" y="82" text-anchor="middle"></text>
+  <text class="m" x="492.0" y="104" text-anchor="middle">00001</text>
+  <text class="s" x="492.0" y="134" text-anchor="middle">rs1</text>
+  <text class="s" x="492.0" y="148" text-anchor="middle">r1</text>
+  <rect class="compute" x="542" y="66" width="100" height="50" rx="4"/>
+  <text class="s" x="592.0" y="82" text-anchor="middle">[15:11]</text>
+  <text class="s" x="592.0" y="82" text-anchor="middle"></text>
+  <text class="m" x="592.0" y="104" text-anchor="middle">00010</text>
+  <text class="s" x="592.0" y="134" text-anchor="middle">rs2</text>
+  <text class="s" x="592.0" y="148" text-anchor="middle">r2</text>
+  <rect class="compute" x="642" y="66" width="100" height="50" rx="4"/>
+  <text class="s" x="692.0" y="82" text-anchor="middle">[10:6]</text>
+  <text class="s" x="692.0" y="82" text-anchor="middle"></text>
+  <text class="m" x="692.0" y="104" text-anchor="middle">00011</text>
+  <text class="s" x="692.0" y="134" text-anchor="middle">rs3</text>
+  <text class="s" x="692.0" y="148" text-anchor="middle">r3</text>
+  <rect class="io" x="742" y="66" width="120" height="50" rx="4"/>
+  <text class="s" x="802.0" y="82" text-anchor="middle">[5:0] 0</text>
+  <text class="m" x="802.0" y="104" text-anchor="middle">000000</text>
+  <text class="s" x="802.0" y="134" text-anchor="middle">unused</text>
+  <text class="m" x="30" y="188">LDW r6, 12(r5)</text>
+  <text class="s" x="30" y="206">I format</text>
+  <text class="m" x="30" y="228">= 0xC0C5000C</text>
+  <rect class="control" x="222" y="170" width="120" height="50" rx="4"/>
+  <text class="s" x="282.0" y="186" text-anchor="middle">[31:26] op</text>
+  <text class="m" x="282.0" y="208" text-anchor="middle">110000</text>
+  <text class="s" x="282.0" y="238" text-anchor="middle">LDW = 0x30</text>
+  <rect class="compute" x="342" y="170" width="100" height="50" rx="4"/>
+  <text class="s" x="392.0" y="186" text-anchor="middle">[25:21]</text>
+  <text class="s" x="392.0" y="186" text-anchor="middle"></text>
+  <text class="m" x="392.0" y="208" text-anchor="middle">00110</text>
+  <text class="s" x="392.0" y="238" text-anchor="middle">rd</text>
+  <text class="s" x="392.0" y="252" text-anchor="middle">r6</text>
+  <rect class="compute" x="442" y="170" width="100" height="50" rx="4"/>
+  <text class="s" x="492.0" y="186" text-anchor="middle">[20:16]</text>
+  <text class="s" x="492.0" y="186" text-anchor="middle"></text>
+  <text class="m" x="492.0" y="208" text-anchor="middle">00101</text>
+  <text class="s" x="492.0" y="238" text-anchor="middle">rs1</text>
+  <text class="s" x="492.0" y="252" text-anchor="middle">r5 (base)</text>
+  <rect class="memory" x="542" y="170" width="320" height="50" rx="4"/>
+  <text class="s" x="702.0" y="186" text-anchor="middle">[15:0] imm16</text>
+  <text class="m" x="702.0" y="208" text-anchor="middle">0000000000001100</text>
+  <text class="s" x="702.0" y="238" text-anchor="middle">offset +12, sign-extended</text>
+  <text class="m" x="30" y="292">STW r15, 0(r12)</text>
+  <text class="s" x="30" y="310">S format</text>
+  <text class="m" x="30" y="332">= 0xC5EC0000</text>
+  <rect class="control" x="222" y="274" width="120" height="50" rx="4"/>
+  <text class="s" x="282.0" y="290" text-anchor="middle">[31:26] op</text>
+  <text class="m" x="282.0" y="312" text-anchor="middle">110001</text>
+  <text class="s" x="282.0" y="342" text-anchor="middle">STW = 0x31</text>
+  <rect class="compute" x="342" y="274" width="100" height="50" rx="4"/>
+  <text class="s" x="392.0" y="290" text-anchor="middle">[25:21]</text>
+  <text class="s" x="392.0" y="290" text-anchor="middle"></text>
+  <text class="m" x="392.0" y="312" text-anchor="middle">01111</text>
+  <text class="s" x="392.0" y="342" text-anchor="middle">rs2</text>
+  <text class="s" x="392.0" y="356" text-anchor="middle">r15 (data)</text>
+  <rect class="compute" x="442" y="274" width="100" height="50" rx="4"/>
+  <text class="s" x="492.0" y="290" text-anchor="middle">[20:16]</text>
+  <text class="s" x="492.0" y="290" text-anchor="middle"></text>
+  <text class="m" x="492.0" y="312" text-anchor="middle">01100</text>
+  <text class="s" x="492.0" y="342" text-anchor="middle">rs1</text>
+  <text class="s" x="492.0" y="356" text-anchor="middle">r12 (base)</text>
+  <rect class="memory" x="542" y="274" width="320" height="50" rx="4"/>
+  <text class="s" x="702.0" y="290" text-anchor="middle">[15:0] imm16</text>
+  <text class="m" x="702.0" y="312" text-anchor="middle">0000000000000000</text>
+  <text class="s" x="702.0" y="342" text-anchor="middle">offset 0</text>
+  <text class="m" x="30" y="396">BZ r7, skip</text>
+  <text class="s" x="30" y="414">B format, at 0x20</text>
+  <text class="m" x="30" y="436">= 0xE407000C</text>
+  <rect class="control" x="222" y="378" width="120" height="50" rx="4"/>
+  <text class="s" x="282.0" y="394" text-anchor="middle">[31:26] op</text>
+  <text class="m" x="282.0" y="416" text-anchor="middle">111001</text>
+  <text class="s" x="282.0" y="446" text-anchor="middle">BZ = 0x39</text>
+  <rect class="io" x="342" y="378" width="100" height="50" rx="4"/>
+  <text class="s" x="392.0" y="394" text-anchor="middle">[25:21]</text>
+  <text class="s" x="392.0" y="394" text-anchor="middle"></text>
+  <text class="m" x="392.0" y="416" text-anchor="middle">00000</text>
+  <text class="s" x="392.0" y="446" text-anchor="middle"></text>
+  <text class="s" x="392.0" y="446" text-anchor="middle">unused</text>
+  <rect class="compute" x="442" y="378" width="100" height="50" rx="4"/>
+  <text class="s" x="492.0" y="394" text-anchor="middle">[20:16]</text>
+  <text class="s" x="492.0" y="394" text-anchor="middle"></text>
+  <text class="m" x="492.0" y="416" text-anchor="middle">00111</text>
+  <text class="s" x="492.0" y="446" text-anchor="middle">rs1</text>
+  <text class="s" x="492.0" y="460" text-anchor="middle">r7</text>
+  <rect class="memory" x="542" y="378" width="320" height="50" rx="4"/>
+  <text class="s" x="702.0" y="394" text-anchor="middle">[15:0] imm16</text>
+  <text class="m" x="702.0" y="416" text-anchor="middle">0000000000001100</text>
+  <text class="s" x="702.0" y="446" text-anchor="middle">(0x54 - 0x24) / 4 = 12 words</text>
+  <rect class="control" x="190" y="488" width="16" height="16" rx="3"/>
+  <text class="t" x="214" y="501">opcode</text>
+  <rect class="compute" x="287.0" y="488" width="16" height="16" rx="3"/>
+  <text class="t" x="311.0" y="501">register field</text>
+  <rect class="memory" x="444.0" y="488" width="16" height="16" rx="3"/>
+  <text class="t" x="468.0" y="501">immediate</text>
+  <rect class="io" x="563.5" y="488" width="16" height="16" rx="3"/>
+  <text class="t" x="587.5" y="501">must be zero</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="Workgroup barrier timeline: four warps arrive at different times and wait until the last arrives; a barrier inside divergent code is reached by only two of four warps and the workgroup hangs">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="499" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="30" text-anchor="middle">A workgroup barrier, and a barrier in divergent code</text>
+  <text class="h" x="24" y="58">Correct: every warp reaches the barrier</text>
+  <text class="t" x="24" y="89">warp 0</text>
+  <rect class="compute" x="130" y="72" width="290" height="24" rx="3"/>
+  <text class="s" x="138" y="88">phase 1: write shared memory</text>
+  <rect class="alert" x="420" y="72" width="230" height="24" rx="3"/>
+  <text class="s" x="426" y="88">arrived 2/4, waiting</text>
+  <rect class="compute" x="656" y="72" width="214" height="24" rx="3"/>
+  <text class="s" x="664" y="88">phase 2: read shared</text>
+  <text class="t" x="24" y="125">warp 1</text>
+  <rect class="compute" x="130" y="108" width="370" height="24" rx="3"/>
+  <text class="s" x="138" y="124">phase 1: write shared memory</text>
+  <rect class="alert" x="500" y="108" width="150" height="24" rx="3"/>
+  <text class="s" x="506" y="124">arrived 3/4, waiting</text>
+  <rect class="compute" x="656" y="108" width="214" height="24" rx="3"/>
+  <text class="s" x="664" y="124">phase 2: read shared</text>
+  <text class="t" x="24" y="161">warp 2</text>
+  <rect class="compute" x="130" y="144" width="200" height="24" rx="3"/>
+  <text class="s" x="138" y="160">phase 1: write shared memory</text>
+  <rect class="alert" x="330" y="144" width="320" height="24" rx="3"/>
+  <text class="s" x="336" y="160">arrived 1/4, waiting</text>
+  <rect class="compute" x="656" y="144" width="214" height="24" rx="3"/>
+  <text class="s" x="664" y="160">phase 2: read shared</text>
+  <text class="t" x="24" y="197">warp 3</text>
+  <rect class="compute" x="130" y="180" width="520" height="24" rx="3"/>
+  <text class="s" x="138" y="196">phase 1: write shared memory</text>
+  <text class="s" x="644" y="196" text-anchor="end">arrives last (4/4)</text>
+  <rect class="compute" x="656" y="180" width="214" height="24" rx="3"/>
+  <text class="s" x="664" y="196">phase 2: read shared</text>
+  <line class="die" x1="653" y1="64" x2="653" y2="222"/>
+  <text class="s" x="653" y="238" text-anchor="middle">counter reaches 4: all warps released</text>
+  <line class="wire" x1="130" y1="252" x2="870" y2="252" marker-end="url(#arrow)"/>
+  <text class="s" x="870" y="268" text-anchor="end">time</text>
+  <line class="die" x1="24" y1="284" x2="876" y2="284"/>
+  <text class="h" x="24" y="310">Wrong: barrier inside if (t &lt; 64), 128-thread workgroup</text>
+  <rect class="io" x="24" y="324" width="210" height="104" rx="6"/>
+  <text class="m" x="36" y="346" xml:space="preserve">if (t &lt; 64) {</text>
+  <text class="m" x="36" y="364" xml:space="preserve">    tile[t] = f(t);</text>
+  <text class="m" x="36" y="382" xml:space="preserve">    barrier();</text>
+  <text class="m" x="36" y="400" xml:space="preserve">    use(tile[63 - t]);</text>
+  <text class="m" x="36" y="418" xml:space="preserve">}</text>
+  <text class="s" x="362" y="337" text-anchor="end">warp 0 (t 0-31)</text>
+  <rect class="compute" x="370" y="322" width="150" height="22" rx="3"/>
+  <rect class="alert" x="526" y="322" width="344" height="22" rx="3"/>
+  <text class="s" x="534" y="337">waiting at the barrier forever</text>
+  <text class="s" x="362" y="367" text-anchor="end">warp 1 (t 32-63)</text>
+  <rect class="compute" x="370" y="352" width="150" height="22" rx="3"/>
+  <rect class="alert" x="526" y="352" width="344" height="22" rx="3"/>
+  <text class="s" x="534" y="367">waiting at the barrier forever</text>
+  <text class="s" x="362" y="397" text-anchor="end">warp 2 (t 64-95)</text>
+  <rect class="io" x="370" y="382" width="280" height="22" rx="3"/>
+  <text class="s" x="378" y="397">skipped the if: never arrives</text>
+  <text class="s" x="362" y="427" text-anchor="end">warp 3 (t 96-127)</text>
+  <rect class="io" x="370" y="412" width="280" height="22" rx="3"/>
+  <text class="s" x="378" y="427">skipped the if: never arrives</text>
+  <rect class="alert" x="24" y="440" width="210" height="34" rx="6"/>
+  <text class="t" x="129" y="462" text-anchor="middle">count = 2 of 4: hang</text>
+  <rect class="compute" x="420" y="475" width="14" height="14" rx="3"/>
+  <text class="s" x="440" y="486">running</text>
+  <rect class="alert" x="506" y="475" width="14" height="14" rx="3"/>
+  <text class="s" x="526" y="486">waiting at barrier</text>
+  <rect class="io" x="658" y="475" width="14" height="14" rx="3"/>
+  <text class="s" x="678" y="486">did not take the branch</text>
+</svg>

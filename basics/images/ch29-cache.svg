@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 610" width="940" height="610" role="img" aria-label="L1 cache address split, tag and data arrays, hit logic, and the D-cache state machine">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="609" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="26" text-anchor="middle">L1 cache: 4 KiB, direct-mapped, 64-byte lines; D-cache state machine</text>
+  <rect class="memory" x="70" y="60" width="500" height="40" rx="0"/>
+  <text class="t" x="320.0" y="78" text-anchor="middle">tag  [31:12]</text>
+  <text class="s" x="320.0" y="94" text-anchor="middle">20 bits</text>
+  <rect class="control" x="570" y="60" width="150" height="40" rx="0"/>
+  <text class="t" x="645.0" y="78" text-anchor="middle">index  [11:6]</text>
+  <text class="s" x="645.0" y="94" text-anchor="middle">6 bits</text>
+  <rect class="compute" x="720" y="60" width="100" height="40" rx="0"/>
+  <text class="t" x="770.0" y="78" text-anchor="middle">word  [5:2]</text>
+  <text class="s" x="770.0" y="94" text-anchor="middle">4 bits</text>
+  <rect class="io" x="820" y="60" width="50" height="40" rx="0"/>
+  <text class="t" x="845.0" y="78" text-anchor="middle">[1:0]</text>
+  <text class="s" x="845.0" y="94" text-anchor="middle">2 bits</text>
+  <text class="s" x="70" y="54">31</text>
+  <text class="s" x="870" y="54" text-anchor="end">0</text>
+  <text class="s" x="880" y="78">address</text>
+  <text class="s" x="100" y="124">example: 0x00001A48 = tag 0x00001, index 41, word 2 (byte offset 0x08 in the line)</text>
+  <path class="wire" d="M632.5,100 L632.5,106"/>
+  <path class="wire" d="M632.5,106 L632.5,150 L100,150"/>
+  <text class="s" x="638.5" y="146">index</text>
+  <path class="wire" d="M100,150 L100,189" marker-end="url(#arrow)"/>
+  <path class="wire" d="M215,150 L215,189" marker-end="url(#arrow)"/>
+  <path class="wire" d="M375,150 L375,189" marker-end="url(#arrow)"/>
+  <rect class="memory" x="60" y="190" width="80" height="200" rx="6"/>
+  <text class="h" x="100.0" y="280.1" text-anchor="middle">valid</text>
+  <text class="s" x="100.0" y="294.9" text-anchor="middle">64 × 1</text>
+  <text class="s" x="100.0" y="308.9" text-anchor="middle">flip-flops</text>
+  <rect class="memory" x="170" y="190" width="90" height="200" rx="6"/>
+  <text class="h" x="215.0" y="287.1" text-anchor="middle">tag RAM</text>
+  <text class="s" x="215.0" y="301.9" text-anchor="middle">64 × 20</text>
+  <rect class="memory" x="290" y="190" width="170" height="200" rx="6"/>
+  <text class="h" x="375.0" y="280.1" text-anchor="middle">data RAM</text>
+  <text class="s" x="375.0" y="294.9" text-anchor="middle">64 × 512 bits</text>
+  <text class="s" x="375.0" y="308.9" text-anchor="middle">(the 4 KiB)</text>
+  <path class="wire" d="M85,100 L85,136 L30,136 L30,455 L199,455" marker-end="url(#arrow)"/>
+  <text class="s" x="47" y="300" text-anchor="middle" transform="rotate(-90 47 300)">address tag</text>
+  <path class="wire" d="M215,390 L215,439" marker-end="url(#arrow)"/>
+  <circle class="control" cx="215" cy="455" r="16"/>
+  <text class="h" x="215" y="460" text-anchor="middle">=</text>
+  <path class="wire" d="M231,455 L249,455" marker-end="url(#arrow)"/>
+  <rect class="control" x="250" y="437" width="170" height="36" rx="6"/>
+  <text class="s" x="335.0" y="458.4" text-anchor="middle">hit = valid AND tags equal</text>
+  <path class="wire" d="M100,390 L100,500 L335,500 L335,474" marker-end="url(#arrow)"/>
+  <path class="wire" d="M440,390 L440,529" marker-end="url(#arrow)"/>
+  <text class="s" x="440" y="546" text-anchor="middle">512-bit line out</text>
+  <text class="s" x="440" y="561" text-anchor="middle">I-cache: picks word [5:2]</text>
+  <text class="s" x="440" y="576" text-anchor="middle">D-cache: returns the line</text>
+  <rect class="control" x="540" y="190" width="130" height="40" rx="18"/>
+  <text class="m" x="605.0" y="213.6" text-anchor="middle">IDLE</text>
+  <rect class="control" x="780" y="190" width="130" height="40" rx="18"/>
+  <text class="m" x="845.0" y="213.6" text-anchor="middle">LOOKUP</text>
+  <rect class="control" x="780" y="330" width="130" height="40" rx="18"/>
+  <text class="m" x="845.0" y="353.6" text-anchor="middle">MEM_REQ</text>
+  <rect class="control" x="540" y="330" width="130" height="40" rx="18"/>
+  <text class="m" x="605.0" y="353.6" text-anchor="middle">MEM_WAIT</text>
+  <path class="wire" d="M670,203 L779,203" marker-end="url(#arrow)"/>
+  <text class="s" x="724" y="196" text-anchor="middle">request</text>
+  <path class="wire" d="M780,222 L671,222" marker-end="url(#arrow)"/>
+  <text class="s" x="724" y="238" text-anchor="middle">read hit</text>
+  <path class="wire" d="M845,230 L845,329" marker-end="url(#arrow)"/>
+  <text class="s" x="851" y="270">read miss,</text>
+  <text class="s" x="851" y="284">store,</text>
+  <text class="s" x="851" y="298">atomic</text>
+  <path class="wire" d="M780,350 L671,350" marker-end="url(#arrow)"/>
+  <text class="s" x="724" y="343" text-anchor="middle">accepted</text>
+  <path class="wire" d="M605,330 L605,231" marker-end="url(#arrow)"/>
+  <text class="s" x="599" y="280" text-anchor="end">response</text>
+  <rect class="io" x="520" y="410" width="400" height="120" rx="6"/>
+  <text class="s" x="720.0" y="438.4" text-anchor="middle">READ hit: answered from the data RAM in LOOKUP</text>
+  <text class="s" x="720.0" y="452.4" text-anchor="middle">READ miss: fetch the line, fill it, answer with it</text>
+  <text class="s" x="720.0" y="466.4" text-anchor="middle">WRITE hit: merge the bytes into the cached line</text>
+  <text class="s" x="720.0" y="480.4" text-anchor="middle">WRITE (hit or miss): always written through to memory</text>
+  <text class="s" x="720.0" y="494.4" text-anchor="middle">ATOMADD: clear the valid bit on a hit; add at memory</text>
+  <text class="s" x="720.0" y="508.4" text-anchor="middle">invalidate: clear all 64 valid bits (kernel launch)</text>
+  <rect class="memory" x="520" y="588" width="16" height="16" rx="3"/>
+  <text class="t" x="544" y="601">arrays</text>
+  <rect class="control" x="607.2" y="588" width="16" height="16" rx="3"/>
+  <text class="t" x="631.2" y="601">control / compare</text>
+  <rect class="compute" x="773.6" y="588" width="16" height="16" rx="3"/>
+  <text class="t" x="797.6" y="601">word select</text>
+</svg>

@@ -97,7 +97,8 @@ class UartAxiBackend(Backend):
 
     A PC drives the FPGA's UART-to-AXI bridge (Chapter 32) over the board's
     USB-UART. Bridge protocol, all fields little-endian:
-        write: 'W' addr[4] data[4]   -> bridge replies 'K' after the AXI B response
+        write: 'W' addr[4] data[4]   -> bridge replies 'K' after an OKAY B response
+                                        ('E' if the response was an error)
         read:  'R' addr[4]           -> bridge replies data[4]
     Control registers live at ctrl_base + offset; GPU address X of DRAM is
     visible to the host at dram_base + X. Set both to match your address map
@@ -289,6 +290,11 @@ class Device:
             raise EmberRuntimeError('num_wg must be at least 1')
         if len(args) > 64:
             raise EmberRuntimeError('at most 64 argument words')
+        st = self.be.reg_read(hw.STATUS)
+        if st & hw.STATUS_BUSY:
+            raise EmberRuntimeError('the GPU is still busy with the previous launch')
+        if st & hw.STATUS_ERROR:                    # Chapter 27: SOFT_RESET after a failed launch
+            self.be.reg_write(hw.CTRL, hw.CTRL_SOFT_RESET)
         if args:
             self.write_u32(self.args_block, [self._arg_word(a) for a in args])
         pc = kernel.addr if isinstance(kernel, Kernel) else kernel

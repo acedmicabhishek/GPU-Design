@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 486" width="960" height="486" role="img" aria-label="Ember memory path: eight cache ports, round-robin arbiter, atomic unit, AXI4 wrapper, DDR3 controller">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="485" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="480" y="26" text-anchor="middle">From the L1 caches to DRAM: one shared path, one transaction at a time</text>
+  <rect class="die" x="12" y="42" width="764" height="396" rx="8"/>
+  <text class="s" x="22" y="430">ember_top</text>
+  <rect class="die" x="24" y="54" width="180" height="80" rx="6"/>
+  <text class="h" x="34" y="98.1">core 0</text>
+  <rect class="memory" x="92" y="64" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="80.8" text-anchor="middle">I-cache</text>
+  <rect class="memory" x="92" y="98" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="114.8" text-anchor="middle">D-cache</text>
+  <text class="s" x="215" y="74">p0</text>
+  <text class="s" x="215" y="108">p1</text>
+  <path class="wire" d="M196,77 L249,77" marker-end="url(#arrow)"/>
+  <path class="wire" d="M196,111 L249,111" marker-end="url(#arrow)"/>
+  <rect class="die" x="24" y="146" width="180" height="80" rx="6"/>
+  <text class="h" x="34" y="190.1">core 1</text>
+  <rect class="memory" x="92" y="156" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="172.8" text-anchor="middle">I-cache</text>
+  <rect class="memory" x="92" y="190" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="206.8" text-anchor="middle">D-cache</text>
+  <text class="s" x="215" y="166">p2</text>
+  <text class="s" x="215" y="200">p3</text>
+  <path class="wire" d="M196,169 L249,169" marker-end="url(#arrow)"/>
+  <path class="wire" d="M196,203 L249,203" marker-end="url(#arrow)"/>
+  <rect class="die" x="24" y="238" width="180" height="80" rx="6"/>
+  <text class="h" x="34" y="282.1">core 2</text>
+  <rect class="memory" x="92" y="248" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="264.8" text-anchor="middle">I-cache</text>
+  <rect class="memory" x="92" y="282" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="298.8" text-anchor="middle">D-cache</text>
+  <text class="s" x="215" y="258">p4</text>
+  <text class="s" x="215" y="292">p5</text>
+  <path class="wire" d="M196,261 L249,261" marker-end="url(#arrow)"/>
+  <path class="wire" d="M196,295 L249,295" marker-end="url(#arrow)"/>
+  <rect class="die" x="24" y="330" width="180" height="80" rx="6"/>
+  <text class="h" x="34" y="374.1">core 3</text>
+  <rect class="memory" x="92" y="340" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="356.8" text-anchor="middle">I-cache</text>
+  <rect class="memory" x="92" y="374" width="104" height="26" rx="4"/>
+  <text class="t" x="144.0" y="390.8" text-anchor="middle">D-cache</text>
+  <text class="s" x="215" y="350">p6</text>
+  <text class="s" x="215" y="384">p7</text>
+  <path class="wire" d="M196,353 L249,353" marker-end="url(#arrow)"/>
+  <path class="wire" d="M196,387 L249,387" marker-end="url(#arrow)"/>
+  <rect class="control" x="250" y="54" width="130" height="366" rx="6"/>
+  <text class="h" x="315.0" y="162.6" text-anchor="middle">Memory</text>
+  <text class="h" x="315.0" y="179.6" text-anchor="middle">arbiter</text>
+  <text class="s" x="315.0" y="194.4" text-anchor="middle"></text>
+  <text class="s" x="315.0" y="208.4" text-anchor="middle">round-robin</text>
+  <text class="s" x="315.0" y="222.4" text-anchor="middle">over 8 ports</text>
+  <text class="s" x="315.0" y="236.4" text-anchor="middle"></text>
+  <text class="s" x="315.0" y="250.4" text-anchor="middle">one transaction</text>
+  <text class="s" x="315.0" y="264.4" text-anchor="middle">at a time</text>
+  <text class="s" x="315.0" y="278.4" text-anchor="middle"></text>
+  <text class="s" x="315.0" y="292.4" text-anchor="middle">the response</text>
+  <text class="s" x="315.0" y="306.4" text-anchor="middle">goes back to the</text>
+  <text class="s" x="315.0" y="320.4" text-anchor="middle">granted port</text>
+  <rect class="fixed" x="420" y="120" width="190" height="210" rx="6"/>
+  <text class="h" x="515.0" y="166.1" text-anchor="middle">Atomic unit</text>
+  <text class="s" x="515.0" y="180.9" text-anchor="middle"></text>
+  <text class="s" x="515.0" y="194.9" text-anchor="middle">READ, WRITE:</text>
+  <text class="s" x="515.0" y="208.9" text-anchor="middle">pass straight through</text>
+  <text class="s" x="515.0" y="222.9" text-anchor="middle"></text>
+  <text class="s" x="515.0" y="236.9" text-anchor="middle">ATOMADD:</text>
+  <text class="s" x="515.0" y="250.9" text-anchor="middle">1. read the line</text>
+  <text class="s" x="515.0" y="264.9" text-anchor="middle">2. add old + addend</text>
+  <text class="s" x="515.0" y="278.9" text-anchor="middle">3. write that word</text>
+  <text class="s" x="515.0" y="292.9" text-anchor="middle">4. return the old value</text>
+  <rect class="io" x="640" y="140" width="130" height="170" rx="6"/>
+  <text class="h" x="705.0" y="184.1" text-anchor="middle">Memory</text>
+  <text class="h" x="705.0" y="201.1" text-anchor="middle">controller</text>
+  <text class="h" x="705.0" y="218.1" text-anchor="middle">wrapper</text>
+  <text class="s" x="705.0" y="232.9" text-anchor="middle"></text>
+  <text class="s" x="705.0" y="246.9" text-anchor="middle">64 B line =</text>
+  <text class="s" x="705.0" y="260.9" text-anchor="middle">4 AXI beats</text>
+  <text class="s" x="705.0" y="274.9" text-anchor="middle">of 128 bits</text>
+  <rect class="io" x="832" y="120" width="116" height="150" rx="6"/>
+  <text class="h" x="890.0" y="162.6" text-anchor="middle">DDR3</text>
+  <text class="h" x="890.0" y="179.6" text-anchor="middle">controller</text>
+  <text class="s" x="890.0" y="194.4" text-anchor="middle"></text>
+  <text class="s" x="890.0" y="208.4" text-anchor="middle">vendor IP</text>
+  <text class="s" x="890.0" y="222.4" text-anchor="middle">with an AXI4</text>
+  <text class="s" x="890.0" y="236.4" text-anchor="middle">slave port</text>
+  <rect class="memory" x="832" y="316" width="116" height="70" rx="6"/>
+  <text class="h" x="890.0" y="348.1" text-anchor="middle">DDR3L</text>
+  <text class="s" x="890.0" y="362.9" text-anchor="middle">256 MiB, 16-bit</text>
+  <path class="wire" d="M380,205 L419,205" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M420,245 L381,245" marker-end="url(#arrow)"/>
+  <path class="wire" d="M610,205 L639,205" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M640,245 L611,245" marker-end="url(#arrow)"/>
+  <path class="wire" d="M770,205 L831,205" marker-end="url(#arrow)"/>
+  <path class="wire" stroke-dasharray="5 4" d="M832,245 L771,245" marker-end="url(#arrow)"/>
+  <text class="s" x="801" y="197" text-anchor="middle">AXI4</text>
+  <text class="s" x="801" y="262" text-anchor="middle">m_axi_</text>
+  <path class="wire" d="M890,270 L890,315" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="400" y="360">request: cmd, address, 512-bit data, 64 byte enables</text>
+  <text class="s" x="400" y="376">response: 512-bit line (READ), old value (ATOMADD), ack (WRITE)</text>
+  <path class="wire" d="M400,398 L430,398" marker-end="url(#arrow)"/>
+  <text class="s" x="438" y="402">request</text>
+  <path class="wire" stroke-dasharray="5 4" d="M520,398 L550,398" marker-end="url(#arrow)"/>
+  <text class="s" x="558" y="402">response</text>
+  <rect class="memory" x="187.2" y="452" width="16" height="16" rx="3"/>
+  <text class="t" x="211.2" y="465">Caches and DRAM</text>
+  <rect class="control" x="355.2" y="452" width="16" height="16" rx="3"/>
+  <text class="t" x="379.2" y="465">Arbitration</text>
+  <rect class="fixed" x="494.4" y="452" width="16" height="16" rx="3"/>
+  <text class="t" x="518.4" y="465">Atomic unit</text>
+  <rect class="io" x="633.6" y="452" width="16" height="16" rx="3"/>
+  <text class="t" x="657.6" y="465">Protocol bridges</text>
+</svg>

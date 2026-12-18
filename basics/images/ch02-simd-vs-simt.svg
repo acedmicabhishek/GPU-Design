@@ -93,12 +93,11 @@
   <text class="h" x="672" y="76" text-anchor="middle">SIMT (GPU)</text>
   <text class="s" x="672" y="94" text-anchor="middle">many threads, each with scalar registers</text>
   <rect class="io" x="488" y="106" width="370" height="124" rx="6"/>
-  <text class="m" x="500" y="128" xml:space="preserve">// every thread runs this</text>
-  <text class="m" x="500" y="146" xml:space="preserve">i = global_thread_index();</text>
-  <text class="m" x="500" y="164" xml:space="preserve">if (i &lt; n)</text>
-  <text class="m" x="500" y="182" xml:space="preserve">  c[i] = a[i] + b[i];</text>
-  <text class="m" x="500" y="200" xml:space="preserve"></text>
-  <text class="m" x="500" y="218" xml:space="preserve"></text>
+  <text class="m" x="500" y="128" xml:space="preserve">// every thread runs this once</text>
+  <text class="m" x="500" y="146" xml:space="preserve">// (no loop: one thread per element)</text>
+  <text class="m" x="500" y="164" xml:space="preserve">i = global_thread_index();</text>
+  <text class="m" x="500" y="182" xml:space="preserve">if (i &lt; n)</text>
+  <text class="m" x="500" y="200" xml:space="preserve">  c[i] = a[i] + b[i];</text>
   <rect class="io" x="500" y="246" width="40" height="26" rx="3"/>
   <text class="s" x="520" y="263" text-anchor="middle">T0</text>
   <rect class="io" x="544" y="246" width="40" height="26" rx="3"/>
@@ -115,7 +114,6 @@
   <text class="s" x="784" y="263" text-anchor="middle">T6</text>
   <rect class="io" x="808" y="246" width="40" height="26" rx="3"/>
   <text class="s" x="828" y="263" text-anchor="middle">T7</text>
-  <text class="s" x="492" y="263" text-anchor="end"></text>
   <polyline class="wire" points="500,280 500,286 848,286 848,280"/>
   <line class="wire" x1="672" y1="286" x2="672" y2="296" marker-end="url(#arrow)"/>
   <rect class="control" x="500" y="296" width="348" height="24" rx="4"/>
@@ -144,7 +142,6 @@
   <line class="wire" x1="828" y1="320" x2="828" y2="330" marker-end="url(#arrow)"/>
   <rect class="io" x="808" y="332" width="40" height="26" rx="3"/>
   <text class="s" x="828" y="350" text-anchor="middle">off</text>
-  <text class="s" x="492" y="374" text-anchor="end"></text>
   <text class="m" x="520" y="376" text-anchor="middle">1</text>
   <text class="m" x="564" y="376" text-anchor="middle">1</text>
   <text class="m" x="608" y="376" text-anchor="middle">1</text>
@@ -156,5 +153,5 @@
   <text class="s" x="672" y="396" text-anchor="middle">active mask (here n = 6: lanes 6 and 7 have i ≥ n)</text>
   <text class="s" x="672" y="420" text-anchor="middle">Each thread is written as ordinary scalar code.</text>
   <text class="s" x="672" y="436" text-anchor="middle">Hardware groups threads into warps and masks off lanes.</text>
-  <text class="t" x="450" y="482" text-anchor="middle">Both run one instruction across eight lanes; they differ in who writes the vector code: you, or the hardware.</text>
+  <text class="t" x="450" y="482" text-anchor="middle">Both run one instruction across eight lanes; they differ in who handles the vector width: you, or the hardware.</text>
 </svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 396" width="920" height="396" role="img" aria-label="Pipeline timing chart showing writeback slot reservation for ALU, FPU and LSU results">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="395" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="460" y="26" text-anchor="middle">Writeback reservation: one register-file write per cycle, booked at issue</text>
+  <text class="h" x="280.0" y="58" text-anchor="middle">c0</text>
+  <text class="h" x="340.0" y="58" text-anchor="middle">c1</text>
+  <text class="h" x="400.0" y="58" text-anchor="middle">c2</text>
+  <text class="h" x="460.0" y="58" text-anchor="middle">c3</text>
+  <text class="h" x="520.0" y="58" text-anchor="middle">c4</text>
+  <text class="h" x="580.0" y="58" text-anchor="middle">c5</text>
+  <text class="h" x="640.0" y="58" text-anchor="middle">c6</text>
+  <text class="h" x="700.0" y="58" text-anchor="middle">c7</text>
+  <text class="h" x="760.0" y="58" text-anchor="middle">c8</text>
+  <text class="h" x="820.0" y="58" text-anchor="middle">c9</text>
+  <text class="h" x="880.0" y="58" text-anchor="middle">c10</text>
+  <text class="t" x="20" y="87">FFMA r9 (warp 1)</text>
+  <text class="s" x="20" y="102">issued in c0</text>
+  <rect class="control" x="253" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="280.0" y="95" text-anchor="middle">I</text>
+  <rect class="memory" x="313" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="340.0" y="95" text-anchor="middle">R</text>
+  <rect class="compute" x="373" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="400.0" y="95" text-anchor="middle">X1</text>
+  <rect class="compute" x="433" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="460.0" y="95" text-anchor="middle">X2</text>
+  <rect class="compute" x="493" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="520.0" y="95" text-anchor="middle">X3</text>
+  <rect class="compute" x="553" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="580.0" y="95" text-anchor="middle">X4</text>
+  <rect class="io" x="613" y="75" width="54" height="30" rx="4"/>
+  <text class="m" x="640.0" y="95" text-anchor="middle">W</text>
+  <text class="t" x="20" y="127">ADD r4 (warp 2)</text>
+  <text class="s" x="20" y="142">ready in c3</text>
+  <rect class="alert" x="433" y="115" width="54" height="30" rx="4"/>
+  <text class="m" x="460.0" y="135" text-anchor="middle">wait</text>
+  <text class="t" x="20" y="167">ADD r4 (warp 2)</text>
+  <text class="s" x="20" y="182">issued in c4</text>
+  <rect class="control" x="493" y="155" width="54" height="30" rx="4"/>
+  <text class="m" x="520.0" y="175" text-anchor="middle">I</text>
+  <rect class="memory" x="553" y="155" width="54" height="30" rx="4"/>
+  <text class="m" x="580.0" y="175" text-anchor="middle">R</text>
+  <rect class="compute" x="613" y="155" width="54" height="30" rx="4"/>
+  <text class="m" x="640.0" y="175" text-anchor="middle">X</text>
+  <rect class="io" x="673" y="155" width="54" height="30" rx="4"/>
+  <text class="m" x="700.0" y="175" text-anchor="middle">W</text>
+  <text class="t" x="20" y="207">LDW r6 (warp 3)</text>
+  <text class="s" x="20" y="222">data ready in c6</text>
+  <rect class="alert" x="613" y="195" width="54" height="30" rx="4"/>
+  <text class="m" x="640.0" y="215" text-anchor="middle">wait</text>
+  <rect class="alert" x="673" y="195" width="54" height="30" rx="4"/>
+  <text class="m" x="700.0" y="215" text-anchor="middle">wait</text>
+  <rect class="io" x="733" y="195" width="54" height="30" rx="4"/>
+  <text class="m" x="760.0" y="215" text-anchor="middle">W</text>
+  <text class="t" x="20" y="247">Write port</text>
+  <text class="s" x="20" y="262">who writes</text>
+  <rect class="io" x="613" y="235" width="54" height="30" rx="4"/>
+  <text class="m" x="640.0" y="255" text-anchor="middle">w1</text>
+  <rect class="io" x="673" y="235" width="54" height="30" rx="4"/>
+  <text class="m" x="700.0" y="255" text-anchor="middle">w2</text>
+  <rect class="io" x="733" y="235" width="54" height="30" rx="4"/>
+  <text class="m" x="760.0" y="255" text-anchor="middle">w3</text>
+  <path class="die" d="M250,66 L910,66"/>
+  <path class="die" d="M20,228 L910,228"/>
+  <text class="t" x="20" y="294">resv[6:1] in cycle c3</text>
+  <text class="s" x="20" y="310">(1 = write port already booked</text>
+  <text class="s" x="20" y="324">that many cycles from now)</text>
+  <rect class="io" x="250" y="280" width="46" height="30" rx="4"/>
+  <text class="m" x="273" y="300" text-anchor="middle">0</text>
+  <text class="s" x="273" y="326" text-anchor="middle">[6]</text>
+  <rect class="io" x="302" y="280" width="46" height="30" rx="4"/>
+  <text class="m" x="325" y="300" text-anchor="middle">0</text>
+  <text class="s" x="325" y="326" text-anchor="middle">[5]</text>
+  <rect class="io" x="354" y="280" width="46" height="30" rx="4"/>
+  <text class="m" x="377" y="300" text-anchor="middle">0</text>
+  <text class="s" x="377" y="326" text-anchor="middle">[4]</text>
+  <rect class="alert" x="406" y="280" width="46" height="30" rx="4"/>
+  <text class="m" x="429" y="300" text-anchor="middle">1</text>
+  <text class="s" x="429" y="326" text-anchor="middle">[3]</text>
+  <rect class="io" x="458" y="280" width="46" height="30" rx="4"/>
+  <text class="m" x="481" y="300" text-anchor="middle">0</text>
+  <text class="s" x="481" y="326" text-anchor="middle">[2]</text>
+  <rect class="io" x="510" y="280" width="46" height="30" rx="4"/>
+  <text class="m" x="533" y="300" text-anchor="middle">0</text>
+  <text class="s" x="533" y="326" text-anchor="middle">[1]</text>
+  <text class="t" x="582" y="292">Slot 3 (cycle c6) belongs to the FFMA issued in c0.</text>
+  <text class="t" x="582" y="310">An ALU op issued in c3 would write in c6, so it waits.</text>
+  <text class="t" x="582" y="328">The LSU takes any cycle nobody booked (here c8).</text>
+  <rect class="control" x="162.4" y="355" width="16" height="16" rx="3"/>
+  <text class="t" x="186.4" y="368">Issue</text>
+  <rect class="memory" x="258.4" y="355" width="16" height="16" rx="3"/>
+  <text class="t" x="282.4" y="368">Register read</text>
+  <rect class="compute" x="412.0" y="355" width="16" height="16" rx="3"/>
+  <text class="t" x="436.0" y="368">Execute</text>
+  <rect class="io" x="522.4" y="355" width="16" height="16" rx="3"/>
+  <text class="t" x="546.4" y="368">Register write</text>
+  <rect class="alert" x="683.2" y="355" width="16" height="16" rx="3"/>
+  <text class="t" x="707.2" y="368">Waiting</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Total register file, L1 plus shared memory, and L2 capacity of NVIDIA V100, A100 and H100">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="399" rx="12"/>
+
+  <text class="title" x="450" y="30" text-anchor="middle">Where the on-chip SRAM goes: total capacity per chip</text>
+  <line x1="190" y1="56" x2="190" y2="330" stroke="#D9DEE5" stroke-width="1"/>
+  <text class="s" x="190" y="348" text-anchor="middle">0 MB</text>
+  <line x1="310" y1="56" x2="310" y2="330" stroke="#D9DEE5" stroke-width="1"/>
+  <text class="s" x="310" y="348" text-anchor="middle">10 MB</text>
+  <line x1="430" y1="56" x2="430" y2="330" stroke="#D9DEE5" stroke-width="1"/>
+  <text class="s" x="430" y="348" text-anchor="middle">20 MB</text>
+  <line x1="550" y1="56" x2="550" y2="330" stroke="#D9DEE5" stroke-width="1"/>
+  <text class="s" x="550" y="348" text-anchor="middle">30 MB</text>
+  <line x1="670" y1="56" x2="670" y2="330" stroke="#D9DEE5" stroke-width="1"/>
+  <text class="s" x="670" y="348" text-anchor="middle">40 MB</text>
+  <line x1="790" y1="56" x2="790" y2="330" stroke="#D9DEE5" stroke-width="1"/>
+  <text class="s" x="790" y="348" text-anchor="middle">50 MB</text>
+  <text class="h" x="30" y="100">V100</text>
+  <text class="s" x="30" y="117">80 SMs</text>
+  <rect class="memory" x="190" y="62" width="240" height="24" rx="3"/>
+  <text class="t" x="438" y="79">20 MB</text>
+  <rect class="io" x="190" y="90" width="120" height="24" rx="3"/>
+  <text class="t" x="318" y="107">10 MB</text>
+  <rect class="control" x="190" y="118" width="72" height="24" rx="3"/>
+  <text class="t" x="270" y="135">6 MB</text>
+  <text class="h" x="30" y="190">A100</text>
+  <text class="s" x="30" y="207">108 SMs</text>
+  <rect class="memory" x="190" y="152" width="324" height="24" rx="3"/>
+  <text class="t" x="522" y="169">27 MB</text>
+  <rect class="io" x="190" y="180" width="243" height="24" rx="3"/>
+  <text class="t" x="441" y="197">20.25 MB</text>
+  <rect class="control" x="190" y="208" width="480" height="24" rx="3"/>
+  <text class="t" x="678" y="225">40 MB</text>
+  <text class="h" x="30" y="280">H100 SXM</text>
+  <text class="s" x="30" y="297">132 SMs</text>
+  <rect class="memory" x="190" y="242" width="396" height="24" rx="3"/>
+  <text class="t" x="594" y="259">33 MB</text>
+  <rect class="io" x="190" y="270" width="396" height="24" rx="3"/>
+  <text class="t" x="594" y="287">33 MB</text>
+  <rect class="control" x="190" y="298" width="600" height="24" rx="3"/>
+  <text class="t" x="798" y="315">50 MB</text>
+  <rect class="memory" x="110" y="364" width="16" height="16" rx="3"/>
+  <text class="t" x="134" y="377">Register files (256 KB per SM)</text>
+  <rect class="io" x="369" y="364" width="16" height="16" rx="3"/>
+  <text class="t" x="393" y="377">L1 data cache + shared memory</text>
+  <rect class="control" x="621.1" y="364" width="16" height="16" rx="3"/>
+  <text class="t" x="645.1" y="377">L2 cache</text>
+</svg>

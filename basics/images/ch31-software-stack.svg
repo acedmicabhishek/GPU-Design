@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="Ember's software stack: host program, runtime, two backends, and the kernel build path">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="639" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">Ember's software stack: one runtime, two backends</text>
+  <rect class="die" x="30" y="50" width="560" height="330" rx="6"/>
+  <text class="s" x="44" y="70">Host PC (Python 3)</text>
+  <rect class="io" x="50" y="82" width="520" height="52" rx="6"/>
+  <text class="h" x="310.0" y="105.5" text-anchor="middle">Host program (your code)</text>
+  <text class="s" x="310.0" y="119.5" text-anchor="middle">allocate, copy inputs in, run the kernel, copy results out</text>
+  <polyline class="wire" points="310,134 310,152" marker-end="url(#arr)"/>
+  <rect class="control" x="50" y="154" width="520" height="62" rx="6"/>
+  <text class="h" x="310.0" y="182.5" text-anchor="middle">ember_rt.Device: the runtime</text>
+  <text class="s" x="310.0" y="196.5" text-anchor="middle">allocator · copies · load_kernel · argument block · launch · wait</text>
+  <polyline class="wire" points="310,216 310,234" marker-end="url(#arr)"/>
+  <rect class="io" x="50" y="236" width="520" height="40" rx="6"/>
+  <text class="m" x="310.0" y="259.5" text-anchor="middle">Backend: reg_read  reg_write  mem_read  mem_write</text>
+  <polyline class="wire" points="170,276 170,298" marker-end="url(#arr)"/>
+  <polyline class="wire" points="450,276 450,298" marker-end="url(#arr)"/>
+  <rect class="control" x="50" y="300" width="240" height="58" rx="6"/>
+  <text class="h" x="170.0" y="326.5" text-anchor="middle">SimBackend</text>
+  <text class="s" x="170.0" y="340.5" text-anchor="middle">calls the simulator directly</text>
+  <rect class="control" x="330" y="300" width="240" height="58" rx="6"/>
+  <text class="h" x="450.0" y="326.5" text-anchor="middle">UartAxiBackend</text>
+  <text class="s" x="450.0" y="340.5" text-anchor="middle">'W'/'R' frames over a serial port</text>
+  <rect class="die" x="610" y="50" width="260" height="330" rx="6"/>
+  <text class="s" x="624" y="70">Kernel build (offline)</text>
+  <rect class="io" x="630" y="82" width="220" height="36" rx="6"/>
+  <text class="m" x="740.0" y="103.5" text-anchor="middle">kernel.ec (Ember-C)</text>
+  <polyline class="wire" points="740,118 740,136" marker-end="url(#arr)"/>
+  <rect class="control" x="630" y="138" width="220" height="40" rx="6"/>
+  <text class="t" x="740.0" y="162.0" text-anchor="middle">emberc.py: compiler</text>
+  <polyline class="wire" points="740,178 740,196" marker-end="url(#arr)"/>
+  <rect class="io" x="630" y="198" width="220" height="36" rx="6"/>
+  <text class="m" x="740.0" y="219.5" text-anchor="middle">kernel.s (assembly)</text>
+  <polyline class="wire" points="740,234 740,252" marker-end="url(#arr)"/>
+  <rect class="control" x="630" y="254" width="220" height="40" rx="6"/>
+  <text class="t" x="740.0" y="278.0" text-anchor="middle">ember_as.py: assembler</text>
+  <polyline class="wire" points="740,294 740,312" marker-end="url(#arr)"/>
+  <rect class="memory" x="630" y="314" width="220" height="48" rx="6"/>
+  <text class="t" x="740.0" y="335.0" text-anchor="middle">machine code</text>
+  <text class="s" x="740.0" y="349.0" text-anchor="middle">32-bit words</text>
+  <polyline class="wire" points="630,338 600,338 600,185 572,185" marker-end="url(#arr)"/>
+  <rect class="compute" x="30" y="410" width="270" height="170" rx="6"/>
+  <text class="h" x="165" y="434" text-anchor="middle">ember_sim.py</text>
+  <text class="s" x="165" y="451" text-anchor="middle">functional golden model</text>
+  <rect class="io" x="46" y="464" width="238" height="30" rx="6"/>
+  <text class="s" x="165.0" y="482.0" text-anchor="middle">control registers (same offsets)</text>
+  <rect class="memory" x="46" y="500" width="238" height="30" rx="6"/>
+  <text class="s" x="165.0" y="518.0" text-anchor="middle">global memory (sparse, 32-bit)</text>
+  <rect class="compute" x="46" y="536" width="238" height="30" rx="6"/>
+  <text class="s" x="165.0" y="554.0" text-anchor="middle">4 cores · warps · SIMT stacks</text>
+  <polyline class="wire" points="170,358 170,408" marker-end="url(#arr)"/>
+  <rect class="die" x="320" y="400" width="550" height="190" rx="6"/>
+  <text class="s" x="856" y="420" text-anchor="end">Arty A7-100T board (Chapter 32)</text>
+  <rect class="io" x="340" y="440" width="130" height="56" rx="6"/>
+  <text class="t" x="405.0" y="465.0" text-anchor="middle">UART-to-AXI</text>
+  <text class="s" x="405.0" y="479.0" text-anchor="middle">bridge</text>
+  <rect class="io" x="500" y="440" width="130" height="56" rx="6"/>
+  <text class="t" x="565.0" y="465.0" text-anchor="middle">AXI</text>
+  <text class="s" x="565.0" y="479.0" text-anchor="middle">interconnect</text>
+  <rect class="control" x="660" y="432" width="190" height="56" rx="6"/>
+  <text class="h" x="755.0" y="457.5" text-anchor="middle">ember_top</text>
+  <text class="s" x="755.0" y="471.5" text-anchor="middle">control registers, 4 cores</text>
+  <rect class="memory" x="660" y="516" width="190" height="56" rx="6"/>
+  <text class="t" x="755.0" y="541.0" text-anchor="middle">DDR3L DRAM, 256 MiB</text>
+  <text class="s" x="755.0" y="555.0" text-anchor="middle">code · args · buffers</text>
+  <polyline class="wire" points="470,468 498,468" marker-end="url(#arr)"/>
+  <polyline class="wire" points="630,460 658,460" marker-end="url(#arr)"/>
+  <polyline class="wire" points="630,476 644,476 644,540 658,540" marker-end="url(#arr)"/>
+  <polyline class="wire" points="755,488 755,514" marker-end="url(#arr)"/>
+  <polyline class="wire" points="450,358 450,380 405,380 405,438" marker-end="url(#arr)"/>
+  <text class="s" x="462" y="394">USB-UART</text>
+  <rect class="control" x="150" y="610" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="623">software / control</text>
+  <rect class="io" x="337.0" y="610" width="16" height="16" rx="3"/>
+  <text class="t" x="361.0" y="623">interface</text>
+  <rect class="memory" x="456.5" y="610" width="16" height="16" rx="3"/>
+  <text class="t" x="480.5" y="623">data in memory</text>
+  <rect class="compute" x="613.5" y="610" width="16" height="16" rx="3"/>
+  <text class="t" x="637.5" y="623">GPU model</text>
+</svg>

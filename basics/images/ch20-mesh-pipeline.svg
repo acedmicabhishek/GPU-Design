@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" width="940" height="450" role="img" aria-label="The classic geometry front end compared with task and mesh shaders">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="449" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="30" text-anchor="middle">Two ways to feed the rasterizer</text>
+  <text class="h" x="20" y="58">Classic front end: fixed-function input assembly, one thread per vertex</text>
+  <rect class="memory" x="20" y="70" width="120" height="56" rx="6"/>
+  <text class="t" x="80" y="94.1" text-anchor="middle">Index + vertex</text>
+  <text class="t" x="80" y="111.1" text-anchor="middle">buffers</text>
+  <rect class="fixed" x="165" y="70" width="110" height="56" rx="6"/>
+  <text class="t" x="220" y="94.1" text-anchor="middle">Input</text>
+  <text class="t" x="220" y="111.1" text-anchor="middle">assembler</text>
+  <rect class="compute" x="300" y="70" width="110" height="56" rx="6"/>
+  <text class="t" x="355" y="94.1" text-anchor="middle">Vertex</text>
+  <text class="t" x="355" y="111.1" text-anchor="middle">shader</text>
+  <rect class="compute" x="435" y="70" width="130" height="56" rx="6"/>
+  <text class="t" x="500" y="95.1" text-anchor="middle">Tessellation /</text>
+  <text class="s" x="500" y="110.7" text-anchor="middle">geometry (opt.)</text>
+  <rect class="fixed" x="590" y="70" width="130" height="56" rx="6"/>
+  <text class="t" x="655" y="94.1" text-anchor="middle">Primitive</text>
+  <text class="t" x="655" y="111.1" text-anchor="middle">assembly</text>
+  <polyline class="wire" points="140,98 164,98" marker-end="url(#arr)"/>
+  <polyline class="wire" points="275,98 299,98" marker-end="url(#arr)"/>
+  <polyline class="wire" points="410,98 434,98" marker-end="url(#arr)"/>
+  <polyline class="wire" points="565,98 589,98" marker-end="url(#arr)"/>
+  <rect class="fixed" x="780" y="70" width="140" height="194" rx="6"/>
+  <text class="t" x="850" y="156.6" text-anchor="middle">Rasterizer</text>
+  <text class="s" x="850" y="172.2" text-anchor="middle">and the rest of</text>
+  <text class="s" x="850" y="187.2" text-anchor="middle">the pipeline</text>
+  <polyline class="wire" points="720,98 779,98" marker-end="url(#arr)"/>
+  <text class="h" x="20" y="176">Mesh shading front end: compute-style workgroups produce triangles</text>
+  <rect class="memory" x="20" y="196" width="120" height="68" rx="6"/>
+  <text class="t" x="80" y="227.1" text-anchor="middle">Meshlet data</text>
+  <text class="s" x="80" y="242.7" text-anchor="middle">any layout</text>
+  <rect class="compute" x="165" y="196" width="165" height="68" rx="6"/>
+  <text class="t" x="247.5" y="219.6" text-anchor="middle">Task shader</text>
+  <text class="s" x="247.5" y="235.2" text-anchor="middle">(amplification / object)</text>
+  <text class="s" x="247.5" y="250.2" text-anchor="middle">cull, choose detail</text>
+  <rect class="compute" x="420" y="196" width="200" height="68" rx="6"/>
+  <text class="t" x="520" y="219.6" text-anchor="middle">Mesh shader</text>
+  <text class="s" x="520" y="235.2" text-anchor="middle">one workgroup outputs up to</text>
+  <text class="s" x="520" y="250.2" text-anchor="middle">256 vertices + 256 triangles</text>
+  <polyline class="wire" points="140,230 164,230" marker-end="url(#arr)"/>
+  <polyline class="wire" points="330,230 419,230" marker-end="url(#arr)"/>
+  <text class="s" x="375" y="222" text-anchor="middle">0..N groups</text>
+  <polyline class="wire" points="620,230 779,230" marker-end="url(#arr)"/>
+  <text class="s" x="700" y="222" text-anchor="middle">triangles, on chip</text>
+  <polyline class="wired" points="80,264 80,292 520,292 520,265" marker-end="url(#arr)"/>
+  <text class="s" x="300" y="308" text-anchor="middle">mesh shaders read vertex and index data directly</text>
+  <polygon class="compute" points="40,340 80,340 40,380"/>
+  <polygon class="compute" points="80,340 80,380 40,380"/>
+  <polygon class="compute" points="80,340 120,340 80,380"/>
+  <polygon class="compute" points="120,340 120,380 80,380"/>
+  <polygon class="compute" points="120,340 160,340 120,380"/>
+  <polygon class="compute" points="160,340 160,380 120,380"/>
+  <polygon class="memory" points="160,340 200,340 160,380"/>
+  <polygon class="memory" points="200,340 200,380 160,380"/>
+  <polygon class="memory" points="200,340 240,340 200,380"/>
+  <polygon class="memory" points="240,340 240,380 200,380"/>
+  <polygon class="memory" points="240,340 280,340 240,380"/>
+  <polygon class="memory" points="280,340 280,380 240,380"/>
+  <polygon class="fixed" points="280,340 320,340 280,380"/>
+  <polygon class="fixed" points="320,340 320,380 280,380"/>
+  <polygon class="fixed" points="320,340 360,340 320,380"/>
+  <polygon class="fixed" points="360,340 360,380 320,380"/>
+  <polygon class="compute" points="40,380 80,380 40,420"/>
+  <polygon class="compute" points="80,380 80,420 40,420"/>
+  <polygon class="compute" points="80,380 120,380 80,420"/>
+  <polygon class="compute" points="120,380 120,420 80,420"/>
+  <polygon class="compute" points="120,380 160,380 120,420"/>
+  <polygon class="compute" points="160,380 160,420 120,420"/>
+  <polygon class="memory" points="160,380 200,380 160,420"/>
+  <polygon class="memory" points="200,380 200,420 160,420"/>
+  <polygon class="memory" points="200,380 240,380 200,420"/>
+  <polygon class="memory" points="240,380 240,420 200,420"/>
+  <polygon class="memory" points="240,380 280,380 240,420"/>
+  <polygon class="memory" points="280,380 280,420 240,420"/>
+  <polygon class="fixed" points="280,380 320,380 280,420"/>
+  <polygon class="fixed" points="320,380 320,420 280,420"/>
+  <polygon class="fixed" points="320,380 360,380 320,420"/>
+  <polygon class="fixed" points="360,380 360,420 320,420"/>
+  <text class="s" x="100" y="438" text-anchor="middle">meshlet 0</text>
+  <text class="s" x="220" y="438" text-anchor="middle">meshlet 1</text>
+  <text class="s" x="320" y="438" text-anchor="middle">meshlet 2</text>
+  <text class="s" x="400" y="350">A mesh is split offline into meshlets: small clusters of triangles,</text>
+  <text class="s" x="400" y="366">each with its own short vertex list and small local indices</text>
+  <text class="s" x="400" y="382">(a common choice is at most 64 vertices and 126 triangles).</text>
+  <text class="s" x="400" y="404">A task shader can cull a whole meshlet with one bounding-sphere</text>
+  <text class="s" x="400" y="420">or normal-cone test, before any of its vertices are shaded.</text>
+</svg>

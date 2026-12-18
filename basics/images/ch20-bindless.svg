@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" role="img" aria-label="Bound resource slots compared with a bindless descriptor heap">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="419" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="225" y="36" text-anchor="middle">Bound slots: the CPU rebinds before each draw</text>
+  <text class="h" x="700" y="36" text-anchor="middle">Bindless: shaders index one big heap</text>
+  <polyline class="die" points="462,52 462,404"/>
+  <rect class="io" x="20" y="64" width="180" height="50" rx="6"/>
+  <text class="t" x="110" y="86.1" text-anchor="middle">CPU, per draw:</text>
+  <text class="s" x="110" y="101.7" text-anchor="middle">bind t0..t3, then draw</text>
+  <rect class="compute" x="20" y="300" width="180" height="56" rx="6"/>
+  <text class="t" x="110" y="325.1" text-anchor="middle">Shader</text>
+  <text class="s" x="110" y="340.7" text-anchor="middle">sample(t1, uv)</text>
+  <rect class="control" x="250" y="120" width="60" height="34" rx="3"/>
+  <text class="t" x="280" y="141.6" text-anchor="middle">t0</text>
+  <rect class="control" x="250" y="166" width="60" height="34" rx="3"/>
+  <text class="t" x="280" y="187.6" text-anchor="middle">t1</text>
+  <rect class="control" x="250" y="212" width="60" height="34" rx="3"/>
+  <text class="t" x="280" y="233.6" text-anchor="middle">t2</text>
+  <rect class="control" x="250" y="258" width="60" height="34" rx="3"/>
+  <text class="t" x="280" y="279.6" text-anchor="middle">t3</text>
+  <rect class="memory" x="350" y="120" width="100" height="34" rx="3"/>
+  <text class="s" x="400" y="141.2" text-anchor="middle">rock albedo</text>
+  <polyline class="wire" points="310,137 349,137" marker-end="url(#arr)"/>
+  <rect class="memory" x="350" y="166" width="100" height="34" rx="3"/>
+  <text class="s" x="400" y="187.2" text-anchor="middle">rock normals</text>
+  <polyline class="wire" points="310,183 349,183" marker-end="url(#arr)"/>
+  <rect class="memory" x="350" y="212" width="100" height="34" rx="3"/>
+  <text class="s" x="400" y="233.2" text-anchor="middle">detail mask</text>
+  <polyline class="wire" points="310,229 349,229" marker-end="url(#arr)"/>
+  <rect class="memory" x="350" y="258" width="100" height="34" rx="3"/>
+  <text class="s" x="400" y="279.2" text-anchor="middle">shadow map</text>
+  <polyline class="wire" points="310,275 349,275" marker-end="url(#arr)"/>
+  <polyline class="wire" points="200,89 280,89 280,119" marker-end="url(#arr)"/>
+  <text class="s" x="240" y="81" text-anchor="middle">writes</text>
+  <polyline class="wire" points="200,328 230,328 230,183 249,183" marker-end="url(#arr)"/>
+  <rect class="memory" x="640" y="64" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="81" text-anchor="end">0</text>
+  <text class="s" x="750" y="81" text-anchor="middle">descriptor: address, format, size, mips</text>
+  <rect class="memory" x="640" y="90" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="107" text-anchor="end">1</text>
+  <text class="s" x="750" y="107" text-anchor="middle">descriptor: address, format, size, mips</text>
+  <rect class="memory" x="640" y="116" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="133" text-anchor="end">2</text>
+  <text class="s" x="750" y="133" text-anchor="middle">descriptor: address, format, size, mips</text>
+  <rect class="memory" x="640" y="142" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="159" text-anchor="end">…</text>
+  <text class="s" x="750" y="159" text-anchor="middle">…</text>
+  <rect class="fixed" x="640" y="168" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="185" text-anchor="end">k</text>
+  <text class="s" x="750" y="185" text-anchor="middle">descriptor: address, format, size, mips</text>
+  <rect class="memory" x="640" y="194" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="211" text-anchor="end">…</text>
+  <text class="s" x="750" y="211" text-anchor="middle">…</text>
+  <rect class="memory" x="640" y="220" width="220" height="26" rx="0"/>
+  <text class="s" x="632" y="237" text-anchor="end">N − 1</text>
+  <text class="s" x="750" y="237" text-anchor="middle">descriptor: address, format, size, mips</text>
+  <text class="s" x="750" y="262" text-anchor="middle">descriptor heap in GPU memory (e.g. 1,000,000 entries)</text>
+  <rect class="compute" x="478" y="300" width="160" height="56" rx="6"/>
+  <text class="t" x="558" y="324.6" text-anchor="middle">Shader</text>
+  <text class="m" x="558" y="340.9" text-anchor="middle">heap[mat.albedo]</text>
+  <polyline class="wire" points="558,300 558,181 614,181" marker-end="url(#arr)"/>
+  <text class="s" x="566" y="270">index k</text>
+  <rect class="memory" x="700" y="300" width="160" height="56" rx="6"/>
+  <text class="t" x="780" y="325.1" text-anchor="middle">texture k</text>
+  <text class="s" x="780" y="340.7" text-anchor="middle">anywhere in memory</text>
+  <polyline class="wire" points="860,181 890,181 890,328 861,328" marker-end="url(#arr)"/>
+  <text class="s" x="25" y="384">Each draw pays CPU time to rewrite slots,</text>
+  <text class="s" x="25" y="400">and a shader sees only the few bound textures.</text>
+  <text class="s" x="478" y="384">The CPU writes each descriptor once; draws pass only small indices.</text>
+  <text class="s" x="478" y="400">Different indices within one warp may be served one at a time.</text>
+</svg>

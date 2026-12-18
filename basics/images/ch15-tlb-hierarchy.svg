@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="GPU translation hierarchy: per compute unit coalescer and L1 TLB, a shared L2 TLB, shared page-table walkers with a page-walk cache, the L2 cache and DRAM holding page tables, and a fault buffer">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="519" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="30" text-anchor="middle">Address translation in a GPU</text>
+  <rect class="die" x="24" y="48" width="190" height="196" rx="8"/>
+  <text class="h" x="119" y="68" text-anchor="middle">Compute unit 0</text>
+  <rect class="compute" x="36" y="80" width="166" height="28" rx="6"/>
+  <text class="t" x="119" y="98.5" text-anchor="middle">32 lane addresses</text>
+  <line class="wire" x1="119" y1="108" x2="119" y2="122" marker-end="url(#arrow)"/>
+  <rect class="control" x="36" y="124" width="166" height="28" rx="6"/>
+  <text class="t" x="119" y="142.5" text-anchor="middle">Coalescer: distinct pages</text>
+  <line class="wire" x1="119" y1="152" x2="119" y2="166" marker-end="url(#arrow)"/>
+  <rect class="memory" x="36" y="168" width="166" height="30" rx="6"/>
+  <text class="t" x="119" y="187.5" text-anchor="middle">L1 TLB (tens of entries)</text>
+  <text class="s" x="119" y="216" text-anchor="middle">hit: physical address</text>
+  <text class="s" x="119" y="230" text-anchor="middle">goes on to the L1 cache</text>
+  <line class="wire" x1="119" y1="244" x2="119" y2="284" marker-end="url(#arrow)"/>
+  <text class="s" x="126" y="270">miss</text>
+  <rect class="die" x="234" y="48" width="190" height="196" rx="8"/>
+  <text class="h" x="329" y="68" text-anchor="middle">Compute unit 1</text>
+  <rect class="compute" x="246" y="80" width="166" height="28" rx="6"/>
+  <text class="t" x="329" y="98.5" text-anchor="middle">32 lane addresses</text>
+  <line class="wire" x1="329" y1="108" x2="329" y2="122" marker-end="url(#arrow)"/>
+  <rect class="control" x="246" y="124" width="166" height="28" rx="6"/>
+  <text class="t" x="329" y="142.5" text-anchor="middle">Coalescer: distinct pages</text>
+  <line class="wire" x1="329" y1="152" x2="329" y2="166" marker-end="url(#arrow)"/>
+  <rect class="memory" x="246" y="168" width="166" height="30" rx="6"/>
+  <text class="t" x="329" y="187.5" text-anchor="middle">L1 TLB (tens of entries)</text>
+  <text class="s" x="329" y="216" text-anchor="middle">hit: physical address</text>
+  <text class="s" x="329" y="230" text-anchor="middle">goes on to the L1 cache</text>
+  <line class="wire" x1="329" y1="244" x2="329" y2="284" marker-end="url(#arrow)"/>
+  <text class="s" x="336" y="270">miss</text>
+  <rect class="die" x="470" y="48" width="190" height="196" rx="8"/>
+  <text class="h" x="565" y="68" text-anchor="middle">Compute unit N-1</text>
+  <rect class="compute" x="482" y="80" width="166" height="28" rx="6"/>
+  <text class="t" x="565" y="98.5" text-anchor="middle">32 lane addresses</text>
+  <line class="wire" x1="565" y1="108" x2="565" y2="122" marker-end="url(#arrow)"/>
+  <rect class="control" x="482" y="124" width="166" height="28" rx="6"/>
+  <text class="t" x="565" y="142.5" text-anchor="middle">Coalescer: distinct pages</text>
+  <line class="wire" x1="565" y1="152" x2="565" y2="166" marker-end="url(#arrow)"/>
+  <rect class="memory" x="482" y="168" width="166" height="30" rx="6"/>
+  <text class="t" x="565" y="187.5" text-anchor="middle">L1 TLB (tens of entries)</text>
+  <text class="s" x="565" y="216" text-anchor="middle">hit: physical address</text>
+  <text class="s" x="565" y="230" text-anchor="middle">goes on to the L1 cache</text>
+  <line class="wire" x1="565" y1="244" x2="565" y2="284" marker-end="url(#arrow)"/>
+  <text class="s" x="572" y="270">miss</text>
+  <text class="h" x="442" y="150" text-anchor="middle">...</text>
+  <rect class="memory" x="24" y="286" width="636" height="50" rx="6"/>
+  <text class="h" x="342" y="306" text-anchor="middle">Shared L2 TLB</text>
+  <text class="s" x="342" y="324" text-anchor="middle">hundreds to thousands of entries; absorbs L1 TLB misses from every compute unit</text>
+  <line class="wire" x1="342" y1="336" x2="342" y2="372" marker-end="url(#arrow)"/>
+  <text class="s" x="350" y="360">miss</text>
+  <rect class="memory" x="24" y="374" width="190" height="70" rx="6"/>
+  <text class="h" x="119" y="400" text-anchor="middle">Page-walk cache</text>
+  <text class="s" x="119" y="420" text-anchor="middle">recent upper-level entries</text>
+  <rect class="control" x="254" y="374" width="406" height="70" rx="6"/>
+  <text class="h" x="457" y="396" text-anchor="middle">Page-table walkers (shared)</text>
+  <rect class="control" x="280" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="299" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="326" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="345" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="372" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="391" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="418" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="437" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="464" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="483" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="510" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="529" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="556" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="575" y="423" text-anchor="middle">walk</text>
+  <rect class="control" x="602" y="406" width="38" height="26" rx="3"/>
+  <text class="s" x="621" y="423" text-anchor="middle">walk</text>
+  <line class="wire" x1="252" y1="409" x2="216" y2="409" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="700" y="286" width="176" height="76" rx="6"/>
+  <text class="h" x="788" y="308" text-anchor="middle">L2 cache + DRAM</text>
+  <text class="s" x="788" y="328" text-anchor="middle">page tables live in</text>
+  <text class="s" x="788" y="342" text-anchor="middle">ordinary memory</text>
+  <path class="wire" d="M660,396 L680,396 L680,330 L698,330" marker-end="url(#arrow)"/>
+  <text class="s" x="690" y="380">walk reads</text>
+  <rect class="alert" x="700" y="400" width="176" height="62" rx="6"/>
+  <text class="h" x="788" y="422" text-anchor="middle">Fault buffer</text>
+  <text class="s" x="788" y="440" text-anchor="middle">invalid PTE: record fault,</text>
+  <text class="s" x="788" y="454" text-anchor="middle">interrupt the driver</text>
+  <path class="wire" d="M660,430 L698,430" marker-end="url(#arrow)"/>
+  <text class="h" x="690" y="70">Design rules</text>
+  <text class="s" x="690" y="92" xml:space="preserve">Translate after coalescing:</text>
+  <text class="s" x="690" y="108" xml:space="preserve">  one lookup per distinct page,</text>
+  <text class="s" x="690" y="124" xml:space="preserve">  not per lane</text>
+  <text class="s" x="690" y="140" xml:space="preserve">Small private L1 TLBs,</text>
+  <text class="s" x="690" y="156" xml:space="preserve">  one big shared L2 TLB</text>
+  <text class="s" x="690" y="172" xml:space="preserve">Many walks in flight; merge</text>
+  <text class="s" x="690" y="188" xml:space="preserve">  misses to the same page</text>
+  <text class="s" x="690" y="204" xml:space="preserve">Cache upper levels of the</text>
+  <text class="s" x="690" y="220" xml:space="preserve">  page table near the walkers</text>
+  <rect class="compute" x="190" y="489" width="14" height="14" rx="3"/>
+  <text class="s" x="210" y="500">lanes</text>
+  <rect class="control" x="264" y="489" width="14" height="14" rx="3"/>
+  <text class="s" x="284" y="500">control / walkers</text>
+  <rect class="memory" x="410" y="489" width="14" height="14" rx="3"/>
+  <text class="s" x="430" y="500">TLBs, caches, memory</text>
+  <rect class="alert" x="574" y="489" width="14" height="14" rx="3"/>
+  <text class="s" x="594" y="500">fault path</text>
+</svg>

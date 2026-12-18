@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" role="img" aria-label="Compilation paths from GPU source languages through portable intermediate representations to native GPU instruction sets">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="519" rx="12"/>
+
+  <text class="title" x="470" y="30" text-anchor="middle">From source to native ISA: where the portable IR sits</text>
+  <text class="h" x="100" y="66" text-anchor="middle">Source</text>
+  <text class="h" x="278" y="66" text-anchor="middle">Front-end compiler</text>
+  <text class="h" x="476" y="66" text-anchor="middle">Portable IR (shipped)</text>
+  <text class="h" x="674" y="66" text-anchor="middle">Back-end compiler</text>
+  <text class="h" x="856" y="66" text-anchor="middle">Native ISA</text>
+  <rect class="io" x="20" y="76" width="536" height="22" rx="4"/>
+  <text class="s" x="288" y="91" text-anchor="middle">application build time (developer's machine)</text>
+  <rect class="io" x="594" y="76" width="326" height="22" rx="4"/>
+  <text class="s" x="757" y="91" text-anchor="middle">run time (driver on the user's machine)</text>
+  <line class="die" x1="575" y1="70" x2="575" y2="468"/>
+  <rect class="io" x="20" y="112" width="160" height="46" rx="6"/>
+  <text class="t" x="100" y="139.5" text-anchor="middle">CUDA C++</text>
+  <polyline class="wire" points="180,135 198,135" marker-end="url(#arrow)"/>
+  <rect class="control" x="198" y="112" width="160" height="46" rx="6"/>
+  <text class="t" x="278" y="139.5" text-anchor="middle">nvcc</text>
+  <polyline class="wire" points="358,135 396,135" marker-end="url(#arrow)"/>
+  <rect class="memory" x="396" y="112" width="160" height="46" rx="6"/>
+  <text class="t" x="476" y="132" text-anchor="middle">PTX</text>
+  <text class="s" x="476" y="147" text-anchor="middle">NVIDIA virtual ISA</text>
+  <polyline class="wire" points="556,135 594,135" marker-end="url(#arrow)"/>
+  <rect class="control" x="594" y="112" width="160" height="46" rx="6"/>
+  <text class="t" x="674" y="132" text-anchor="middle">ptxas or driver JIT</text>
+  <text class="s" x="674" y="147" text-anchor="middle">build or run time</text>
+  <polyline class="wire" points="754,135 792,135" marker-end="url(#arrow)"/>
+  <rect class="compute" x="792" y="112" width="128" height="46" rx="6"/>
+  <text class="t" x="856" y="139.5" text-anchor="middle">NVIDIA SASS</text>
+  <rect class="io" x="20" y="170" width="160" height="46" rx="6"/>
+  <text class="t" x="100" y="197.5" text-anchor="middle">HIP</text>
+  <polyline class="wire" points="180,193 198,193" marker-end="url(#arrow)"/>
+  <rect class="control" x="198" y="170" width="160" height="46" rx="6"/>
+  <text class="t" x="278" y="190" text-anchor="middle">Clang</text>
+  <text class="s" x="278" y="205" text-anchor="middle">AMDGPU target</text>
+  <polyline class="wire" points="358,193 396,193" marker-end="url(#arrow)"/>
+  <rect class="io" x="396" y="170" width="160" height="46" rx="6"/>
+  <text class="t" x="476" y="190" text-anchor="middle">LLVM IR</text>
+  <text class="s" x="476" y="205" text-anchor="middle">internal, not shipped</text>
+  <polyline class="wire" points="556,193 594,193" marker-end="url(#arrow)"/>
+  <rect class="control" x="594" y="170" width="160" height="46" rx="6"/>
+  <text class="t" x="674" y="190" text-anchor="middle">AMDGPU back end</text>
+  <text class="s" x="674" y="205" text-anchor="middle">runs at build time</text>
+  <polyline class="wire" points="754,193 792,193" marker-end="url(#arrow)"/>
+  <rect class="compute" x="792" y="170" width="128" height="46" rx="6"/>
+  <text class="t" x="856" y="190" text-anchor="middle">AMD ISA</text>
+  <text class="s" x="856" y="205" text-anchor="middle">GCN, RDNA, CDNA</text>
+  <rect class="io" x="20" y="228" width="160" height="46" rx="6"/>
+  <text class="t" x="100" y="248" text-anchor="middle">GLSL / HLSL</text>
+  <text class="s" x="100" y="263" text-anchor="middle">or OpenCL C</text>
+  <polyline class="wire" points="180,251 198,251" marker-end="url(#arrow)"/>
+  <rect class="control" x="198" y="228" width="160" height="46" rx="6"/>
+  <text class="t" x="278" y="248" text-anchor="middle">glslang / DXC</text>
+  <text class="s" x="278" y="263" text-anchor="middle">or Clang</text>
+  <polyline class="wire" points="358,251 396,251" marker-end="url(#arrow)"/>
+  <rect class="memory" x="396" y="228" width="160" height="46" rx="6"/>
+  <text class="t" x="476" y="248" text-anchor="middle">SPIR-V</text>
+  <text class="s" x="476" y="263" text-anchor="middle">Vulkan, OpenCL</text>
+  <polyline class="wire" points="556,251 594,251" marker-end="url(#arrow)"/>
+  <rect class="control" x="594" y="228" width="160" height="46" rx="6"/>
+  <text class="t" x="674" y="248" text-anchor="middle">Vulkan / OpenCL</text>
+  <text class="s" x="674" y="263" text-anchor="middle">driver compiler</text>
+  <polyline class="wire" points="754,251 792,251" marker-end="url(#arrow)"/>
+  <rect class="compute" x="792" y="228" width="128" height="46" rx="6"/>
+  <text class="t" x="856" y="255.5" text-anchor="middle">vendor ISA</text>
+  <rect class="io" x="20" y="286" width="160" height="46" rx="6"/>
+  <text class="t" x="100" y="313.5" text-anchor="middle">HLSL</text>
+  <polyline class="wire" points="180,309 198,309" marker-end="url(#arrow)"/>
+  <rect class="control" x="198" y="286" width="160" height="46" rx="6"/>
+  <text class="t" x="278" y="313.5" text-anchor="middle">DXC</text>
+  <polyline class="wire" points="358,309 396,309" marker-end="url(#arrow)"/>
+  <rect class="memory" x="396" y="286" width="160" height="46" rx="6"/>
+  <text class="t" x="476" y="306" text-anchor="middle">DXIL</text>
+  <text class="s" x="476" y="321" text-anchor="middle">Direct3D 12</text>
+  <polyline class="wire" points="556,309 594,309" marker-end="url(#arrow)"/>
+  <rect class="control" x="594" y="286" width="160" height="46" rx="6"/>
+  <text class="t" x="674" y="306" text-anchor="middle">D3D12 driver</text>
+  <text class="s" x="674" y="321" text-anchor="middle">compiler</text>
+  <polyline class="wire" points="754,309 792,309" marker-end="url(#arrow)"/>
+  <rect class="compute" x="792" y="286" width="128" height="46" rx="6"/>
+  <text class="t" x="856" y="313.5" text-anchor="middle">vendor ISA</text>
+  <rect class="io" x="20" y="344" width="160" height="46" rx="6"/>
+  <text class="t" x="100" y="371.5" text-anchor="middle">Metal (MSL)</text>
+  <polyline class="wire" points="180,367 198,367" marker-end="url(#arrow)"/>
+  <rect class="control" x="198" y="344" width="160" height="46" rx="6"/>
+  <text class="t" x="278" y="371.5" text-anchor="middle">Metal compiler</text>
+  <polyline class="wire" points="358,367 396,367" marker-end="url(#arrow)"/>
+  <rect class="memory" x="396" y="344" width="160" height="46" rx="6"/>
+  <text class="t" x="476" y="364" text-anchor="middle">AIR</text>
+  <text class="s" x="476" y="379" text-anchor="middle">in a .metallib</text>
+  <polyline class="wire" points="556,367 594,367" marker-end="url(#arrow)"/>
+  <rect class="control" x="594" y="344" width="160" height="46" rx="6"/>
+  <text class="t" x="674" y="364" text-anchor="middle">Metal driver</text>
+  <text class="s" x="674" y="379" text-anchor="middle">compiler</text>
+  <polyline class="wire" points="754,367 792,367" marker-end="url(#arrow)"/>
+  <rect class="compute" x="792" y="344" width="128" height="46" rx="6"/>
+  <text class="t" x="856" y="371.5" text-anchor="middle">Apple GPU ISA</text>
+  <rect class="io" x="20" y="402" width="160" height="46" rx="6"/>
+  <text class="t" x="100" y="422" text-anchor="middle">WGSL</text>
+  <text class="s" x="100" y="437" text-anchor="middle">shipped as text</text>
+  <polyline class="wire" points="180,425 198,425" marker-end="url(#arrow)"/>
+  <rect class="control" x="198" y="402" width="160" height="46" rx="6"/>
+  <text class="t" x="278" y="422" text-anchor="middle">Browser</text>
+  <text class="s" x="278" y="437" text-anchor="middle">Tint or Naga, run time</text>
+  <polyline class="wire" points="358,425 396,425" marker-end="url(#arrow)"/>
+  <rect class="io" x="396" y="402" width="160" height="46" rx="6"/>
+  <text class="t" x="476" y="422" text-anchor="middle">SPIR-V / HLSL / MSL</text>
+  <text class="s" x="476" y="437" text-anchor="middle">generated at run time</text>
+  <polyline class="wire" points="556,425 594,425" marker-end="url(#arrow)"/>
+  <rect class="control" x="594" y="402" width="160" height="46" rx="6"/>
+  <text class="t" x="674" y="422" text-anchor="middle">platform driver</text>
+  <text class="s" x="674" y="437" text-anchor="middle">as above</text>
+  <polyline class="wire" points="754,425 792,425" marker-end="url(#arrow)"/>
+  <rect class="compute" x="792" y="402" width="128" height="46" rx="6"/>
+  <text class="t" x="856" y="429.5" text-anchor="middle">vendor ISA</text>
+  <rect class="io" x="150" y="484" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="497">Source / not shipped</text>
+  <rect class="control" x="340" y="484" width="16" height="16" rx="3"/>
+  <text class="t" x="364" y="497">Compiler</text>
+  <rect class="memory" x="447.2" y="484" width="16" height="16" rx="3"/>
+  <text class="t" x="471.2" y="497">Shipped IR</text>
+  <rect class="compute" x="568.2" y="484" width="16" height="16" rx="3"/>
+  <text class="t" x="592.2" y="497">Machine code</text>
+</svg>

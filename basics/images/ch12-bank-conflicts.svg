@@ -1,0 +1,476 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 475" width="940" height="475" role="img" aria-label="Shared memory with 32 banks: stride 1 is conflict-free, stride 2 is a 2-way conflict, stride 32 is a 32-way conflict, broadcast is one pass">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="474" rx="12"/>
+  <text class="title" x="470" y="30" text-anchor="middle">Shared memory with 32 banks: which accesses conflict?</text>
+  <text class="s" x="140" y="62" text-anchor="end">bank</text>
+  <text class="s" x="162" y="62" text-anchor="middle">0</text>
+  <text class="s" x="186" y="62" text-anchor="middle">1</text>
+  <text class="s" x="210" y="62" text-anchor="middle">2</text>
+  <text class="s" x="234" y="62" text-anchor="middle">3</text>
+  <text class="s" x="258" y="62" text-anchor="middle">4</text>
+  <text class="s" x="282" y="62" text-anchor="middle">5</text>
+  <text class="s" x="306" y="62" text-anchor="middle">6</text>
+  <text class="s" x="330" y="62" text-anchor="middle">7</text>
+  <text class="s" x="354" y="62" text-anchor="middle">8</text>
+  <text class="s" x="378" y="62" text-anchor="middle">9</text>
+  <text class="s" x="402" y="62" text-anchor="middle">10</text>
+  <text class="s" x="426" y="62" text-anchor="middle">11</text>
+  <text class="s" x="450" y="62" text-anchor="middle">12</text>
+  <text class="s" x="474" y="62" text-anchor="middle">13</text>
+  <text class="s" x="498" y="62" text-anchor="middle">14</text>
+  <text class="s" x="522" y="62" text-anchor="middle">15</text>
+  <text class="s" x="546" y="62" text-anchor="middle">16</text>
+  <text class="s" x="570" y="62" text-anchor="middle">17</text>
+  <text class="s" x="594" y="62" text-anchor="middle">18</text>
+  <text class="s" x="618" y="62" text-anchor="middle">19</text>
+  <text class="s" x="642" y="62" text-anchor="middle">20</text>
+  <text class="s" x="666" y="62" text-anchor="middle">21</text>
+  <text class="s" x="690" y="62" text-anchor="middle">22</text>
+  <text class="s" x="714" y="62" text-anchor="middle">23</text>
+  <text class="s" x="738" y="62" text-anchor="middle">24</text>
+  <text class="s" x="762" y="62" text-anchor="middle">25</text>
+  <text class="s" x="786" y="62" text-anchor="middle">26</text>
+  <text class="s" x="810" y="62" text-anchor="middle">27</text>
+  <text class="s" x="834" y="62" text-anchor="middle">28</text>
+  <text class="s" x="858" y="62" text-anchor="middle">29</text>
+  <text class="s" x="882" y="62" text-anchor="middle">30</text>
+  <text class="s" x="906" y="62" text-anchor="middle">31</text>
+  <text class="h" x="20" y="88">Stride 1: lane i reads word i</text>
+  <text class="h" x="918" y="88" text-anchor="end">1 pass (conflict-free)</text>
+  <text class="s" x="140" y="110" text-anchor="end">words 0-31</text>
+  <rect class="memory" x="150" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="110" text-anchor="middle">0</text>
+  <rect class="memory" x="174" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="186" y="110" text-anchor="middle">1</text>
+  <rect class="memory" x="198" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="210" y="110" text-anchor="middle">2</text>
+  <rect class="memory" x="222" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="234" y="110" text-anchor="middle">3</text>
+  <rect class="memory" x="246" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="258" y="110" text-anchor="middle">4</text>
+  <rect class="memory" x="270" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="282" y="110" text-anchor="middle">5</text>
+  <rect class="memory" x="294" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="306" y="110" text-anchor="middle">6</text>
+  <rect class="memory" x="318" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="330" y="110" text-anchor="middle">7</text>
+  <rect class="memory" x="342" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="354" y="110" text-anchor="middle">8</text>
+  <rect class="memory" x="366" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="378" y="110" text-anchor="middle">9</text>
+  <rect class="memory" x="390" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="402" y="110" text-anchor="middle">10</text>
+  <rect class="memory" x="414" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="426" y="110" text-anchor="middle">11</text>
+  <rect class="memory" x="438" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="450" y="110" text-anchor="middle">12</text>
+  <rect class="memory" x="462" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="474" y="110" text-anchor="middle">13</text>
+  <rect class="memory" x="486" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="498" y="110" text-anchor="middle">14</text>
+  <rect class="memory" x="510" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="522" y="110" text-anchor="middle">15</text>
+  <rect class="memory" x="534" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="546" y="110" text-anchor="middle">16</text>
+  <rect class="memory" x="558" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="570" y="110" text-anchor="middle">17</text>
+  <rect class="memory" x="582" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="594" y="110" text-anchor="middle">18</text>
+  <rect class="memory" x="606" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="618" y="110" text-anchor="middle">19</text>
+  <rect class="memory" x="630" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="642" y="110" text-anchor="middle">20</text>
+  <rect class="memory" x="654" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="666" y="110" text-anchor="middle">21</text>
+  <rect class="memory" x="678" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="690" y="110" text-anchor="middle">22</text>
+  <rect class="memory" x="702" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="714" y="110" text-anchor="middle">23</text>
+  <rect class="memory" x="726" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="738" y="110" text-anchor="middle">24</text>
+  <rect class="memory" x="750" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="762" y="110" text-anchor="middle">25</text>
+  <rect class="memory" x="774" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="786" y="110" text-anchor="middle">26</text>
+  <rect class="memory" x="798" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="810" y="110" text-anchor="middle">27</text>
+  <rect class="memory" x="822" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="834" y="110" text-anchor="middle">28</text>
+  <rect class="memory" x="846" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="858" y="110" text-anchor="middle">29</text>
+  <rect class="memory" x="870" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="882" y="110" text-anchor="middle">30</text>
+  <rect class="memory" x="894" y="96" width="24" height="20" rx="0"/>
+  <text class="s" x="906" y="110" text-anchor="middle">31</text>
+  <text class="s" x="140" y="130" text-anchor="end">words 32-63</text>
+  <rect class="bg" x="150" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="174" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="116" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="116" width="24" height="20" rx="0"/>
+  <text class="h" x="20" y="162">Stride 2: lane i reads word 2i</text>
+  <text class="h" x="918" y="162" text-anchor="end">2 passes (2-way conflict)</text>
+  <text class="s" x="140" y="184" text-anchor="end">words 0-31</text>
+  <rect class="bg" x="174" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="170" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="170" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="184" text-anchor="middle">0</text>
+  <rect class="alert" x="198" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="210" y="184" text-anchor="middle">1</text>
+  <rect class="alert" x="246" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="258" y="184" text-anchor="middle">2</text>
+  <rect class="alert" x="294" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="306" y="184" text-anchor="middle">3</text>
+  <rect class="alert" x="342" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="354" y="184" text-anchor="middle">4</text>
+  <rect class="alert" x="390" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="402" y="184" text-anchor="middle">5</text>
+  <rect class="alert" x="438" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="450" y="184" text-anchor="middle">6</text>
+  <rect class="alert" x="486" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="498" y="184" text-anchor="middle">7</text>
+  <rect class="alert" x="534" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="546" y="184" text-anchor="middle">8</text>
+  <rect class="alert" x="582" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="594" y="184" text-anchor="middle">9</text>
+  <rect class="alert" x="630" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="642" y="184" text-anchor="middle">10</text>
+  <rect class="alert" x="678" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="690" y="184" text-anchor="middle">11</text>
+  <rect class="alert" x="726" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="738" y="184" text-anchor="middle">12</text>
+  <rect class="alert" x="774" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="786" y="184" text-anchor="middle">13</text>
+  <rect class="alert" x="822" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="834" y="184" text-anchor="middle">14</text>
+  <rect class="alert" x="870" y="170" width="24" height="20" rx="0"/>
+  <text class="s" x="882" y="184" text-anchor="middle">15</text>
+  <text class="s" x="140" y="204" text-anchor="end">words 32-63</text>
+  <rect class="bg" x="174" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="190" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="190" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="204" text-anchor="middle">16</text>
+  <rect class="alert" x="198" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="210" y="204" text-anchor="middle">17</text>
+  <rect class="alert" x="246" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="258" y="204" text-anchor="middle">18</text>
+  <rect class="alert" x="294" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="306" y="204" text-anchor="middle">19</text>
+  <rect class="alert" x="342" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="354" y="204" text-anchor="middle">20</text>
+  <rect class="alert" x="390" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="402" y="204" text-anchor="middle">21</text>
+  <rect class="alert" x="438" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="450" y="204" text-anchor="middle">22</text>
+  <rect class="alert" x="486" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="498" y="204" text-anchor="middle">23</text>
+  <rect class="alert" x="534" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="546" y="204" text-anchor="middle">24</text>
+  <rect class="alert" x="582" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="594" y="204" text-anchor="middle">25</text>
+  <rect class="alert" x="630" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="642" y="204" text-anchor="middle">26</text>
+  <rect class="alert" x="678" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="690" y="204" text-anchor="middle">27</text>
+  <rect class="alert" x="726" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="738" y="204" text-anchor="middle">28</text>
+  <rect class="alert" x="774" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="786" y="204" text-anchor="middle">29</text>
+  <rect class="alert" x="822" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="834" y="204" text-anchor="middle">30</text>
+  <rect class="alert" x="870" y="190" width="24" height="20" rx="0"/>
+  <text class="s" x="882" y="204" text-anchor="middle">31</text>
+  <text class="h" x="20" y="236">Stride 32: lane i reads word 32i, e.g. a column of float a[32][32]</text>
+  <text class="h" x="918" y="236" text-anchor="end">32 passes (32-way)</text>
+  <text class="s" x="140" y="258" text-anchor="end">words 0-31</text>
+  <rect class="bg" x="174" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="244" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="244" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="244" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="258" text-anchor="middle">0</text>
+  <text class="s" x="140" y="278" text-anchor="end">words 32-63</text>
+  <rect class="bg" x="174" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="264" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="264" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="264" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="278" text-anchor="middle">1</text>
+  <text class="s" x="140" y="298" text-anchor="end">words 64-95</text>
+  <rect class="bg" x="174" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="284" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="284" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="284" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="298" text-anchor="middle">2</text>
+  <text class="s" x="140" y="318" text-anchor="end">words 96-127</text>
+  <rect class="bg" x="174" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="304" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="304" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="304" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="318" text-anchor="middle">3</text>
+  <text class="s" x="140" y="338" text-anchor="end">...</text>
+  <text class="s" x="162" y="338" text-anchor="middle">...</text>
+  <text class="s" x="140" y="358" text-anchor="end">words 992-1023</text>
+  <rect class="bg" x="174" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="270" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="344" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="344" width="24" height="20" rx="0"/>
+  <rect class="alert" x="150" y="344" width="24" height="20" rx="0"/>
+  <text class="s" x="162" y="358" text-anchor="middle">31</text>
+  <text class="h" x="20" y="390">Broadcast: all 32 lanes read word 5</text>
+  <text class="h" x="918" y="390" text-anchor="end">1 pass (broadcast)</text>
+  <text class="s" x="140" y="412" text-anchor="end">words 0-31</text>
+  <rect class="bg" x="150" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="174" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="198" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="222" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="246" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="294" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="318" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="342" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="366" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="390" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="414" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="438" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="462" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="486" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="510" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="534" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="558" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="582" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="606" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="630" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="654" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="678" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="702" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="726" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="750" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="774" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="798" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="822" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="846" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="870" y="398" width="24" height="20" rx="0"/>
+  <rect class="bg" x="894" y="398" width="24" height="20" rx="0"/>
+  <rect class="memory" x="270" y="398" width="24" height="20" rx="0"/>
+  <text class="s" x="282" y="412" text-anchor="middle">all</text>
+  <rect class="memory" x="150" y="441" width="14" height="14" rx="2"/>
+  <text class="s" x="170" y="452">word read, bank used once</text>
+  <rect class="alert" x="370" y="441" width="14" height="14" rx="2"/>
+  <text class="s" x="390" y="452">bank holds several requested words</text>
+  <rect class="bg" x="640" y="441" width="14" height="14" rx="2"/>
+  <text class="s" x="660" y="452">not accessed</text>
+  <text class="s" x="918" y="452" text-anchor="end">Numbers in cells: requesting lane</text>
+</svg>

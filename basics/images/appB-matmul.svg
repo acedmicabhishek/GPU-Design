@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" role="img" aria-label="Matrix multiply: each output element is the dot product of a row of A and a column of B">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .grid { fill: none; stroke: #D9DEE5; stroke-width: 1; }
+    .lc { fill: none; stroke: #2F6FDB; stroke-width: 2.5; }
+    .lm { fill: none; stroke: #2E8B57; stroke-width: 2.5; }
+    .lk { fill: none; stroke: #7B4FD6; stroke-width: 2.5; }
+    .lf { fill: none; stroke: #D9822B; stroke-width: 2.5; }
+    .la { fill: none; stroke: #D64545; stroke-width: 2.5; }
+    .dash { stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="469" rx="12"/>
+  <text class="title" x="440.0" y="32.0" text-anchor="middle">Matrix multiply C = A x B and its FLOP count</text>
+  <rect class="io" x="120.0" y="215.0" width="100.0" height="180.0" rx="3"/>
+  <rect class="io" x="260.0" y="85.0" width="220.0" height="100.0" rx="3"/>
+  <rect class="io" x="260.0" y="215.0" width="220.0" height="180.0" rx="3"/>
+  <rect class="fixed" x="120.0" y="285.0" width="100.0" height="14.0" rx="2"/>
+  <rect class="fixed" x="380.0" y="85.0" width="14.0" height="100.0" rx="2"/>
+  <rect class="alert" x="380.0" y="285.0" width="14.0" height="14.0" rx="2"/>
+  <text class="t" x="170.0" y="417.0" text-anchor="middle">A  (M x K)</text>
+  <text class="t" x="370.0" y="75.0" text-anchor="middle">B  (K x N)</text>
+  <text class="t" x="370.0" y="417.0" text-anchor="middle">C  (M x N)</text>
+  <text class="s" x="110.0" y="296.0" text-anchor="end">row i</text>
+  <text class="s" x="400.0" y="177.0">column j</text>
+  <line class="wire" x1="376.0" y1="301.0" x2="344.0" y2="331.0"/>
+  <text class="m" x="342.0" y="345.0" text-anchor="end">C[i][j]</text>
+  <line class="wire" x1="120.0" y1="203.0" x2="220.0" y2="203.0"/>
+  <text class="t" x="170.0" y="197.0" text-anchor="middle">K</text>
+  <line class="wire" x1="68.0" y1="215.0" x2="68.0" y2="395.0"/>
+  <text class="t" x="60.0" y="335.0" text-anchor="end">M</text>
+  <line class="wire" x1="492.0" y1="85.0" x2="492.0" y2="185.0"/>
+  <text class="t" x="500.0" y="140.0">K</text>
+  <line class="wire" x1="492.0" y1="215.0" x2="492.0" y2="395.0"/>
+  <text class="t" x="500.0" y="310.0">M</text>
+  <line class="wire" x1="260.0" y1="429.0" x2="480.0" y2="429.0"/>
+  <text class="t" x="370.0" y="445.0" text-anchor="middle">N</text>
+  <text class="h" x="560.0" y="110.0">Counting the work</text>
+  <text class="t" x="560.0" y="136.0">One output element:</text>
+  <text class="m" x="560.0" y="154.0">C[i][j] = sum over k of</text>
+  <text class="m" x="560.0" y="172.0">          A[i][k] * B[k][j]</text>
+  <text class="t" x="560.0" y="190.0">K multiplies + K adds = 2K FLOPs</text>
+  <text class="s" x="560.0" y="208.0">(or K fused multiply-adds)</text>
+  <text class="t" x="560.0" y="234.0">All M x N outputs:</text>
+  <text class="m" x="560.0" y="252.0">FLOPs = 2 * M * N * K</text>
+  <text class="t" x="560.0" y="278.0">Data touched at least once:</text>
+  <text class="m" x="560.0" y="296.0">M*K + K*N + M*N values</text>
+  <text class="t" x="560.0" y="322.0">M = N = K = 1024, FP32:</text>
+  <text class="s" x="560.0" y="340.0">2.15 GFLOP on 12 MiB of matrices,</text>
+  <text class="s" x="560.0" y="358.0">so up to ~170 FLOP per byte if each</text>
+  <text class="s" x="560.0" y="376.0">value crossed from DRAM only once.</text>
+</svg>

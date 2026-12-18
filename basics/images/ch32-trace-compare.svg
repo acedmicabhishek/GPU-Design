@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="Comparing commit traces warp by warp: interleaving may differ, per-warp order may not">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334E68"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="599" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">Comparing commit traces: order between warps may differ, order within a warp may not</text>
+  <text class="h" x="40" y="66">ember_sim trace (issue order)</text>
+  <rect class="compute" x="40" y="78" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="94">w0</text>
+  <text class="m" x="84" y="94">pc=018</text>
+  <text class="m" x="170" y="94">SLT r7, r4, r6</text>
+  <rect class="memory" x="40" y="104" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="120">w1</text>
+  <text class="m" x="84" y="120">pc=018</text>
+  <text class="m" x="170" y="120">SLT r7, r4, r6</text>
+  <rect class="compute" x="40" y="130" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="146">w0</text>
+  <text class="m" x="84" y="146">pc=01c</text>
+  <text class="m" x="170" y="146">SSY done</text>
+  <rect class="memory" x="40" y="156" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="172">w1</text>
+  <text class="m" x="84" y="172">pc=01c</text>
+  <text class="m" x="170" y="172">SSY done</text>
+  <rect class="compute" x="40" y="182" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="198">w0</text>
+  <text class="m" x="84" y="198">pc=020</text>
+  <text class="m" x="170" y="198">BZ r7, skip</text>
+  <rect class="memory" x="40" y="208" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="224">w1</text>
+  <text class="m" x="84" y="224">pc=020</text>
+  <text class="m" x="170" y="224">BZ r7, skip</text>
+  <rect class="compute" x="40" y="234" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="250">w0</text>
+  <text class="m" x="84" y="250">pc=024</text>
+  <text class="m" x="170" y="250">LDW r8, 0(r5)</text>
+  <rect class="memory" x="40" y="260" width="380" height="22" rx="4"/>
+  <text class="m" x="50" y="276">w1</text>
+  <text class="m" x="84" y="276">pc=024</text>
+  <text class="m" x="170" y="276">LDW r8, 0(r5)</text>
+  <text class="s" x="420" y="66" text-anchor="middle"></text>
+  <text class="h" x="480" y="66">RTL commit trace (commit order)</text>
+  <rect class="compute" x="480" y="78" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="94">w0</text>
+  <text class="m" x="524" y="94">pc=018</text>
+  <text class="m" x="610" y="94">SLT r7, r4, r6</text>
+  <rect class="compute" x="480" y="104" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="120">w0</text>
+  <text class="m" x="524" y="120">pc=01c</text>
+  <text class="m" x="610" y="120">SSY done</text>
+  <rect class="memory" x="480" y="130" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="146">w1</text>
+  <text class="m" x="524" y="146">pc=018</text>
+  <text class="m" x="610" y="146">SLT r7, r4, r6</text>
+  <rect class="compute" x="480" y="156" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="172">w0</text>
+  <text class="m" x="524" y="172">pc=020</text>
+  <text class="m" x="610" y="172">BZ r7, skip</text>
+  <rect class="memory" x="480" y="182" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="198">w1</text>
+  <text class="m" x="524" y="198">pc=01c</text>
+  <text class="m" x="610" y="198">SSY done</text>
+  <rect class="compute" x="480" y="208" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="224">w0</text>
+  <text class="m" x="524" y="224">pc=024</text>
+  <text class="m" x="610" y="224">LDW r8, 0(r5)</text>
+  <rect class="memory" x="480" y="234" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="250">w1</text>
+  <text class="m" x="524" y="250">pc=020</text>
+  <text class="m" x="610" y="250">BZ r7, skip</text>
+  <rect class="memory" x="480" y="260" width="380" height="22" rx="4"/>
+  <text class="m" x="490" y="276">w1</text>
+  <text class="m" x="524" y="276">pc=024</text>
+  <text class="m" x="610" y="276">LDW r8, 0(r5)</text>
+  <text class="t" x="450" y="308" text-anchor="middle">split each trace by (workgroup, warp), then compare entry k with entry k</text>
+  <polyline class="wire" points="230,292 230,318" marker-end="url(#arr)"/>
+  <polyline class="wire" points="670,292 670,318" marker-end="url(#arr)"/>
+  <text class="h" x="40" y="348">workgroup 0, warp 0</text>
+  <text class="s" x="48" y="366">#</text>
+  <text class="s" x="84" y="366">pc</text>
+  <text class="s" x="132" y="366">instruction</text>
+  <text class="s" x="410" y="366" text-anchor="end">model = RTL?</text>
+  <rect class="io" x="40" y="374" width="380" height="24" rx="4"/>
+  <text class="m" x="48" y="391">6</text>
+  <text class="m" x="84" y="391">018</text>
+  <text class="m" x="132" y="391">SLT r7, r4, r6</text>
+  <text class="s" x="410" y="391" text-anchor="end">match</text>
+  <rect class="io" x="40" y="402" width="380" height="24" rx="4"/>
+  <text class="m" x="48" y="419">7</text>
+  <text class="m" x="84" y="419">01c</text>
+  <text class="m" x="132" y="419">SSY done</text>
+  <text class="s" x="410" y="419" text-anchor="end">match</text>
+  <rect class="io" x="40" y="430" width="380" height="24" rx="4"/>
+  <text class="m" x="48" y="447">8</text>
+  <text class="m" x="84" y="447">020</text>
+  <text class="m" x="132" y="447">BZ r7, skip</text>
+  <text class="s" x="410" y="447" text-anchor="end">match</text>
+  <rect class="io" x="40" y="458" width="380" height="24" rx="4"/>
+  <text class="m" x="48" y="475">9</text>
+  <text class="m" x="84" y="475">024</text>
+  <text class="m" x="132" y="475">LDW r8, 0(r5)</text>
+  <text class="s" x="410" y="475" text-anchor="end">match</text>
+  <rect class="io" x="40" y="486" width="380" height="24" rx="4"/>
+  <text class="m" x="48" y="503">...</text>
+  <text class="m" x="84" y="503"></text>
+  <text class="m" x="132" y="503"></text>
+  <text class="s" x="410" y="503" text-anchor="end">match</text>
+  <rect class="io" x="40" y="514" width="380" height="24" rx="4"/>
+  <text class="m" x="48" y="531">17</text>
+  <text class="m" x="84" y="531">044</text>
+  <text class="m" x="132" y="531">FADD r15, r13, r14</text>
+  <text class="s" x="410" y="531" text-anchor="end">match</text>
+  <text class="h" x="480" y="348">workgroup 0, warp 1</text>
+  <text class="s" x="488" y="366">#</text>
+  <text class="s" x="524" y="366">pc</text>
+  <text class="s" x="572" y="366">instruction</text>
+  <text class="s" x="850" y="366" text-anchor="end">model = RTL?</text>
+  <rect class="io" x="480" y="374" width="380" height="24" rx="4"/>
+  <text class="m" x="488" y="391">6</text>
+  <text class="m" x="524" y="391">018</text>
+  <text class="m" x="572" y="391">SLT r7, r4, r6</text>
+  <text class="s" x="850" y="391" text-anchor="end">match</text>
+  <rect class="io" x="480" y="402" width="380" height="24" rx="4"/>
+  <text class="m" x="488" y="419">7</text>
+  <text class="m" x="524" y="419">01c</text>
+  <text class="m" x="572" y="419">SSY done</text>
+  <text class="s" x="850" y="419" text-anchor="end">match</text>
+  <rect class="io" x="480" y="430" width="380" height="24" rx="4"/>
+  <text class="m" x="488" y="447">8</text>
+  <text class="m" x="524" y="447">020</text>
+  <text class="m" x="572" y="447">BZ r7, skip</text>
+  <text class="s" x="850" y="447" text-anchor="end">match</text>
+  <rect class="io" x="480" y="458" width="380" height="24" rx="4"/>
+  <text class="m" x="488" y="475">9</text>
+  <text class="m" x="524" y="475">024</text>
+  <text class="m" x="572" y="475">LDW r8, 0(r5)</text>
+  <text class="s" x="850" y="475" text-anchor="end">match</text>
+  <rect class="io" x="480" y="486" width="380" height="24" rx="4"/>
+  <text class="m" x="488" y="503">...</text>
+  <text class="m" x="524" y="503"></text>
+  <text class="m" x="572" y="503"></text>
+  <text class="s" x="850" y="503" text-anchor="end">match</text>
+  <rect class="alert" x="480" y="514" width="380" height="24" rx="4"/>
+  <text class="m" x="488" y="531">17</text>
+  <text class="m" x="524" y="531">044</text>
+  <text class="m" x="572" y="531">FADD r15, r13, r14</text>
+  <text class="s" x="850" y="531" text-anchor="end">MISMATCH</text>
+  <rect class="alert" x="480" y="548" width="380" height="40" rx="4"/>
+  <text class="m" x="490" y="564">r15 lane 3:</text>
+  <text class="m" x="590" y="564">model 0x42300000 (44.0)</text>
+  <text class="m" x="590" y="580">RTL 0x42200000 (40.0)</text>
+  <text class="s" x="40" y="562">Report the first mismatch only: everything after it</text>
+  <text class="s" x="40" y="578">is a consequence. Then open the waveform at that commit.</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Ember on an Arty A7-100T board: host PC over USB-UART, UART-to-AXI bridge, AXI interconnect, Ember, vendor DDR3 controller, DDR3L memory, clocking">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="539" rx="12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="480" y="26" text-anchor="middle">Ember on the Arty A7-100T: the FPGA system around ember_top</text>
+  <rect class="io" x="16" y="176" width="100" height="70" rx="6"/>
+  <text class="h" x="66.0" y="208.1" text-anchor="middle">Host PC</text>
+  <text class="s" x="66.0" y="222.9" text-anchor="middle">Python driver</text>
+  <rect class="die" x="136" y="44" width="808" height="400" rx="10"/>
+  <text class="s" x="934" y="436" text-anchor="end">Arty A7-100T board</text>
+  <rect class="die" x="232" y="58" width="540" height="372" rx="8"/>
+  <text class="s" x="242" y="422">XC7A100T FPGA</text>
+  <rect class="io" x="148" y="176" width="70" height="70" rx="6"/>
+  <text class="s" x="183.0" y="200.4" text-anchor="middle">USB-</text>
+  <text class="s" x="183.0" y="214.4" text-anchor="middle">UART</text>
+  <text class="s" x="183.0" y="228.4" text-anchor="middle">chip</text>
+  <rect class="io" x="148" y="318" width="70" height="60" rx="6"/>
+  <text class="s" x="183.0" y="344.4" text-anchor="middle">100 MHz</text>
+  <text class="s" x="183.0" y="358.4" text-anchor="middle">oscillator</text>
+  <rect class="memory" x="800" y="262" width="130" height="76" rx="6"/>
+  <text class="h" x="865.0" y="290.1" text-anchor="middle">DDR3L</text>
+  <text class="s" x="865.0" y="304.9" text-anchor="middle">256 MiB</text>
+  <text class="s" x="865.0" y="318.9" text-anchor="middle">16-bit bus</text>
+  <rect class="control" x="252" y="176" width="130" height="70" rx="6"/>
+  <text class="t" x="317.0" y="199.8" text-anchor="middle">UART-to-AXI</text>
+  <text class="t" x="317.0" y="215.8" text-anchor="middle">bridge</text>
+  <text class="s" x="317.0" y="230.4" text-anchor="middle">(or a soft CPU)</text>
+  <rect class="control" x="420" y="86" width="100" height="290" rx="6"/>
+  <text class="h" x="470.0" y="177.6" text-anchor="middle">AXI</text>
+  <text class="h" x="470.0" y="194.6" text-anchor="middle">interconnect</text>
+  <text class="s" x="470.0" y="209.4" text-anchor="middle"></text>
+  <text class="s" x="470.0" y="223.4" text-anchor="middle">2 masters</text>
+  <text class="s" x="470.0" y="237.4" text-anchor="middle">2 slaves</text>
+  <text class="s" x="470.0" y="251.4" text-anchor="middle"></text>
+  <text class="s" x="470.0" y="265.4" text-anchor="middle">protocol and</text>
+  <text class="s" x="470.0" y="279.4" text-anchor="middle">clock</text>
+  <text class="s" x="470.0" y="293.4" text-anchor="middle">conversion</text>
+  <rect class="compute" x="570" y="86" width="180" height="116" rx="6"/>
+  <text class="h" x="660.0" y="127.1" text-anchor="middle">ember_top</text>
+  <text class="s" x="660.0" y="141.9" text-anchor="middle">100 MHz</text>
+  <text class="s" x="660.0" y="155.9" text-anchor="middle">s_axil_: registers</text>
+  <text class="s" x="660.0" y="169.9" text-anchor="middle">m_axi_: DRAM traffic</text>
+  <rect class="io" x="570" y="252" width="180" height="96" rx="6"/>
+  <text class="h" x="660.0" y="283.1" text-anchor="middle">DDR3 controller</text>
+  <text class="s" x="660.0" y="297.9" text-anchor="middle">vendor IP, AXI4 slave</text>
+  <text class="s" x="660.0" y="311.9" text-anchor="middle">runs on its own</text>
+  <text class="s" x="660.0" y="325.9" text-anchor="middle">user-interface clock</text>
+  <rect class="control" x="252" y="318" width="130" height="60" rx="6"/>
+  <text class="t" x="317.0" y="337.8" text-anchor="middle">clocking wizard</text>
+  <text class="s" x="317.0" y="352.4" text-anchor="middle">100 MHz for the logic</text>
+  <text class="s" x="317.0" y="366.4" text-anchor="middle">+ DDR IP input clocks</text>
+  <path class="wire" d="M116,211 L147,211" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M218,211 L251,211" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M382,211 L419,211" marker-end="url(#arrow)"/>
+  <path class="wire" d="M520,120 L569,120" marker-end="url(#arrow)"/>
+  <text class="s" x="544" y="113" text-anchor="middle">regs</text>
+  <path class="wire" d="M570,170 L521,170" marker-end="url(#arrow)"/>
+  <text class="s" x="544" y="163" text-anchor="middle">DRAM</text>
+  <path class="wire" d="M520,300 L569,300" marker-end="url(#arrow)"/>
+  <path class="wire" d="M750,300 L799,300" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="787" y="292" text-anchor="middle">pins</text>
+  <path class="wire" d="M218,348 L251,348" marker-end="url(#arrow)"/>
+  <path class="wire" d="M317,378 L317,404 L660,404 L660,349" marker-end="url(#arrow)"/>
+  <text class="s" x="500" y="398" text-anchor="middle">DDR system and reference clocks</text>
+  <path class="wire" stroke-dasharray="5 4" d="M660,86 L660,70 L300,70 L300,175" marker-end="url(#arrow)"/>
+  <text class="s" x="480" y="82" text-anchor="middle">irq_done (optional: the host can poll STATUS)</text>
+  <text class="s" x="480" y="468" text-anchor="middle">Example address map seen by the bridge: 0x0000_0000 to 0x0FFF_FFFF DDR3L (256 MiB); 0x4000_0000 to 0x4000_0FFF Ember registers.</text>
+  <text class="s" x="480" y="486" text-anchor="middle">Ember’s m_axi_ port reaches only the DDR3 range.</text>
+  <rect class="compute" x="212.4" y="508" width="16" height="16" rx="3"/>
+  <text class="t" x="236.4" y="521">our design</text>
+  <rect class="control" x="344.4" y="508" width="16" height="16" rx="3"/>
+  <text class="t" x="368.4" y="521">glue IP</text>
+  <rect class="io" x="454.8" y="508" width="16" height="16" rx="3"/>
+  <text class="t" x="478.8" y="521">vendor IP and board parts</text>
+  <rect class="memory" x="694.8" y="508" width="16" height="16" rx="3"/>
+  <text class="t" x="718.8" y="521">DRAM</text>
+</svg>

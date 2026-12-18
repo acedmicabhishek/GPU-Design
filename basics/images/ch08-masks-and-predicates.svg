@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="How the execution mask and a predicate combine to decide which lanes write their result">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="379" rx="12"/>
+
+  <text class="title" x="450" y="30" text-anchor="middle">Execution mask and predicate: which lanes write?</text>
+  <text class="s" x="328" y="58" text-anchor="middle">lane 0</text>
+  <text class="s" x="394" y="58" text-anchor="middle">lane 1</text>
+  <text class="s" x="460" y="58" text-anchor="middle">lane 2</text>
+  <text class="s" x="526" y="58" text-anchor="middle">lane 3</text>
+  <text class="s" x="592" y="58" text-anchor="middle">lane 4</text>
+  <text class="s" x="658" y="58" text-anchor="middle">lane 5</text>
+  <text class="s" x="724" y="58" text-anchor="middle">lane 6</text>
+  <text class="s" x="790" y="58" text-anchor="middle">lane 7</text>
+  <text class="m" x="30" y="85">x (and y before)</text>
+  <text class="s" x="30" y="101">per-thread value</text>
+  <rect class="memory" x="300" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="328" y="91.5" text-anchor="middle">3</text>
+  <rect class="memory" x="366" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="394" y="91.5" text-anchor="middle">7</text>
+  <rect class="memory" x="432" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="460" y="91.5" text-anchor="middle">1</text>
+  <rect class="memory" x="498" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="526" y="91.5" text-anchor="middle">9</text>
+  <rect class="memory" x="564" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="592" y="91.5" text-anchor="middle">4</text>
+  <rect class="memory" x="630" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="658" y="91.5" text-anchor="middle">6</text>
+  <rect class="memory" x="696" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="724" y="91.5" text-anchor="middle">2</text>
+  <rect class="memory" x="762" y="70" width="56" height="34" rx="4"/>
+  <text class="m" x="790" y="91.5" text-anchor="middle">8</text>
+  <text class="m" x="30" y="135">exec mask</text>
+  <text class="s" x="30" y="151">from earlier divergence</text>
+  <rect class="compute" x="300" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="328" y="141.5" text-anchor="middle">1</text>
+  <rect class="compute" x="366" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="394" y="141.5" text-anchor="middle">1</text>
+  <rect class="compute" x="432" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="460" y="141.5" text-anchor="middle">1</text>
+  <rect class="compute" x="498" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="526" y="141.5" text-anchor="middle">1</text>
+  <rect class="compute" x="564" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="592" y="141.5" text-anchor="middle">1</text>
+  <rect class="compute" x="630" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="658" y="141.5" text-anchor="middle">1</text>
+  <rect class="io" x="696" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="724" y="141.5" text-anchor="middle">0</text>
+  <rect class="io" x="762" y="120" width="56" height="34" rx="4"/>
+  <text class="m" x="790" y="141.5" text-anchor="middle">0</text>
+  <text class="m" x="30" y="185">p0 = x &lt; 5</text>
+  <text class="s" x="30" y="201">predicate, set by a compare</text>
+  <rect class="compute" x="300" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="328" y="191.5" text-anchor="middle">1</text>
+  <rect class="io" x="366" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="394" y="191.5" text-anchor="middle">0</text>
+  <rect class="compute" x="432" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="460" y="191.5" text-anchor="middle">1</text>
+  <rect class="io" x="498" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="526" y="191.5" text-anchor="middle">0</text>
+  <rect class="compute" x="564" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="592" y="191.5" text-anchor="middle">1</text>
+  <rect class="io" x="630" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="658" y="191.5" text-anchor="middle">0</text>
+  <rect class="compute" x="696" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="724" y="191.5" text-anchor="middle">1</text>
+  <rect class="io" x="762" y="170" width="56" height="34" rx="4"/>
+  <text class="m" x="790" y="191.5" text-anchor="middle">0</text>
+  <text class="m" x="30" y="235">exec AND p0</text>
+  <text class="s" x="30" y="251">lanes that will write</text>
+  <rect class="compute" x="300" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="328" y="241.5" text-anchor="middle">1</text>
+  <rect class="io" x="366" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="394" y="241.5" text-anchor="middle">0</text>
+  <rect class="compute" x="432" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="460" y="241.5" text-anchor="middle">1</text>
+  <rect class="io" x="498" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="526" y="241.5" text-anchor="middle">0</text>
+  <rect class="compute" x="564" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="592" y="241.5" text-anchor="middle">1</text>
+  <rect class="io" x="630" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="658" y="241.5" text-anchor="middle">0</text>
+  <rect class="io" x="696" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="724" y="241.5" text-anchor="middle">0</text>
+  <rect class="io" x="762" y="220" width="56" height="34" rx="4"/>
+  <text class="m" x="790" y="241.5" text-anchor="middle">0</text>
+  <text class="m" x="30" y="285">@p0 y = y * 2</text>
+  <text class="s" x="30" y="301">y after the instruction</text>
+  <rect class="memory" x="300" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="328" y="291.5" text-anchor="middle">6</text>
+  <rect class="io" x="366" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="394" y="291.5" text-anchor="middle">7</text>
+  <rect class="memory" x="432" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="460" y="291.5" text-anchor="middle">2</text>
+  <rect class="io" x="498" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="526" y="291.5" text-anchor="middle">9</text>
+  <rect class="memory" x="564" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="592" y="291.5" text-anchor="middle">8</text>
+  <rect class="io" x="630" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="658" y="291.5" text-anchor="middle">6</text>
+  <rect class="io" x="696" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="724" y="291.5" text-anchor="middle">2</text>
+  <rect class="io" x="762" y="270" width="56" height="34" rx="4"/>
+  <text class="m" x="790" y="291.5" text-anchor="middle">8</text>
+  <text class="s" x="450" y="330" text-anchor="middle">Lanes 6 and 7 are off because of divergence; lanes 1, 3 and 5 fail the predicate. Only lanes 0, 2 and 4 change y.</text>
+  <rect class="compute" x="150" y="344" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="357">mask bit = 1 (on)</text>
+  <rect class="io" x="319.3" y="344" width="16" height="16" rx="3"/>
+  <text class="t" x="343.3" y="357">mask bit = 0, or value left unchanged</text>
+  <rect class="memory" x="626.6" y="344" width="16" height="16" rx="3"/>
+  <text class="t" x="650.6" y="357">value written</text>
+</svg>

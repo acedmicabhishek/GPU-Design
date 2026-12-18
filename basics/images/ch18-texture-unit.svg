@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" width="940" height="330" role="img" aria-label="The stages of a texture unit, from a shader's sample request to filtered colors">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="329" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="32" text-anchor="middle">Inside a texture unit: one sample request, step by step</text>
+  <rect class="compute" x="20" y="64" width="120" height="66" rx="6"/>
+  <text class="t" x="80" y="94.1" text-anchor="middle">Shader</text>
+  <text class="s" x="80" y="109.7" text-anchor="middle">sample(tex, uv)</text>
+  <text class="s" x="80" y="148" text-anchor="middle">4 lanes = 1 quad</text>
+  <rect class="fixed" x="165" y="64" width="125" height="66" rx="6"/>
+  <text class="t" x="227.5" y="94.1" text-anchor="middle">LOD select</text>
+  <text class="s" x="227.5" y="109.7" text-anchor="middle">from derivatives</text>
+  <text class="s" x="227.5" y="148" text-anchor="middle">one λ per quad</text>
+  <rect class="fixed" x="315" y="64" width="135" height="66" rx="6"/>
+  <text class="t" x="382.5" y="86.6" text-anchor="middle">Address gen.</text>
+  <text class="s" x="382.5" y="102.2" text-anchor="middle">wrap / clamp,</text>
+  <text class="s" x="382.5" y="117.2" text-anchor="middle">mip offset, tiling</text>
+  <text class="s" x="382.5" y="148" text-anchor="middle">4 texels per bilinear</text>
+  <rect class="memory" x="475" y="64" width="125" height="66" rx="6"/>
+  <text class="t" x="537.5" y="93.1" text-anchor="middle">Tag check +</text>
+  <text class="t" x="537.5" y="110.1" text-anchor="middle">texture cache</text>
+  <text class="s" x="537.5" y="148" text-anchor="middle">lines hold 2D blocks</text>
+  <rect class="fixed" x="625" y="64" width="125" height="66" rx="6"/>
+  <text class="t" x="687.5" y="94.1" text-anchor="middle">Decompress</text>
+  <text class="s" x="687.5" y="109.7" text-anchor="middle">BCn / ASTC / ETC</text>
+  <text class="s" x="687.5" y="148" text-anchor="middle">a 4×4 block at a time</text>
+  <rect class="fixed" x="775" y="64" width="145" height="66" rx="6"/>
+  <text class="t" x="847.5" y="86.6" text-anchor="middle">Filter</text>
+  <text class="s" x="847.5" y="102.2" text-anchor="middle">weights × texels,</text>
+  <text class="s" x="847.5" y="117.2" text-anchor="middle">blend mips / probes</text>
+  <text class="s" x="847.5" y="148" text-anchor="middle">lerps per channel</text>
+  <polyline class="wire" points="140,97 164,97" marker-end="url(#arr)"/>
+  <polyline class="wire" points="290,97 314,97" marker-end="url(#arr)"/>
+  <polyline class="wire" points="450,97 474,97" marker-end="url(#arr)"/>
+  <polyline class="wire" points="600,97 624,97" marker-end="url(#arr)"/>
+  <polyline class="wire" points="750,97 774,97" marker-end="url(#arr)"/>
+  <rect class="io" x="475" y="190" width="125" height="44" rx="6"/>
+  <text class="t" x="537.5" y="216.6" text-anchor="middle">L2 cache / DRAM</text>
+  <polyline class="wire" points="520,156 520,189" marker-end="url(#arr)"/>
+  <polyline class="wire" points="555,190 555,156" marker-end="url(#arr)"/>
+  <text class="s" x="512" y="166" text-anchor="end">miss</text>
+  <text class="s" x="563" y="166">fill</text>
+  <polyline class="wire" points="847,156 847,290 80,290 80,156" marker-end="url(#arr)"/>
+  <text class="s" x="463" y="282" text-anchor="middle">filtered RGBA, converted to FP32, written to the quad's registers</text>
+  <text class="s" x="100" y="214">Latency: tens to hundreds of cycles.</text>
+  <text class="s" x="100" y="230">The warp keeps running other work</text>
+  <text class="s" x="100" y="246">until the result arrives.</text>
+  <text class="s" x="640" y="210">A request FIFO lets hits keep</text>
+  <text class="s" x="640" y="226">flowing in order while misses</text>
+  <text class="s" x="640" y="242">wait for L2 or DRAM.</text>
+</svg>

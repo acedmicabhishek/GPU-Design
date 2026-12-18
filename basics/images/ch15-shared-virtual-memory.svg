@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 512" width="900" height="512" role="img" aria-label="Shared virtual memory: one virtual address space whose pages live either in CPU memory or GPU memory; the GPU MMU, the IOMMU on the CPU side, remote access over the link, and page migration">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="511" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="30" text-anchor="middle">One virtual address space, two physical memories</text>
+  <text class="t" x="140" y="80" text-anchor="end">virtual pages</text>
+  <rect class="io" x="150" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="177" y="80" text-anchor="middle">p0</text>
+  <rect class="io" x="210" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="237" y="80" text-anchor="middle">p1</text>
+  <rect class="memory" x="270" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="297" y="80" text-anchor="middle">p2</text>
+  <rect class="memory" x="330" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="357" y="80" text-anchor="middle">p3</text>
+  <rect class="memory" x="390" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="417" y="80" text-anchor="middle">p4</text>
+  <rect class="io" x="450" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="477" y="80" text-anchor="middle">p5</text>
+  <rect class="io" x="510" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="537" y="80" text-anchor="middle">p6</text>
+  <rect class="memory" x="570" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="597" y="80" text-anchor="middle">p7</text>
+  <rect class="io" x="630" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="657" y="80" text-anchor="middle">p8</text>
+  <rect class="io" x="690" y="58" width="54" height="34" rx="4"/>
+  <text class="m" x="717" y="80" text-anchor="middle">p9</text>
+  <text class="s" x="450" y="112" text-anchor="middle">the same virtual address (pointer) is valid on both the CPU and the GPU</text>
+  <rect class="compute" x="40" y="140" width="260" height="40" rx="6"/>
+  <text class="h" x="170" y="164.5" text-anchor="middle">CPU cores</text>
+  <line class="wire" x1="170" y1="180" x2="170" y2="208" marker-end="url(#arrow)"/>
+  <rect class="control" x="40" y="210" width="260" height="40" rx="6"/>
+  <text class="t" x="170" y="234.5" text-anchor="middle">CPU MMU + TLBs (CPU page table)</text>
+  <line class="wire" x1="170" y1="250" x2="170" y2="318" marker-end="url(#arrow)"/>
+  <rect class="io" x="40" y="320" width="260" height="100" rx="6"/>
+  <text class="h" x="170" y="342" text-anchor="middle">CPU memory (DDR)</text>
+  <rect class="io" x="58" y="362" width="34" height="30" rx="3"/>
+  <text class="m" x="75" y="382" text-anchor="middle">p0</text>
+  <rect class="io" x="98" y="362" width="34" height="30" rx="3"/>
+  <text class="m" x="115" y="382" text-anchor="middle">p1</text>
+  <rect class="io" x="138" y="362" width="34" height="30" rx="3"/>
+  <text class="m" x="155" y="382" text-anchor="middle">p5</text>
+  <rect class="io" x="178" y="362" width="34" height="30" rx="3"/>
+  <text class="m" x="195" y="382" text-anchor="middle">p6</text>
+  <rect class="io" x="218" y="362" width="34" height="30" rx="3"/>
+  <text class="m" x="235" y="382" text-anchor="middle">p8</text>
+  <rect class="io" x="258" y="362" width="34" height="30" rx="3"/>
+  <text class="m" x="275" y="382" text-anchor="middle">p9</text>
+  <rect class="compute" x="600" y="140" width="260" height="40" rx="6"/>
+  <text class="h" x="730" y="164.5" text-anchor="middle">GPU compute units</text>
+  <line class="wire" x1="730" y1="180" x2="730" y2="208" marker-end="url(#arrow)"/>
+  <rect class="control" x="600" y="210" width="260" height="40" rx="6"/>
+  <text class="t" x="730" y="234.5" text-anchor="middle">GPU MMU + TLBs (GPU page table)</text>
+  <line class="wire" x1="730" y1="250" x2="730" y2="318" marker-end="url(#arrow)"/>
+  <rect class="memory" x="600" y="320" width="260" height="100" rx="6"/>
+  <text class="h" x="730" y="342" text-anchor="middle">GPU memory (GDDR / HBM)</text>
+  <rect class="memory" x="638" y="362" width="38" height="30" rx="3"/>
+  <text class="m" x="657" y="382" text-anchor="middle">p2</text>
+  <rect class="memory" x="686" y="362" width="38" height="30" rx="3"/>
+  <text class="m" x="705" y="382" text-anchor="middle">p3</text>
+  <rect class="memory" x="734" y="362" width="38" height="30" rx="3"/>
+  <text class="m" x="753" y="382" text-anchor="middle">p4</text>
+  <rect class="memory" x="782" y="362" width="38" height="30" rx="3"/>
+  <text class="m" x="801" y="382" text-anchor="middle">p7</text>
+  <rect class="io" x="370" y="150" width="160" height="40" rx="6"/>
+  <text class="s" x="450" y="174.5" text-anchor="middle">PCIe or CPU-GPU link</text>
+  <rect class="control" x="370" y="230" width="160" height="50" rx="6"/>
+  <text class="t" x="450" y="251.5" text-anchor="middle">IOMMU</text>
+  <text class="s" x="450" y="267.5" text-anchor="middle">checks and translates</text>
+  <path class="wire" d="M600,230 L560,230 L560,170 L532,170" marker-end="url(#arrow)"/>
+  <text class="s" x="566" y="202">remote access</text>
+  <line class="wire" x1="450" y1="190" x2="450" y2="228" marker-end="url(#arrow)"/>
+  <path class="wire" d="M450,280 L450,300 L330,300 L330,340 L302,340" marker-end="url(#arrow)"/>
+  <text class="s" x="390" y="294" text-anchor="middle">host physical address</text>
+  <line class="wire" x1="304" y1="400" x2="596" y2="400" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="t" x="450" y="392" text-anchor="middle">page migration on fault</text>
+  <text class="s" x="450" y="416" text-anchor="middle">(DMA copy engine, driver-managed)</text>
+  <text class="s" x="450" y="448" text-anchor="middle">The driver keeps the GPU page table consistent with the CPU one (mirroring),</text>
+  <text class="s" x="450" y="462" text-anchor="middle">or the GPU walks the CPU page table through the IOMMU (PASID + ATS + PRI).</text>
+  <rect class="compute" x="150" y="487" width="14" height="14" rx="3"/>
+  <text class="s" x="170" y="498">processors</text>
+  <rect class="control" x="254" y="487" width="14" height="14" rx="3"/>
+  <text class="s" x="274" y="498">translation hardware</text>
+  <rect class="io" x="418" y="487" width="14" height="14" rx="3"/>
+  <text class="s" x="438" y="498">page in CPU memory</text>
+  <rect class="memory" x="570" y="487" width="14" height="14" rx="3"/>
+  <text class="s" x="590" y="498">page in GPU memory</text>
+</svg>

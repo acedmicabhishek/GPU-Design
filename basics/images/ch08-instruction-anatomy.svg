@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 362" width="920" height="362" role="img" aria-label="Fields of a typical 64-bit GPU instruction word, an illustrative layout">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="361" rx="12"/>
+
+  <text class="title" x="460" y="30" text-anchor="middle">Anatomy of a GPU instruction (illustrative 64-bit layout, not any vendor's real one)</text>
+  <rect class="alert" x="60" y="70" width="100" height="44" rx="0"/>
+  <text class="m" x="110" y="97" text-anchor="middle">sched</text>
+  <text class="s" x="62" y="62">63</text>
+  <text class="s" x="158" y="62" text-anchor="end">56</text>
+  <rect class="control" x="160" y="70" width="50" height="44" rx="0"/>
+  <text class="m" x="185" y="97" text-anchor="middle">type</text>
+  <text class="s" x="162" y="62">55</text>
+  <rect class="control" x="210" y="70" width="75" height="44" rx="0"/>
+  <text class="m" x="247.5" y="97" text-anchor="middle">mods</text>
+  <text class="s" x="212" y="62">51</text>
+  <text class="s" x="283" y="62" text-anchor="end">46</text>
+  <rect class="memory" x="285" y="70" width="100" height="44" rx="0"/>
+  <text class="m" x="335" y="97" text-anchor="middle">src2</text>
+  <text class="s" x="287" y="62">45</text>
+  <text class="s" x="383" y="62" text-anchor="end">38</text>
+  <rect class="memory" x="385" y="70" width="100" height="44" rx="0"/>
+  <text class="m" x="435" y="97" text-anchor="middle">src1</text>
+  <text class="s" x="387" y="62">37</text>
+  <text class="s" x="483" y="62" text-anchor="end">30</text>
+  <rect class="memory" x="485" y="70" width="100" height="44" rx="0"/>
+  <text class="m" x="535" y="97" text-anchor="middle">src0</text>
+  <text class="s" x="487" y="62">29</text>
+  <text class="s" x="583" y="62" text-anchor="end">22</text>
+  <rect class="memory" x="585" y="70" width="100" height="44" rx="0"/>
+  <text class="m" x="635" y="97" text-anchor="middle">dst</text>
+  <text class="s" x="587" y="62">21</text>
+  <text class="s" x="683" y="62" text-anchor="end">14</text>
+  <rect class="fixed" x="685" y="70" width="50" height="44" rx="0"/>
+  <text class="m" x="710" y="97" text-anchor="middle">pred</text>
+  <text class="s" x="687" y="62">13</text>
+  <rect class="control" x="735" y="70" width="125" height="44" rx="0"/>
+  <text class="m" x="797.5" y="97" text-anchor="middle">opcode</text>
+  <text class="s" x="737" y="62">9</text>
+  <text class="s" x="858" y="62" text-anchor="end">0</text>
+  <text class="s" x="30" y="97" text-anchor="middle">bits</text>
+  <text class="m" x="60" y="150">opcode (10 bits)</text>
+  <text class="t" x="300" y="150">up to 1,024 operations; the decoder maps it to a unit and a latency</text>
+  <text class="m" x="60" y="176">pred (4 bits)</text>
+  <text class="t" x="300" y="176">3-bit predicate register number + 1 negate bit; 'always true' is one encoding</text>
+  <text class="m" x="60" y="202">dst, src0–src2 (8 bits each)</text>
+  <text class="t" x="300" y="202">register numbers 0–255: this field width caps registers per thread</text>
+  <text class="m" x="60" y="228">src1 as immediate</text>
+  <text class="t" x="300" y="228">a mode bit (in 'mods') can make src1 a small constant instead of a register</text>
+  <text class="m" x="60" y="254">mods, type (10 bits)</text>
+  <text class="t" x="300" y="254">operand negate/absolute value, result saturate, FP32 vs. FP16 vs. INT32</text>
+  <text class="m" x="60" y="280">sched (8 bits)</text>
+  <text class="t" x="300" y="280">compiler-written hints: stall cycles, dependency counters to wait on, yield</text>
+  <rect class="control" x="170" y="322" width="16" height="16" rx="3"/>
+  <text class="t" x="194" y="335">Operation</text>
+  <rect class="memory" x="284.1" y="322" width="16" height="16" rx="3"/>
+  <text class="t" x="308.1" y="335">Register operands</text>
+  <rect class="fixed" x="453.4" y="322" width="16" height="16" rx="3"/>
+  <text class="t" x="477.4" y="335">Predicate</text>
+  <rect class="alert" x="567.5" y="322" width="16" height="16" rx="3"/>
+  <text class="t" x="591.5" y="335">Scheduling hints</text>
+</svg>

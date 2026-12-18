@@ -29,7 +29,6 @@
   <text class="h" x="30" y="70">User space</text>
   <text class="h" x="30" y="348">Kernel space</text>
   <text class="h" x="30" y="446">GPU</text>
-  <text class="s" x="30" y="464">(and memory it reads)</text>
   <path class="die" d="M24,318 L916,318"/>
   <path class="die" d="M24,426 L916,426"/>
   <text class="s" x="470" y="312" text-anchor="middle">system call: submit</text>
@@ -62,9 +61,9 @@
   <path class="wire" d="M370,408 L370,442" marker-end="url(#arrow)"/>
   <path class="wire" d="M370,496 L370,518" marker-end="url(#arrow)"/>
   <path class="wire" d="M370,568 L370,590" marker-end="url(#arrow)"/>
-  <path class="wire" d="M156,246 L136,246 L136,470 L168,470" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
-  <text class="s" x="132" y="380" text-anchor="end">user-mode</text>
-  <text class="s" x="132" y="394" text-anchor="end">queues</text>
+  <path class="wire" d="M168,246 L150,246 L150,470 L168,470" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+  <text class="s" x="144" y="380" text-anchor="end">user-mode</text>
+  <text class="s" x="144" y="394" text-anchor="end">queues</text>
   <text class="h" x="770" y="70" text-anchor="middle">Completion path</text>
   <rect class="io" x="640" y="128" width="260" height="52" rx="6"/>
   <text class="t" x="770" y="151" text-anchor="middle">App's wait returns</text>
@@ -85,5 +84,5 @@
   <path class="wire" d="M770,334 L770,182" marker-end="url(#arrow)"/>
   <text class="s" x="778" y="250">signal</text>
   <path class="wire" d="M914,544 L924,544 L924,154 L902,154" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
-  <text class="s" x="920" y="300" text-anchor="end">poll</text>
+  <text class="s" x="918" y="300" text-anchor="end">poll</text>
 </svg>

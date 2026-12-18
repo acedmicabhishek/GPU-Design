@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="DRAM command timing for a row hit, a closed bank, a row conflict, and the minimum row cycle in one bank, using DDR3-1600 values">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="919" height="559" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="460" y="32" text-anchor="middle">DRAM read timing (DDR3-1600, 11-11-11: CL = tRCD = tRP = 13.75 ns, tRAS = 35 ns)</text>
+  <text class="h" x="24" y="85">Row hit</text>
+  <text class="s" x="24" y="102">needed row already open</text>
+  <rect class="control" x="210" y="70" width="36" height="22" rx="4"/>
+  <text class="m" x="228" y="85" text-anchor="middle">RD</text>
+  <line class="wire" x1="211" y1="114" x2="319" y2="114" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="265" y="109" text-anchor="middle">CL 13.75 ns</text>
+  <rect class="memory" x="320" y="122" width="40" height="22" rx="4"/>
+  <text class="s" x="340" y="137" text-anchor="middle">data</text>
+  <text class="t" x="370" y="138">first data after 13.75 ns</text>
+  <text class="h" x="24" y="185">Closed bank</text>
+  <text class="s" x="24" y="202">no row open (row empty)</text>
+  <rect class="control" x="210" y="170" width="36" height="22" rx="4"/>
+  <text class="m" x="228" y="185" text-anchor="middle">ACT</text>
+  <rect class="control" x="320" y="170" width="36" height="22" rx="4"/>
+  <text class="m" x="338" y="185" text-anchor="middle">RD</text>
+  <line class="wire" x1="211" y1="214" x2="319" y2="214" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="265" y="209" text-anchor="middle">tRCD</text>
+  <line class="wire" x1="321" y1="214" x2="429" y2="214" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="375" y="209" text-anchor="middle">CL</text>
+  <rect class="memory" x="430" y="222" width="40" height="22" rx="4"/>
+  <text class="s" x="450" y="237" text-anchor="middle">data</text>
+  <text class="t" x="480" y="238">first data after 27.5 ns</text>
+  <text class="h" x="24" y="285">Row conflict</text>
+  <text class="s" x="24" y="302">a different row is open</text>
+  <rect class="alert" x="210" y="270" width="36" height="22" rx="4"/>
+  <text class="m" x="228" y="285" text-anchor="middle">PRE</text>
+  <rect class="control" x="320" y="270" width="36" height="22" rx="4"/>
+  <text class="m" x="338" y="285" text-anchor="middle">ACT</text>
+  <rect class="control" x="430" y="270" width="36" height="22" rx="4"/>
+  <text class="m" x="448" y="285" text-anchor="middle">RD</text>
+  <line class="wire" x1="211" y1="314" x2="319" y2="314" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="265" y="309" text-anchor="middle">tRP</text>
+  <line class="wire" x1="321" y1="314" x2="429" y2="314" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="375" y="309" text-anchor="middle">tRCD</text>
+  <line class="wire" x1="431" y1="314" x2="539" y2="314" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="485" y="309" text-anchor="middle">CL</text>
+  <rect class="memory" x="540" y="322" width="40" height="22" rx="4"/>
+  <text class="s" x="560" y="337" text-anchor="middle">data</text>
+  <text class="t" x="590" y="338">first data after 41.25 ns</text>
+  <text class="h" x="24" y="385">Same bank, new row</text>
+  <text class="s" x="24" y="402">open row A, then row B</text>
+  <rect class="control" x="210" y="370" width="36" height="22" rx="4"/>
+  <text class="m" x="228" y="385" text-anchor="middle">ACT</text>
+  <text class="s" x="228" y="366" text-anchor="middle">row A</text>
+  <rect class="control" x="320" y="370" width="36" height="22" rx="4"/>
+  <text class="m" x="338" y="385" text-anchor="middle">RD</text>
+  <rect class="alert" x="490" y="370" width="36" height="22" rx="4"/>
+  <text class="m" x="508" y="385" text-anchor="middle">PRE</text>
+  <rect class="control" x="600" y="370" width="36" height="22" rx="4"/>
+  <text class="m" x="618" y="385" text-anchor="middle">ACT</text>
+  <text class="s" x="618" y="366" text-anchor="middle">row B</text>
+  <rect class="control" x="710" y="370" width="36" height="22" rx="4"/>
+  <text class="m" x="728" y="385" text-anchor="middle">RD</text>
+  <line class="wire" x1="211" y1="414" x2="489" y2="414" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="350" y="409" text-anchor="middle">tRAS 35 ns</text>
+  <line class="wire" x1="491" y1="414" x2="599" y2="414" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="545" y="409" text-anchor="middle">tRP</text>
+  <line class="wire" x1="601" y1="414" x2="709" y2="414" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="655" y="409" text-anchor="middle">tRCD</text>
+  <line class="wire" x1="711" y1="414" x2="819" y2="414" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="765" y="409" text-anchor="middle">CL</text>
+  <rect class="memory" x="430" y="422" width="40" height="22" rx="4"/>
+  <text class="s" x="450" y="437" text-anchor="middle">data</text>
+  <rect class="memory" x="820" y="422" width="40" height="22" rx="4"/>
+  <text class="s" x="840" y="437" text-anchor="middle">data</text>
+  <line class="wire" x1="211" y1="468" x2="599" y2="468" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="405" y="463" text-anchor="middle">tRC = tRAS + tRP = 48.75 ns</text>
+  <text class="t" x="610" y="472">at most one new row per bank every tRC</text>
+  <line class="wire" x1="210" y1="500" x2="890" y2="500"/>
+  <line class="wire" x1="210" y1="500" x2="210" y2="506"/>
+  <text class="s" x="210" y="520" text-anchor="middle">0</text>
+  <line class="wire" x1="290" y1="500" x2="290" y2="506"/>
+  <text class="s" x="290" y="520" text-anchor="middle">10</text>
+  <line class="wire" x1="370" y1="500" x2="370" y2="506"/>
+  <text class="s" x="370" y="520" text-anchor="middle">20</text>
+  <line class="wire" x1="450" y1="500" x2="450" y2="506"/>
+  <text class="s" x="450" y="520" text-anchor="middle">30</text>
+  <line class="wire" x1="530" y1="500" x2="530" y2="506"/>
+  <text class="s" x="530" y="520" text-anchor="middle">40</text>
+  <line class="wire" x1="610" y1="500" x2="610" y2="506"/>
+  <text class="s" x="610" y="520" text-anchor="middle">50</text>
+  <line class="wire" x1="690" y1="500" x2="690" y2="506"/>
+  <text class="s" x="690" y="520" text-anchor="middle">60</text>
+  <line class="wire" x1="770" y1="500" x2="770" y2="506"/>
+  <text class="s" x="770" y="520" text-anchor="middle">70</text>
+  <line class="wire" x1="850" y1="500" x2="850" y2="506"/>
+  <text class="s" x="850" y="520" text-anchor="middle">80 ns</text>
+  <text class="s" x="202" y="504" text-anchor="end">time from request</text>
+  <rect class="control" x="230" y="533" width="14" height="14" rx="3"/>
+  <text class="s" x="250" y="544">command (ACT = activate, RD = read)</text>
+  <rect class="alert" x="470" y="533" width="14" height="14" rx="3"/>
+  <text class="s" x="490" y="544">PRE = precharge (closing a row)</text>
+  <rect class="memory" x="690" y="533" width="14" height="14" rx="3"/>
+  <text class="s" x="710" y="544">data burst (BL8 = 5 ns)</text>
+</svg>

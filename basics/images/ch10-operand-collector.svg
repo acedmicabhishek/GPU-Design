@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="Operand collector organization: collector units request reads from register banks through an arbiter and receive operands through a crossbar">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="469" rx="12"/>
+
+  <text class="title" x="460" y="30" text-anchor="middle">Operand collectors: gather operands from banks over several cycles</text>
+  <rect class="control" x="20" y="196" width="130" height="60" rx="6"/>
+  <text class="t" x="85" y="215.5" text-anchor="middle">Warp scheduler</text>
+  <text class="s" x="85" y="230.5" text-anchor="middle">issues into a free</text>
+  <text class="s" x="85" y="245.5" text-anchor="middle">collector unit</text>
+  <polyline class="wire" points="150,226 190,226" marker-end="url(#arrow)"/>
+  <text class="h" x="250" y="108" text-anchor="middle">Collector units</text>
+  <rect class="control" x="190" y="120" width="120" height="36" rx="3"/>
+  <text class="m" x="250" y="142.5" text-anchor="middle">W3: FFMA</text>
+  <rect class="memory" x="314" y="120" width="56" height="36" rx="3"/>
+  <text class="m" x="342" y="142.5" text-anchor="middle">r1</text>
+  <rect class="memory" x="374" y="120" width="56" height="36" rx="3"/>
+  <text class="m" x="402" y="142.5" text-anchor="middle">r2</text>
+  <rect class="memory" x="434" y="120" width="56" height="36" rx="3"/>
+  <text class="m" x="462" y="142.5" text-anchor="middle">r3</text>
+  <rect class="control" x="190" y="168" width="120" height="36" rx="3"/>
+  <text class="m" x="250" y="190.5" text-anchor="middle">W5: FADD</text>
+  <rect class="memory" x="314" y="168" width="56" height="36" rx="3"/>
+  <text class="m" x="342" y="190.5" text-anchor="middle">r6</text>
+  <rect class="io" x="374" y="168" width="56" height="36" rx="3"/>
+  <text class="m" x="402" y="190.5" text-anchor="middle">r9</text>
+  <rect class="io" x="434" y="168" width="56" height="36" rx="3"/>
+  <rect class="control" x="190" y="216" width="120" height="36" rx="3"/>
+  <text class="m" x="250" y="238.5" text-anchor="middle">W0: FFMA</text>
+  <rect class="io" x="314" y="216" width="56" height="36" rx="3"/>
+  <text class="m" x="342" y="238.5" text-anchor="middle">r4</text>
+  <rect class="io" x="374" y="216" width="56" height="36" rx="3"/>
+  <text class="m" x="402" y="238.5" text-anchor="middle">r8</text>
+  <rect class="io" x="434" y="216" width="56" height="36" rx="3"/>
+  <text class="m" x="462" y="238.5" text-anchor="middle">r12</text>
+  <rect class="io" x="190" y="264" width="120" height="36" rx="3"/>
+  <text class="m" x="250" y="286.5" text-anchor="middle">free</text>
+  <rect class="io" x="314" y="264" width="56" height="36" rx="3"/>
+  <rect class="io" x="374" y="264" width="56" height="36" rx="3"/>
+  <rect class="io" x="434" y="264" width="56" height="36" rx="3"/>
+  <polyline class="wire" points="250,300 250,380" marker-end="url(#arrow)"/>
+  <text class="s" x="262" y="330">a collector whose operands are all present</text>
+  <text class="s" x="262" y="344">(here W3's FFMA) dispatches to the</text>
+  <text class="s" x="262" y="358">execution unit it needs</text>
+  <rect class="compute" x="190" y="380" width="68" height="36" rx="6"/>
+  <text class="t" x="224" y="402.5" text-anchor="middle">ALU</text>
+  <rect class="compute" x="266" y="380" width="68" height="36" rx="6"/>
+  <text class="t" x="300" y="402.5" text-anchor="middle">FPU</text>
+  <rect class="compute" x="342" y="380" width="68" height="36" rx="6"/>
+  <text class="t" x="376" y="402.5" text-anchor="middle">SFU</text>
+  <rect class="compute" x="418" y="380" width="68" height="36" rx="6"/>
+  <text class="t" x="452" y="402.5" text-anchor="middle">LSU</text>
+  <rect class="io" x="530" y="116" width="60" height="184" rx="6"/>
+  <text class="s" x="560" y="204" text-anchor="middle">cross-</text>
+  <text class="s" x="560" y="218" text-anchor="middle">bar</text>
+  <polyline class="wire" points="530,138 494,138" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="530,186 494,186" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="530,234 494,234" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="530,282 494,282" marker-end="url(#arrow)"/>
+  <rect class="memory" x="630" y="120" width="120" height="36" rx="6"/>
+  <text class="t" x="690" y="142.5" text-anchor="middle">Bank 0</text>
+  <polyline class="wire" points="630,138 590,138" marker-end="url(#arrow)"/>
+  <rect class="memory" x="630" y="168" width="120" height="36" rx="6"/>
+  <text class="t" x="690" y="190.5" text-anchor="middle">Bank 1</text>
+  <polyline class="wire" points="630,186 590,186" marker-end="url(#arrow)"/>
+  <rect class="memory" x="630" y="216" width="120" height="36" rx="6"/>
+  <text class="t" x="690" y="238.5" text-anchor="middle">Bank 2</text>
+  <polyline class="wire" points="630,234 590,234" marker-end="url(#arrow)"/>
+  <rect class="memory" x="630" y="264" width="120" height="36" rx="6"/>
+  <text class="t" x="690" y="286.5" text-anchor="middle">Bank 3</text>
+  <polyline class="wire" points="630,282 590,282" marker-end="url(#arrow)"/>
+  <rect class="control" x="790" y="176" width="110" height="80" rx="6"/>
+  <text class="t" x="845" y="205.5" text-anchor="middle">Arbiter</text>
+  <text class="s" x="845" y="220.5" text-anchor="middle">≤ 1 read per</text>
+  <text class="s" x="845" y="235.5" text-anchor="middle">bank per cycle</text>
+  <polyline class="wire" points="790,216 770,216 770,138 750,138" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="790,216 770,216 770,186 750,186" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="790,216 770,216 770,234 750,234" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="790,216 770,216 770,282 750,282" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="462,120 462,90 845,90 845,176" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+  <text class="s" x="650" y="84" text-anchor="middle">read requests from collectors</text>
+  <rect class="memory" x="250" y="434" width="16" height="16" rx="3"/>
+  <text class="t" x="274" y="447">Operand collected</text>
+  <rect class="io" x="419.3" y="434" width="16" height="16" rx="3"/>
+  <text class="t" x="443.3" y="447">Waiting or empty</text>
+  <rect class="control" x="581.7" y="434" width="16" height="16" rx="3"/>
+  <text class="t" x="605.7" y="447">Control</text>
+</svg>

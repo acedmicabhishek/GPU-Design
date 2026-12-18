@@ -1,0 +1,689 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Hierarchical rasterization: tiles are rejected, accepted whole, or tested pixel by pixel">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="439" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="30" text-anchor="middle">Hierarchical rasterization: test 8×8 tiles first, then pixels only where needed</text>
+  <rect class="fixed" x="40" y="64" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="73" cy="85" r="1.6"/>
+  <circle class="dot" cx="79" cy="85" r="1.6"/>
+  <circle class="dot" cx="73" cy="91" r="1.6"/>
+  <circle class="dot" cx="79" cy="91" r="1.6"/>
+  <circle class="dot" cx="85" cy="91" r="1.6"/>
+  <circle class="dot" cx="79" cy="97" r="1.6"/>
+  <circle class="dot" cx="85" cy="97" r="1.6"/>
+  <circle class="dot" cx="79" cy="103" r="1.6"/>
+  <circle class="dot" cx="85" cy="103" r="1.6"/>
+  <circle class="dot" cx="79" cy="109" r="1.6"/>
+  <circle class="dot" cx="85" cy="109" r="1.6"/>
+  <rect class="fixed" x="88" y="64" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="91" cy="91" r="1.6"/>
+  <circle class="dot" cx="97" cy="91" r="1.6"/>
+  <circle class="dot" cx="103" cy="91" r="1.6"/>
+  <circle class="dot" cx="91" cy="97" r="1.6"/>
+  <circle class="dot" cx="97" cy="97" r="1.6"/>
+  <circle class="dot" cx="103" cy="97" r="1.6"/>
+  <circle class="dot" cx="109" cy="97" r="1.6"/>
+  <circle class="dot" cx="115" cy="97" r="1.6"/>
+  <circle class="dot" cx="121" cy="97" r="1.6"/>
+  <circle class="dot" cx="127" cy="97" r="1.6"/>
+  <circle class="dot" cx="91" cy="103" r="1.6"/>
+  <circle class="dot" cx="97" cy="103" r="1.6"/>
+  <circle class="dot" cx="103" cy="103" r="1.6"/>
+  <circle class="dot" cx="109" cy="103" r="1.6"/>
+  <circle class="dot" cx="115" cy="103" r="1.6"/>
+  <circle class="dot" cx="121" cy="103" r="1.6"/>
+  <circle class="dot" cx="127" cy="103" r="1.6"/>
+  <circle class="dot" cx="133" cy="103" r="1.6"/>
+  <circle class="dot" cx="91" cy="109" r="1.6"/>
+  <circle class="dot" cx="97" cy="109" r="1.6"/>
+  <circle class="dot" cx="103" cy="109" r="1.6"/>
+  <circle class="dot" cx="109" cy="109" r="1.6"/>
+  <circle class="dot" cx="115" cy="109" r="1.6"/>
+  <circle class="dot" cx="121" cy="109" r="1.6"/>
+  <circle class="dot" cx="127" cy="109" r="1.6"/>
+  <circle class="dot" cx="133" cy="109" r="1.6"/>
+  <rect class="fixed" x="136" y="64" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="139" cy="103" r="1.6"/>
+  <circle class="dot" cx="145" cy="103" r="1.6"/>
+  <circle class="dot" cx="151" cy="103" r="1.6"/>
+  <circle class="dot" cx="139" cy="109" r="1.6"/>
+  <circle class="dot" cx="145" cy="109" r="1.6"/>
+  <circle class="dot" cx="151" cy="109" r="1.6"/>
+  <circle class="dot" cx="157" cy="109" r="1.6"/>
+  <circle class="dot" cx="163" cy="109" r="1.6"/>
+  <circle class="dot" cx="169" cy="109" r="1.6"/>
+  <circle class="dot" cx="175" cy="109" r="1.6"/>
+  <rect class="bg" x="184" y="64" width="48" height="48" rx="0"/>
+  <rect class="bg" x="232" y="64" width="48" height="48" rx="0"/>
+  <rect class="bg" x="280" y="64" width="48" height="48" rx="0"/>
+  <rect class="bg" x="328" y="64" width="48" height="48" rx="0"/>
+  <rect class="bg" x="376" y="64" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="40" y="112" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="85" cy="115" r="1.6"/>
+  <circle class="dot" cx="85" cy="121" r="1.6"/>
+  <circle class="dot" cx="85" cy="127" r="1.6"/>
+  <rect class="fixed" x="88" y="112" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="91" cy="115" r="1.6"/>
+  <circle class="dot" cx="97" cy="115" r="1.6"/>
+  <circle class="dot" cx="103" cy="115" r="1.6"/>
+  <circle class="dot" cx="109" cy="115" r="1.6"/>
+  <circle class="dot" cx="115" cy="115" r="1.6"/>
+  <circle class="dot" cx="121" cy="115" r="1.6"/>
+  <circle class="dot" cx="127" cy="115" r="1.6"/>
+  <circle class="dot" cx="133" cy="115" r="1.6"/>
+  <circle class="dot" cx="91" cy="121" r="1.6"/>
+  <circle class="dot" cx="97" cy="121" r="1.6"/>
+  <circle class="dot" cx="103" cy="121" r="1.6"/>
+  <circle class="dot" cx="109" cy="121" r="1.6"/>
+  <circle class="dot" cx="115" cy="121" r="1.6"/>
+  <circle class="dot" cx="121" cy="121" r="1.6"/>
+  <circle class="dot" cx="127" cy="121" r="1.6"/>
+  <circle class="dot" cx="133" cy="121" r="1.6"/>
+  <circle class="dot" cx="91" cy="127" r="1.6"/>
+  <circle class="dot" cx="97" cy="127" r="1.6"/>
+  <circle class="dot" cx="103" cy="127" r="1.6"/>
+  <circle class="dot" cx="109" cy="127" r="1.6"/>
+  <circle class="dot" cx="115" cy="127" r="1.6"/>
+  <circle class="dot" cx="121" cy="127" r="1.6"/>
+  <circle class="dot" cx="127" cy="127" r="1.6"/>
+  <circle class="dot" cx="133" cy="127" r="1.6"/>
+  <circle class="dot" cx="91" cy="133" r="1.6"/>
+  <circle class="dot" cx="97" cy="133" r="1.6"/>
+  <circle class="dot" cx="103" cy="133" r="1.6"/>
+  <circle class="dot" cx="109" cy="133" r="1.6"/>
+  <circle class="dot" cx="115" cy="133" r="1.6"/>
+  <circle class="dot" cx="121" cy="133" r="1.6"/>
+  <circle class="dot" cx="127" cy="133" r="1.6"/>
+  <circle class="dot" cx="133" cy="133" r="1.6"/>
+  <circle class="dot" cx="91" cy="139" r="1.6"/>
+  <circle class="dot" cx="97" cy="139" r="1.6"/>
+  <circle class="dot" cx="103" cy="139" r="1.6"/>
+  <circle class="dot" cx="109" cy="139" r="1.6"/>
+  <circle class="dot" cx="115" cy="139" r="1.6"/>
+  <circle class="dot" cx="121" cy="139" r="1.6"/>
+  <circle class="dot" cx="127" cy="139" r="1.6"/>
+  <circle class="dot" cx="133" cy="139" r="1.6"/>
+  <circle class="dot" cx="91" cy="145" r="1.6"/>
+  <circle class="dot" cx="97" cy="145" r="1.6"/>
+  <circle class="dot" cx="103" cy="145" r="1.6"/>
+  <circle class="dot" cx="109" cy="145" r="1.6"/>
+  <circle class="dot" cx="115" cy="145" r="1.6"/>
+  <circle class="dot" cx="121" cy="145" r="1.6"/>
+  <circle class="dot" cx="127" cy="145" r="1.6"/>
+  <circle class="dot" cx="133" cy="145" r="1.6"/>
+  <circle class="dot" cx="97" cy="151" r="1.6"/>
+  <circle class="dot" cx="103" cy="151" r="1.6"/>
+  <circle class="dot" cx="109" cy="151" r="1.6"/>
+  <circle class="dot" cx="115" cy="151" r="1.6"/>
+  <circle class="dot" cx="121" cy="151" r="1.6"/>
+  <circle class="dot" cx="127" cy="151" r="1.6"/>
+  <circle class="dot" cx="133" cy="151" r="1.6"/>
+  <circle class="dot" cx="97" cy="157" r="1.6"/>
+  <circle class="dot" cx="103" cy="157" r="1.6"/>
+  <circle class="dot" cx="109" cy="157" r="1.6"/>
+  <circle class="dot" cx="115" cy="157" r="1.6"/>
+  <circle class="dot" cx="121" cy="157" r="1.6"/>
+  <circle class="dot" cx="127" cy="157" r="1.6"/>
+  <circle class="dot" cx="133" cy="157" r="1.6"/>
+  <rect class="compute" x="136" y="112" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="184" y="112" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="187" cy="115" r="1.6"/>
+  <circle class="dot" cx="193" cy="115" r="1.6"/>
+  <circle class="dot" cx="199" cy="115" r="1.6"/>
+  <circle class="dot" cx="187" cy="121" r="1.6"/>
+  <circle class="dot" cx="193" cy="121" r="1.6"/>
+  <circle class="dot" cx="199" cy="121" r="1.6"/>
+  <circle class="dot" cx="205" cy="121" r="1.6"/>
+  <circle class="dot" cx="211" cy="121" r="1.6"/>
+  <circle class="dot" cx="217" cy="121" r="1.6"/>
+  <circle class="dot" cx="223" cy="121" r="1.6"/>
+  <circle class="dot" cx="187" cy="127" r="1.6"/>
+  <circle class="dot" cx="193" cy="127" r="1.6"/>
+  <circle class="dot" cx="199" cy="127" r="1.6"/>
+  <circle class="dot" cx="205" cy="127" r="1.6"/>
+  <circle class="dot" cx="211" cy="127" r="1.6"/>
+  <circle class="dot" cx="217" cy="127" r="1.6"/>
+  <circle class="dot" cx="223" cy="127" r="1.6"/>
+  <circle class="dot" cx="229" cy="127" r="1.6"/>
+  <circle class="dot" cx="187" cy="133" r="1.6"/>
+  <circle class="dot" cx="193" cy="133" r="1.6"/>
+  <circle class="dot" cx="199" cy="133" r="1.6"/>
+  <circle class="dot" cx="205" cy="133" r="1.6"/>
+  <circle class="dot" cx="211" cy="133" r="1.6"/>
+  <circle class="dot" cx="217" cy="133" r="1.6"/>
+  <circle class="dot" cx="223" cy="133" r="1.6"/>
+  <circle class="dot" cx="229" cy="133" r="1.6"/>
+  <circle class="dot" cx="187" cy="139" r="1.6"/>
+  <circle class="dot" cx="193" cy="139" r="1.6"/>
+  <circle class="dot" cx="199" cy="139" r="1.6"/>
+  <circle class="dot" cx="205" cy="139" r="1.6"/>
+  <circle class="dot" cx="211" cy="139" r="1.6"/>
+  <circle class="dot" cx="217" cy="139" r="1.6"/>
+  <circle class="dot" cx="223" cy="139" r="1.6"/>
+  <circle class="dot" cx="229" cy="139" r="1.6"/>
+  <circle class="dot" cx="187" cy="145" r="1.6"/>
+  <circle class="dot" cx="193" cy="145" r="1.6"/>
+  <circle class="dot" cx="199" cy="145" r="1.6"/>
+  <circle class="dot" cx="205" cy="145" r="1.6"/>
+  <circle class="dot" cx="211" cy="145" r="1.6"/>
+  <circle class="dot" cx="217" cy="145" r="1.6"/>
+  <circle class="dot" cx="223" cy="145" r="1.6"/>
+  <circle class="dot" cx="229" cy="145" r="1.6"/>
+  <circle class="dot" cx="187" cy="151" r="1.6"/>
+  <circle class="dot" cx="193" cy="151" r="1.6"/>
+  <circle class="dot" cx="199" cy="151" r="1.6"/>
+  <circle class="dot" cx="205" cy="151" r="1.6"/>
+  <circle class="dot" cx="211" cy="151" r="1.6"/>
+  <circle class="dot" cx="217" cy="151" r="1.6"/>
+  <circle class="dot" cx="223" cy="151" r="1.6"/>
+  <circle class="dot" cx="229" cy="151" r="1.6"/>
+  <circle class="dot" cx="187" cy="157" r="1.6"/>
+  <circle class="dot" cx="193" cy="157" r="1.6"/>
+  <circle class="dot" cx="199" cy="157" r="1.6"/>
+  <circle class="dot" cx="205" cy="157" r="1.6"/>
+  <circle class="dot" cx="211" cy="157" r="1.6"/>
+  <circle class="dot" cx="217" cy="157" r="1.6"/>
+  <circle class="dot" cx="223" cy="157" r="1.6"/>
+  <circle class="dot" cx="229" cy="157" r="1.6"/>
+  <rect class="fixed" x="232" y="112" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="235" cy="127" r="1.6"/>
+  <circle class="dot" cx="241" cy="127" r="1.6"/>
+  <circle class="dot" cx="247" cy="127" r="1.6"/>
+  <circle class="dot" cx="235" cy="133" r="1.6"/>
+  <circle class="dot" cx="241" cy="133" r="1.6"/>
+  <circle class="dot" cx="247" cy="133" r="1.6"/>
+  <circle class="dot" cx="253" cy="133" r="1.6"/>
+  <circle class="dot" cx="259" cy="133" r="1.6"/>
+  <circle class="dot" cx="265" cy="133" r="1.6"/>
+  <circle class="dot" cx="271" cy="133" r="1.6"/>
+  <circle class="dot" cx="235" cy="139" r="1.6"/>
+  <circle class="dot" cx="241" cy="139" r="1.6"/>
+  <circle class="dot" cx="247" cy="139" r="1.6"/>
+  <circle class="dot" cx="253" cy="139" r="1.6"/>
+  <circle class="dot" cx="259" cy="139" r="1.6"/>
+  <circle class="dot" cx="265" cy="139" r="1.6"/>
+  <circle class="dot" cx="271" cy="139" r="1.6"/>
+  <circle class="dot" cx="277" cy="139" r="1.6"/>
+  <circle class="dot" cx="235" cy="145" r="1.6"/>
+  <circle class="dot" cx="241" cy="145" r="1.6"/>
+  <circle class="dot" cx="247" cy="145" r="1.6"/>
+  <circle class="dot" cx="253" cy="145" r="1.6"/>
+  <circle class="dot" cx="259" cy="145" r="1.6"/>
+  <circle class="dot" cx="265" cy="145" r="1.6"/>
+  <circle class="dot" cx="271" cy="145" r="1.6"/>
+  <circle class="dot" cx="277" cy="145" r="1.6"/>
+  <circle class="dot" cx="235" cy="151" r="1.6"/>
+  <circle class="dot" cx="241" cy="151" r="1.6"/>
+  <circle class="dot" cx="247" cy="151" r="1.6"/>
+  <circle class="dot" cx="253" cy="151" r="1.6"/>
+  <circle class="dot" cx="259" cy="151" r="1.6"/>
+  <circle class="dot" cx="265" cy="151" r="1.6"/>
+  <circle class="dot" cx="271" cy="151" r="1.6"/>
+  <circle class="dot" cx="277" cy="151" r="1.6"/>
+  <circle class="dot" cx="235" cy="157" r="1.6"/>
+  <circle class="dot" cx="241" cy="157" r="1.6"/>
+  <circle class="dot" cx="247" cy="157" r="1.6"/>
+  <circle class="dot" cx="253" cy="157" r="1.6"/>
+  <circle class="dot" cx="259" cy="157" r="1.6"/>
+  <circle class="dot" cx="265" cy="157" r="1.6"/>
+  <circle class="dot" cx="271" cy="157" r="1.6"/>
+  <circle class="dot" cx="277" cy="157" r="1.6"/>
+  <rect class="fixed" x="280" y="112" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="283" cy="139" r="1.6"/>
+  <circle class="dot" cx="289" cy="139" r="1.6"/>
+  <circle class="dot" cx="295" cy="139" r="1.6"/>
+  <circle class="dot" cx="283" cy="145" r="1.6"/>
+  <circle class="dot" cx="289" cy="145" r="1.6"/>
+  <circle class="dot" cx="295" cy="145" r="1.6"/>
+  <circle class="dot" cx="301" cy="145" r="1.6"/>
+  <circle class="dot" cx="307" cy="145" r="1.6"/>
+  <circle class="dot" cx="313" cy="145" r="1.6"/>
+  <circle class="dot" cx="319" cy="145" r="1.6"/>
+  <circle class="dot" cx="283" cy="151" r="1.6"/>
+  <circle class="dot" cx="289" cy="151" r="1.6"/>
+  <circle class="dot" cx="295" cy="151" r="1.6"/>
+  <circle class="dot" cx="301" cy="151" r="1.6"/>
+  <circle class="dot" cx="307" cy="151" r="1.6"/>
+  <circle class="dot" cx="313" cy="151" r="1.6"/>
+  <circle class="dot" cx="319" cy="151" r="1.6"/>
+  <circle class="dot" cx="325" cy="151" r="1.6"/>
+  <circle class="dot" cx="283" cy="157" r="1.6"/>
+  <circle class="dot" cx="289" cy="157" r="1.6"/>
+  <circle class="dot" cx="295" cy="157" r="1.6"/>
+  <circle class="dot" cx="301" cy="157" r="1.6"/>
+  <circle class="dot" cx="307" cy="157" r="1.6"/>
+  <circle class="dot" cx="313" cy="157" r="1.6"/>
+  <circle class="dot" cx="319" cy="157" r="1.6"/>
+  <circle class="dot" cx="325" cy="157" r="1.6"/>
+  <rect class="fixed" x="328" y="112" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="331" cy="151" r="1.6"/>
+  <circle class="dot" cx="337" cy="151" r="1.6"/>
+  <circle class="dot" cx="343" cy="151" r="1.6"/>
+  <circle class="dot" cx="331" cy="157" r="1.6"/>
+  <circle class="dot" cx="337" cy="157" r="1.6"/>
+  <circle class="dot" cx="343" cy="157" r="1.6"/>
+  <circle class="dot" cx="349" cy="157" r="1.6"/>
+  <circle class="dot" cx="355" cy="157" r="1.6"/>
+  <circle class="dot" cx="361" cy="157" r="1.6"/>
+  <circle class="dot" cx="367" cy="157" r="1.6"/>
+  <rect class="bg" x="376" y="112" width="48" height="48" rx="0"/>
+  <rect class="bg" x="40" y="160" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="88" y="160" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="97" cy="163" r="1.6"/>
+  <circle class="dot" cx="103" cy="163" r="1.6"/>
+  <circle class="dot" cx="109" cy="163" r="1.6"/>
+  <circle class="dot" cx="115" cy="163" r="1.6"/>
+  <circle class="dot" cx="121" cy="163" r="1.6"/>
+  <circle class="dot" cx="127" cy="163" r="1.6"/>
+  <circle class="dot" cx="133" cy="163" r="1.6"/>
+  <circle class="dot" cx="103" cy="169" r="1.6"/>
+  <circle class="dot" cx="109" cy="169" r="1.6"/>
+  <circle class="dot" cx="115" cy="169" r="1.6"/>
+  <circle class="dot" cx="121" cy="169" r="1.6"/>
+  <circle class="dot" cx="127" cy="169" r="1.6"/>
+  <circle class="dot" cx="133" cy="169" r="1.6"/>
+  <circle class="dot" cx="103" cy="175" r="1.6"/>
+  <circle class="dot" cx="109" cy="175" r="1.6"/>
+  <circle class="dot" cx="115" cy="175" r="1.6"/>
+  <circle class="dot" cx="121" cy="175" r="1.6"/>
+  <circle class="dot" cx="127" cy="175" r="1.6"/>
+  <circle class="dot" cx="133" cy="175" r="1.6"/>
+  <circle class="dot" cx="103" cy="181" r="1.6"/>
+  <circle class="dot" cx="109" cy="181" r="1.6"/>
+  <circle class="dot" cx="115" cy="181" r="1.6"/>
+  <circle class="dot" cx="121" cy="181" r="1.6"/>
+  <circle class="dot" cx="127" cy="181" r="1.6"/>
+  <circle class="dot" cx="133" cy="181" r="1.6"/>
+  <circle class="dot" cx="109" cy="187" r="1.6"/>
+  <circle class="dot" cx="115" cy="187" r="1.6"/>
+  <circle class="dot" cx="121" cy="187" r="1.6"/>
+  <circle class="dot" cx="127" cy="187" r="1.6"/>
+  <circle class="dot" cx="133" cy="187" r="1.6"/>
+  <circle class="dot" cx="109" cy="193" r="1.6"/>
+  <circle class="dot" cx="115" cy="193" r="1.6"/>
+  <circle class="dot" cx="121" cy="193" r="1.6"/>
+  <circle class="dot" cx="127" cy="193" r="1.6"/>
+  <circle class="dot" cx="133" cy="193" r="1.6"/>
+  <circle class="dot" cx="109" cy="199" r="1.6"/>
+  <circle class="dot" cx="115" cy="199" r="1.6"/>
+  <circle class="dot" cx="121" cy="199" r="1.6"/>
+  <circle class="dot" cx="127" cy="199" r="1.6"/>
+  <circle class="dot" cx="133" cy="199" r="1.6"/>
+  <circle class="dot" cx="115" cy="205" r="1.6"/>
+  <circle class="dot" cx="121" cy="205" r="1.6"/>
+  <circle class="dot" cx="127" cy="205" r="1.6"/>
+  <circle class="dot" cx="133" cy="205" r="1.6"/>
+  <rect class="compute" x="136" y="160" width="48" height="48" rx="0"/>
+  <rect class="compute" x="184" y="160" width="48" height="48" rx="0"/>
+  <rect class="compute" x="232" y="160" width="48" height="48" rx="0"/>
+  <rect class="compute" x="280" y="160" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="328" y="160" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="331" cy="163" r="1.6"/>
+  <circle class="dot" cx="337" cy="163" r="1.6"/>
+  <circle class="dot" cx="343" cy="163" r="1.6"/>
+  <circle class="dot" cx="349" cy="163" r="1.6"/>
+  <circle class="dot" cx="355" cy="163" r="1.6"/>
+  <circle class="dot" cx="361" cy="163" r="1.6"/>
+  <circle class="dot" cx="367" cy="163" r="1.6"/>
+  <circle class="dot" cx="373" cy="163" r="1.6"/>
+  <circle class="dot" cx="331" cy="169" r="1.6"/>
+  <circle class="dot" cx="337" cy="169" r="1.6"/>
+  <circle class="dot" cx="343" cy="169" r="1.6"/>
+  <circle class="dot" cx="349" cy="169" r="1.6"/>
+  <circle class="dot" cx="355" cy="169" r="1.6"/>
+  <circle class="dot" cx="361" cy="169" r="1.6"/>
+  <circle class="dot" cx="367" cy="169" r="1.6"/>
+  <circle class="dot" cx="373" cy="169" r="1.6"/>
+  <circle class="dot" cx="331" cy="175" r="1.6"/>
+  <circle class="dot" cx="337" cy="175" r="1.6"/>
+  <circle class="dot" cx="343" cy="175" r="1.6"/>
+  <circle class="dot" cx="349" cy="175" r="1.6"/>
+  <circle class="dot" cx="355" cy="175" r="1.6"/>
+  <circle class="dot" cx="361" cy="175" r="1.6"/>
+  <circle class="dot" cx="367" cy="175" r="1.6"/>
+  <circle class="dot" cx="373" cy="175" r="1.6"/>
+  <circle class="dot" cx="331" cy="181" r="1.6"/>
+  <circle class="dot" cx="337" cy="181" r="1.6"/>
+  <circle class="dot" cx="343" cy="181" r="1.6"/>
+  <circle class="dot" cx="349" cy="181" r="1.6"/>
+  <circle class="dot" cx="355" cy="181" r="1.6"/>
+  <circle class="dot" cx="361" cy="181" r="1.6"/>
+  <circle class="dot" cx="367" cy="181" r="1.6"/>
+  <circle class="dot" cx="373" cy="181" r="1.6"/>
+  <circle class="dot" cx="331" cy="187" r="1.6"/>
+  <circle class="dot" cx="337" cy="187" r="1.6"/>
+  <circle class="dot" cx="343" cy="187" r="1.6"/>
+  <circle class="dot" cx="349" cy="187" r="1.6"/>
+  <circle class="dot" cx="355" cy="187" r="1.6"/>
+  <circle class="dot" cx="361" cy="187" r="1.6"/>
+  <circle class="dot" cx="367" cy="187" r="1.6"/>
+  <circle class="dot" cx="373" cy="187" r="1.6"/>
+  <circle class="dot" cx="331" cy="193" r="1.6"/>
+  <circle class="dot" cx="337" cy="193" r="1.6"/>
+  <circle class="dot" cx="343" cy="193" r="1.6"/>
+  <circle class="dot" cx="349" cy="193" r="1.6"/>
+  <circle class="dot" cx="355" cy="193" r="1.6"/>
+  <circle class="dot" cx="361" cy="193" r="1.6"/>
+  <circle class="dot" cx="331" cy="199" r="1.6"/>
+  <circle class="dot" cx="337" cy="199" r="1.6"/>
+  <circle class="dot" cx="343" cy="199" r="1.6"/>
+  <circle class="dot" cx="349" cy="199" r="1.6"/>
+  <circle class="dot" cx="355" cy="199" r="1.6"/>
+  <circle class="dot" cx="331" cy="205" r="1.6"/>
+  <circle class="dot" cx="337" cy="205" r="1.6"/>
+  <circle class="dot" cx="343" cy="205" r="1.6"/>
+  <circle class="dot" cx="349" cy="205" r="1.6"/>
+  <rect class="fixed" x="376" y="160" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="379" cy="163" r="1.6"/>
+  <circle class="dot" cx="385" cy="163" r="1.6"/>
+  <circle class="dot" cx="391" cy="163" r="1.6"/>
+  <circle class="dot" cx="379" cy="169" r="1.6"/>
+  <circle class="dot" cx="385" cy="169" r="1.6"/>
+  <circle class="dot" cx="391" cy="169" r="1.6"/>
+  <circle class="dot" cx="397" cy="169" r="1.6"/>
+  <circle class="dot" cx="379" cy="175" r="1.6"/>
+  <circle class="dot" cx="385" cy="175" r="1.6"/>
+  <circle class="dot" cx="391" cy="175" r="1.6"/>
+  <circle class="dot" cx="379" cy="181" r="1.6"/>
+  <rect class="bg" x="40" y="208" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="88" y="208" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="115" cy="211" r="1.6"/>
+  <circle class="dot" cx="121" cy="211" r="1.6"/>
+  <circle class="dot" cx="127" cy="211" r="1.6"/>
+  <circle class="dot" cx="133" cy="211" r="1.6"/>
+  <circle class="dot" cx="115" cy="217" r="1.6"/>
+  <circle class="dot" cx="121" cy="217" r="1.6"/>
+  <circle class="dot" cx="127" cy="217" r="1.6"/>
+  <circle class="dot" cx="133" cy="217" r="1.6"/>
+  <circle class="dot" cx="121" cy="223" r="1.6"/>
+  <circle class="dot" cx="127" cy="223" r="1.6"/>
+  <circle class="dot" cx="133" cy="223" r="1.6"/>
+  <circle class="dot" cx="121" cy="229" r="1.6"/>
+  <circle class="dot" cx="127" cy="229" r="1.6"/>
+  <circle class="dot" cx="133" cy="229" r="1.6"/>
+  <circle class="dot" cx="121" cy="235" r="1.6"/>
+  <circle class="dot" cx="127" cy="235" r="1.6"/>
+  <circle class="dot" cx="133" cy="235" r="1.6"/>
+  <circle class="dot" cx="127" cy="241" r="1.6"/>
+  <circle class="dot" cx="133" cy="241" r="1.6"/>
+  <circle class="dot" cx="127" cy="247" r="1.6"/>
+  <circle class="dot" cx="133" cy="247" r="1.6"/>
+  <circle class="dot" cx="127" cy="253" r="1.6"/>
+  <circle class="dot" cx="133" cy="253" r="1.6"/>
+  <rect class="compute" x="136" y="208" width="48" height="48" rx="0"/>
+  <rect class="compute" x="184" y="208" width="48" height="48" rx="0"/>
+  <rect class="compute" x="232" y="208" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="280" y="208" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="283" cy="211" r="1.6"/>
+  <circle class="dot" cx="289" cy="211" r="1.6"/>
+  <circle class="dot" cx="295" cy="211" r="1.6"/>
+  <circle class="dot" cx="301" cy="211" r="1.6"/>
+  <circle class="dot" cx="307" cy="211" r="1.6"/>
+  <circle class="dot" cx="313" cy="211" r="1.6"/>
+  <circle class="dot" cx="319" cy="211" r="1.6"/>
+  <circle class="dot" cx="325" cy="211" r="1.6"/>
+  <circle class="dot" cx="283" cy="217" r="1.6"/>
+  <circle class="dot" cx="289" cy="217" r="1.6"/>
+  <circle class="dot" cx="295" cy="217" r="1.6"/>
+  <circle class="dot" cx="301" cy="217" r="1.6"/>
+  <circle class="dot" cx="307" cy="217" r="1.6"/>
+  <circle class="dot" cx="313" cy="217" r="1.6"/>
+  <circle class="dot" cx="319" cy="217" r="1.6"/>
+  <circle class="dot" cx="325" cy="217" r="1.6"/>
+  <circle class="dot" cx="283" cy="223" r="1.6"/>
+  <circle class="dot" cx="289" cy="223" r="1.6"/>
+  <circle class="dot" cx="295" cy="223" r="1.6"/>
+  <circle class="dot" cx="301" cy="223" r="1.6"/>
+  <circle class="dot" cx="307" cy="223" r="1.6"/>
+  <circle class="dot" cx="313" cy="223" r="1.6"/>
+  <circle class="dot" cx="319" cy="223" r="1.6"/>
+  <circle class="dot" cx="283" cy="229" r="1.6"/>
+  <circle class="dot" cx="289" cy="229" r="1.6"/>
+  <circle class="dot" cx="295" cy="229" r="1.6"/>
+  <circle class="dot" cx="301" cy="229" r="1.6"/>
+  <circle class="dot" cx="307" cy="229" r="1.6"/>
+  <circle class="dot" cx="313" cy="229" r="1.6"/>
+  <circle class="dot" cx="283" cy="235" r="1.6"/>
+  <circle class="dot" cx="289" cy="235" r="1.6"/>
+  <circle class="dot" cx="295" cy="235" r="1.6"/>
+  <circle class="dot" cx="301" cy="235" r="1.6"/>
+  <circle class="dot" cx="283" cy="241" r="1.6"/>
+  <circle class="dot" cx="289" cy="241" r="1.6"/>
+  <circle class="dot" cx="295" cy="241" r="1.6"/>
+  <circle class="dot" cx="283" cy="247" r="1.6"/>
+  <rect class="fixed" x="328" y="208" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="331" cy="211" r="1.6"/>
+  <circle class="dot" cx="337" cy="211" r="1.6"/>
+  <circle class="dot" cx="331" cy="217" r="1.6"/>
+  <rect class="bg" x="376" y="208" width="48" height="48" rx="0"/>
+  <rect class="bg" x="40" y="256" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="88" y="256" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="133" cy="259" r="1.6"/>
+  <circle class="dot" cx="133" cy="265" r="1.6"/>
+  <circle class="dot" cx="133" cy="271" r="1.6"/>
+  <rect class="fixed" x="136" y="256" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="139" cy="259" r="1.6"/>
+  <circle class="dot" cx="145" cy="259" r="1.6"/>
+  <circle class="dot" cx="151" cy="259" r="1.6"/>
+  <circle class="dot" cx="157" cy="259" r="1.6"/>
+  <circle class="dot" cx="163" cy="259" r="1.6"/>
+  <circle class="dot" cx="169" cy="259" r="1.6"/>
+  <circle class="dot" cx="175" cy="259" r="1.6"/>
+  <circle class="dot" cx="181" cy="259" r="1.6"/>
+  <circle class="dot" cx="139" cy="265" r="1.6"/>
+  <circle class="dot" cx="145" cy="265" r="1.6"/>
+  <circle class="dot" cx="151" cy="265" r="1.6"/>
+  <circle class="dot" cx="157" cy="265" r="1.6"/>
+  <circle class="dot" cx="163" cy="265" r="1.6"/>
+  <circle class="dot" cx="169" cy="265" r="1.6"/>
+  <circle class="dot" cx="175" cy="265" r="1.6"/>
+  <circle class="dot" cx="181" cy="265" r="1.6"/>
+  <circle class="dot" cx="139" cy="271" r="1.6"/>
+  <circle class="dot" cx="145" cy="271" r="1.6"/>
+  <circle class="dot" cx="151" cy="271" r="1.6"/>
+  <circle class="dot" cx="157" cy="271" r="1.6"/>
+  <circle class="dot" cx="163" cy="271" r="1.6"/>
+  <circle class="dot" cx="169" cy="271" r="1.6"/>
+  <circle class="dot" cx="175" cy="271" r="1.6"/>
+  <circle class="dot" cx="181" cy="271" r="1.6"/>
+  <circle class="dot" cx="139" cy="277" r="1.6"/>
+  <circle class="dot" cx="145" cy="277" r="1.6"/>
+  <circle class="dot" cx="151" cy="277" r="1.6"/>
+  <circle class="dot" cx="157" cy="277" r="1.6"/>
+  <circle class="dot" cx="163" cy="277" r="1.6"/>
+  <circle class="dot" cx="169" cy="277" r="1.6"/>
+  <circle class="dot" cx="175" cy="277" r="1.6"/>
+  <circle class="dot" cx="181" cy="277" r="1.6"/>
+  <circle class="dot" cx="139" cy="283" r="1.6"/>
+  <circle class="dot" cx="145" cy="283" r="1.6"/>
+  <circle class="dot" cx="151" cy="283" r="1.6"/>
+  <circle class="dot" cx="157" cy="283" r="1.6"/>
+  <circle class="dot" cx="163" cy="283" r="1.6"/>
+  <circle class="dot" cx="169" cy="283" r="1.6"/>
+  <circle class="dot" cx="175" cy="283" r="1.6"/>
+  <circle class="dot" cx="181" cy="283" r="1.6"/>
+  <circle class="dot" cx="139" cy="289" r="1.6"/>
+  <circle class="dot" cx="145" cy="289" r="1.6"/>
+  <circle class="dot" cx="151" cy="289" r="1.6"/>
+  <circle class="dot" cx="157" cy="289" r="1.6"/>
+  <circle class="dot" cx="163" cy="289" r="1.6"/>
+  <circle class="dot" cx="169" cy="289" r="1.6"/>
+  <circle class="dot" cx="175" cy="289" r="1.6"/>
+  <circle class="dot" cx="181" cy="289" r="1.6"/>
+  <circle class="dot" cx="145" cy="295" r="1.6"/>
+  <circle class="dot" cx="151" cy="295" r="1.6"/>
+  <circle class="dot" cx="157" cy="295" r="1.6"/>
+  <circle class="dot" cx="163" cy="295" r="1.6"/>
+  <circle class="dot" cx="169" cy="295" r="1.6"/>
+  <circle class="dot" cx="175" cy="295" r="1.6"/>
+  <circle class="dot" cx="181" cy="295" r="1.6"/>
+  <circle class="dot" cx="145" cy="301" r="1.6"/>
+  <circle class="dot" cx="151" cy="301" r="1.6"/>
+  <circle class="dot" cx="157" cy="301" r="1.6"/>
+  <circle class="dot" cx="163" cy="301" r="1.6"/>
+  <circle class="dot" cx="169" cy="301" r="1.6"/>
+  <circle class="dot" cx="175" cy="301" r="1.6"/>
+  <circle class="dot" cx="181" cy="301" r="1.6"/>
+  <rect class="fixed" x="184" y="256" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="187" cy="259" r="1.6"/>
+  <circle class="dot" cx="193" cy="259" r="1.6"/>
+  <circle class="dot" cx="199" cy="259" r="1.6"/>
+  <circle class="dot" cx="205" cy="259" r="1.6"/>
+  <circle class="dot" cx="211" cy="259" r="1.6"/>
+  <circle class="dot" cx="217" cy="259" r="1.6"/>
+  <circle class="dot" cx="223" cy="259" r="1.6"/>
+  <circle class="dot" cx="229" cy="259" r="1.6"/>
+  <circle class="dot" cx="187" cy="265" r="1.6"/>
+  <circle class="dot" cx="193" cy="265" r="1.6"/>
+  <circle class="dot" cx="199" cy="265" r="1.6"/>
+  <circle class="dot" cx="205" cy="265" r="1.6"/>
+  <circle class="dot" cx="211" cy="265" r="1.6"/>
+  <circle class="dot" cx="217" cy="265" r="1.6"/>
+  <circle class="dot" cx="223" cy="265" r="1.6"/>
+  <circle class="dot" cx="229" cy="265" r="1.6"/>
+  <circle class="dot" cx="187" cy="271" r="1.6"/>
+  <circle class="dot" cx="193" cy="271" r="1.6"/>
+  <circle class="dot" cx="199" cy="271" r="1.6"/>
+  <circle class="dot" cx="205" cy="271" r="1.6"/>
+  <circle class="dot" cx="211" cy="271" r="1.6"/>
+  <circle class="dot" cx="217" cy="271" r="1.6"/>
+  <circle class="dot" cx="223" cy="271" r="1.6"/>
+  <circle class="dot" cx="229" cy="271" r="1.6"/>
+  <circle class="dot" cx="187" cy="277" r="1.6"/>
+  <circle class="dot" cx="193" cy="277" r="1.6"/>
+  <circle class="dot" cx="199" cy="277" r="1.6"/>
+  <circle class="dot" cx="205" cy="277" r="1.6"/>
+  <circle class="dot" cx="211" cy="277" r="1.6"/>
+  <circle class="dot" cx="217" cy="277" r="1.6"/>
+  <circle class="dot" cx="223" cy="277" r="1.6"/>
+  <circle class="dot" cx="229" cy="277" r="1.6"/>
+  <circle class="dot" cx="187" cy="283" r="1.6"/>
+  <circle class="dot" cx="193" cy="283" r="1.6"/>
+  <circle class="dot" cx="199" cy="283" r="1.6"/>
+  <circle class="dot" cx="205" cy="283" r="1.6"/>
+  <circle class="dot" cx="211" cy="283" r="1.6"/>
+  <circle class="dot" cx="217" cy="283" r="1.6"/>
+  <circle class="dot" cx="223" cy="283" r="1.6"/>
+  <circle class="dot" cx="229" cy="283" r="1.6"/>
+  <circle class="dot" cx="187" cy="289" r="1.6"/>
+  <circle class="dot" cx="193" cy="289" r="1.6"/>
+  <circle class="dot" cx="199" cy="289" r="1.6"/>
+  <circle class="dot" cx="205" cy="289" r="1.6"/>
+  <circle class="dot" cx="211" cy="289" r="1.6"/>
+  <circle class="dot" cx="217" cy="289" r="1.6"/>
+  <circle class="dot" cx="223" cy="289" r="1.6"/>
+  <circle class="dot" cx="187" cy="295" r="1.6"/>
+  <circle class="dot" cx="193" cy="295" r="1.6"/>
+  <circle class="dot" cx="199" cy="295" r="1.6"/>
+  <circle class="dot" cx="205" cy="295" r="1.6"/>
+  <circle class="dot" cx="211" cy="295" r="1.6"/>
+  <circle class="dot" cx="217" cy="295" r="1.6"/>
+  <circle class="dot" cx="187" cy="301" r="1.6"/>
+  <circle class="dot" cx="193" cy="301" r="1.6"/>
+  <circle class="dot" cx="199" cy="301" r="1.6"/>
+  <circle class="dot" cx="205" cy="301" r="1.6"/>
+  <rect class="fixed" x="232" y="256" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="235" cy="259" r="1.6"/>
+  <circle class="dot" cx="241" cy="259" r="1.6"/>
+  <circle class="dot" cx="247" cy="259" r="1.6"/>
+  <circle class="dot" cx="253" cy="259" r="1.6"/>
+  <circle class="dot" cx="259" cy="259" r="1.6"/>
+  <circle class="dot" cx="265" cy="259" r="1.6"/>
+  <circle class="dot" cx="271" cy="259" r="1.6"/>
+  <circle class="dot" cx="235" cy="265" r="1.6"/>
+  <circle class="dot" cx="241" cy="265" r="1.6"/>
+  <circle class="dot" cx="247" cy="265" r="1.6"/>
+  <circle class="dot" cx="253" cy="265" r="1.6"/>
+  <circle class="dot" cx="259" cy="265" r="1.6"/>
+  <circle class="dot" cx="235" cy="271" r="1.6"/>
+  <circle class="dot" cx="241" cy="271" r="1.6"/>
+  <circle class="dot" cx="247" cy="271" r="1.6"/>
+  <circle class="dot" cx="253" cy="271" r="1.6"/>
+  <circle class="dot" cx="235" cy="277" r="1.6"/>
+  <circle class="dot" cx="241" cy="277" r="1.6"/>
+  <circle class="dot" cx="235" cy="283" r="1.6"/>
+  <rect class="bg" x="280" y="256" width="48" height="48" rx="0"/>
+  <rect class="bg" x="328" y="256" width="48" height="48" rx="0"/>
+  <rect class="bg" x="376" y="256" width="48" height="48" rx="0"/>
+  <rect class="bg" x="40" y="304" width="48" height="48" rx="0"/>
+  <rect class="bg" x="88" y="304" width="48" height="48" rx="0"/>
+  <rect class="fixed" x="136" y="304" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="145" cy="307" r="1.6"/>
+  <circle class="dot" cx="151" cy="307" r="1.6"/>
+  <circle class="dot" cx="157" cy="307" r="1.6"/>
+  <circle class="dot" cx="163" cy="307" r="1.6"/>
+  <circle class="dot" cx="169" cy="307" r="1.6"/>
+  <circle class="dot" cx="175" cy="307" r="1.6"/>
+  <circle class="dot" cx="181" cy="307" r="1.6"/>
+  <circle class="dot" cx="151" cy="313" r="1.6"/>
+  <circle class="dot" cx="157" cy="313" r="1.6"/>
+  <circle class="dot" cx="163" cy="313" r="1.6"/>
+  <circle class="dot" cx="169" cy="313" r="1.6"/>
+  <circle class="dot" cx="175" cy="313" r="1.6"/>
+  <circle class="dot" cx="181" cy="313" r="1.6"/>
+  <circle class="dot" cx="151" cy="319" r="1.6"/>
+  <circle class="dot" cx="157" cy="319" r="1.6"/>
+  <circle class="dot" cx="163" cy="319" r="1.6"/>
+  <circle class="dot" cx="169" cy="319" r="1.6"/>
+  <circle class="dot" cx="175" cy="319" r="1.6"/>
+  <circle class="dot" cx="181" cy="319" r="1.6"/>
+  <circle class="dot" cx="151" cy="325" r="1.6"/>
+  <circle class="dot" cx="157" cy="325" r="1.6"/>
+  <circle class="dot" cx="163" cy="325" r="1.6"/>
+  <circle class="dot" cx="169" cy="325" r="1.6"/>
+  <circle class="dot" cx="175" cy="325" r="1.6"/>
+  <circle class="dot" cx="157" cy="331" r="1.6"/>
+  <circle class="dot" cx="163" cy="331" r="1.6"/>
+  <circle class="dot" cx="157" cy="337" r="1.6"/>
+  <rect class="fixed" x="184" y="304" width="48" height="48" rx="0"/>
+  <circle class="dot" cx="187" cy="307" r="1.6"/>
+  <circle class="dot" cx="193" cy="307" r="1.6"/>
+  <circle class="dot" cx="199" cy="307" r="1.6"/>
+  <circle class="dot" cx="187" cy="313" r="1.6"/>
+  <circle class="dot" cx="193" cy="313" r="1.6"/>
+  <rect class="bg" x="232" y="304" width="48" height="48" rx="0"/>
+  <rect class="bg" x="280" y="304" width="48" height="48" rx="0"/>
+  <rect class="bg" x="328" y="304" width="48" height="48" rx="0"/>
+  <rect class="bg" x="376" y="304" width="48" height="48" rx="0"/>
+  <polygon class="wire" points="70,82 406,166 154,340"/>
+  <text class="t" x="460" y="90">Screen area: 64 × 48 pixels = 48 tiles of 8 × 8</text>
+  <text class="h" x="460" y="122">Step 1: test each tile's corner samples</text>
+  <text class="h" x="460" y="142">against the three edge functions.</text>
+  <rect class="bg" x="460" y="160" width="16" height="16" rx="2"/>
+  <text class="t" x="484" y="173">outside one edge: rejected   (19 tiles)</text>
+  <rect class="compute" x="460" y="186" width="16" height="16" rx="2"/>
+  <text class="t" x="484" y="199">inside all edges: accepted whole   (8 tiles)</text>
+  <rect class="fixed" x="460" y="212" width="16" height="16" rx="2"/>
+  <text class="t" x="484" y="225">straddles an edge: partial   (21 tiles)</text>
+  <circle class="dot" cx="468" cy="246" r="2.5"/>
+  <text class="t" x="484" y="250">covered pixel inside a partial tile</text>
+  <text class="h" x="460" y="280">Step 2: only partial tiles test pixel by pixel.</text>
+  <text class="t" x="460" y="306">Pixel tests: 1,344 (partial tiles only) instead of 3,072</text>
+  <text class="t" x="460" y="326">for every pixel in the area. Covered pixels: 1,106.</text>
+  <text class="s" x="460" y="358">A tile test is cheap: the edge function at a corner,</text>
+  <text class="s" x="460" y="374">plus a per-edge offset to the tile's most-inside corner.</text>
+  <text class="s" x="460" y="390">Accepted tiles need no per-pixel work at all, and the</text>
+  <text class="s" x="460" y="406">same test lets hierarchical Z reject whole tiles by depth.</text>
+</svg>

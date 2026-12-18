@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 504" width="900" height="504" role="img" aria-label="IEEE-754 binary32 layout with the worked encoding of minus 6.25 as 0xC0C80000">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="503" rx="12"/>
+
+  <text class="title" x="450" y="30" text-anchor="middle">IEEE-754 binary32 (FP32): encoding −6.25 = 0xC0C80000</text>
+  <text class="t" x="78" y="58" text-anchor="middle">sign</text>
+  <polyline class="wire" points="68,66 88,66"/>
+  <text class="t" x="186" y="58" text-anchor="middle">exponent: 8 bits, bias 127</text>
+  <polyline class="wire" points="92,66 280,66"/>
+  <text class="t" x="558" y="58" text-anchor="middle">fraction: 23 bits (the leading 1 is implicit)</text>
+  <polyline class="wire" points="284,66 832,66"/>
+  <rect class="control" x="66" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="78" y="95" text-anchor="middle">1</text>
+  <rect class="fixed" x="90" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="102" y="95" text-anchor="middle">1</text>
+  <rect class="fixed" x="114" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="126" y="95" text-anchor="middle">0</text>
+  <rect class="fixed" x="138" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="150" y="95" text-anchor="middle">0</text>
+  <rect class="fixed" x="162" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="174" y="95" text-anchor="middle">0</text>
+  <rect class="fixed" x="186" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="198" y="95" text-anchor="middle">0</text>
+  <rect class="fixed" x="210" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="222" y="95" text-anchor="middle">0</text>
+  <rect class="fixed" x="234" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="246" y="95" text-anchor="middle">0</text>
+  <rect class="fixed" x="258" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="270" y="95" text-anchor="middle">1</text>
+  <rect class="compute" x="282" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="294" y="95" text-anchor="middle">1</text>
+  <rect class="compute" x="306" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="318" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="330" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="342" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="354" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="366" y="95" text-anchor="middle">1</text>
+  <rect class="compute" x="378" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="390" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="402" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="414" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="426" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="438" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="450" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="462" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="474" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="486" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="498" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="510" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="522" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="534" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="546" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="558" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="570" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="582" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="594" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="606" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="618" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="630" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="642" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="654" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="666" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="678" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="690" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="702" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="714" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="726" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="738" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="750" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="762" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="774" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="786" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="798" y="95" text-anchor="middle">0</text>
+  <rect class="compute" x="810" y="74" width="24" height="32" rx="0"/>
+  <text class="m" x="822" y="95" text-anchor="middle">0</text>
+  <text class="s" x="78" y="122" text-anchor="middle">31</text>
+  <text class="s" x="102" y="122" text-anchor="middle">30</text>
+  <text class="s" x="270" y="122" text-anchor="middle">23</text>
+  <text class="s" x="294" y="122" text-anchor="middle">22</text>
+  <text class="s" x="822" y="122" text-anchor="middle">0</text>
+  <rect class="io" x="68" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="114" y="149" text-anchor="middle">C</text>
+  <rect class="io" x="164" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="210" y="149" text-anchor="middle">0</text>
+  <rect class="io" x="260" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="306" y="149" text-anchor="middle">C</text>
+  <rect class="io" x="356" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="402" y="149" text-anchor="middle">8</text>
+  <rect class="io" x="452" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="498" y="149" text-anchor="middle">0</text>
+  <rect class="io" x="548" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="594" y="149" text-anchor="middle">0</text>
+  <rect class="io" x="644" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="690" y="149" text-anchor="middle">0</text>
+  <rect class="io" x="740" y="132" width="92" height="24" rx="3"/>
+  <text class="m" x="786" y="149" text-anchor="middle">0</text>
+  <text class="s" x="56" y="149" text-anchor="end">hex</text>
+  <text class="s" x="56" y="95" text-anchor="end">bits</text>
+  <text class="t" x="66" y="186">1.  6.25 in binary is 110.01, which normalizes to 1.1001 × 2^2</text>
+  <text class="t" x="66" y="208">2.  sign bit = 1 because the number is negative</text>
+  <text class="t" x="66" y="230">3.  exponent field = 2 + 127 = 129 = 1000 0001</text>
+  <text class="t" x="66" y="252">4.  fraction field = the bits after the leading 1: 1001 followed by 19 zeros</text>
+  <text class="t" x="66" y="274">5.  check: (−1)^1 × 1.5625 × 2^(129 − 127) = −6.25</text>
+  <text class="h" x="66" y="312">Special encodings</text>
+  <text class="h" x="66" y="336">exponent</text>
+  <text class="h" x="196" y="336">fraction</text>
+  <text class="h" x="306" y="336">meaning</text>
+  <text class="m" x="66" y="358">0</text>
+  <text class="m" x="196" y="358">0</text>
+  <text class="t" x="306" y="358">±0 (sign bit gives the sign)</text>
+  <text class="m" x="66" y="380">0</text>
+  <text class="m" x="196" y="380">not 0</text>
+  <text class="t" x="306" y="380">subnormal: 0.f × 2^−126 (GPUs often flush these to zero)</text>
+  <text class="m" x="66" y="402">1 to 254</text>
+  <text class="m" x="196" y="402">any</text>
+  <text class="t" x="306" y="402">normal: 1.f × 2^(e − 127)</text>
+  <text class="m" x="66" y="424">255</text>
+  <text class="m" x="196" y="424">0</text>
+  <text class="t" x="306" y="424">±infinity</text>
+  <text class="m" x="66" y="446">255</text>
+  <text class="m" x="196" y="446">not 0</text>
+  <text class="t" x="306" y="446">NaN (not a number), e.g. 0x7FC00000</text>
+  <rect class="control" x="250" y="470" width="16" height="16" rx="3"/>
+  <text class="t" x="274" y="483">Sign</text>
+  <rect class="fixed" x="329.6" y="470" width="16" height="16" rx="3"/>
+  <text class="t" x="353.6" y="483">Exponent</text>
+  <rect class="compute" x="436.8" y="470" width="16" height="16" rx="3"/>
+  <text class="t" x="460.8" y="483">Fraction (mantissa)</text>
+</svg>

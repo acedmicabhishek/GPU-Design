@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Address mapping: a 32-bit physical address split into row, bank, column, channel and byte fields; consecutive lines rotate over 8 channels; a 512-byte stride hits one channel unless higher bits are XORed into the channel number">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="899" height="469" rx="12"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="32" text-anchor="middle">Address mapping and channel interleaving (8 channels, 16 banks, 2 KiB rows)</text>
+  <rect class="io" x="50" y="60" width="350" height="50" rx="3"/>
+  <text class="t" x="225" y="80" text-anchor="middle">row</text>
+  <text class="m" x="225" y="99" text-anchor="middle">[31:18]</text>
+  <rect class="io" x="400" y="60" width="100" height="50" rx="3"/>
+  <text class="t" x="450" y="80" text-anchor="middle">bank</text>
+  <text class="m" x="450" y="99" text-anchor="middle">[17:14]</text>
+  <rect class="io" x="500" y="60" width="125" height="50" rx="3"/>
+  <text class="t" x="562.5" y="80" text-anchor="middle">column</text>
+  <text class="m" x="562.5" y="99" text-anchor="middle">[13:9]</text>
+  <rect class="fixed" x="625" y="60" width="75" height="50" rx="3"/>
+  <text class="t" x="662.5" y="80" text-anchor="middle">channel</text>
+  <text class="m" x="662.5" y="99" text-anchor="middle">[8:6]</text>
+  <rect class="io" x="700" y="60" width="150" height="50" rx="3"/>
+  <text class="t" x="775" y="80" text-anchor="middle">byte in 64 B</text>
+  <text class="m" x="775" y="99" text-anchor="middle">[5:0]</text>
+  <text class="h" x="50" y="148">Sequential access: consecutive 64-byte lines rotate across the channels</text>
+  <rect class="memory" x="51" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="74" y="178" text-anchor="middle">0</text>
+  <text class="s" x="74" y="196" text-anchor="middle">ch 0</text>
+  <rect class="memory" x="101" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="124" y="178" text-anchor="middle">64</text>
+  <text class="s" x="124" y="196" text-anchor="middle">ch 1</text>
+  <rect class="memory" x="151" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="174" y="178" text-anchor="middle">128</text>
+  <text class="s" x="174" y="196" text-anchor="middle">ch 2</text>
+  <rect class="memory" x="201" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="224" y="178" text-anchor="middle">192</text>
+  <text class="s" x="224" y="196" text-anchor="middle">ch 3</text>
+  <rect class="memory" x="251" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="274" y="178" text-anchor="middle">256</text>
+  <text class="s" x="274" y="196" text-anchor="middle">ch 4</text>
+  <rect class="memory" x="301" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="324" y="178" text-anchor="middle">320</text>
+  <text class="s" x="324" y="196" text-anchor="middle">ch 5</text>
+  <rect class="memory" x="351" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="374" y="178" text-anchor="middle">384</text>
+  <text class="s" x="374" y="196" text-anchor="middle">ch 6</text>
+  <rect class="memory" x="401" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="424" y="178" text-anchor="middle">448</text>
+  <text class="s" x="424" y="196" text-anchor="middle">ch 7</text>
+  <rect class="memory" x="451" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="474" y="178" text-anchor="middle">512</text>
+  <text class="s" x="474" y="196" text-anchor="middle">ch 0</text>
+  <rect class="memory" x="501" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="524" y="178" text-anchor="middle">576</text>
+  <text class="s" x="524" y="196" text-anchor="middle">ch 1</text>
+  <rect class="memory" x="551" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="574" y="178" text-anchor="middle">640</text>
+  <text class="s" x="574" y="196" text-anchor="middle">ch 2</text>
+  <rect class="memory" x="601" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="624" y="178" text-anchor="middle">704</text>
+  <text class="s" x="624" y="196" text-anchor="middle">ch 3</text>
+  <rect class="memory" x="651" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="674" y="178" text-anchor="middle">768</text>
+  <text class="s" x="674" y="196" text-anchor="middle">ch 4</text>
+  <rect class="memory" x="701" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="724" y="178" text-anchor="middle">832</text>
+  <text class="s" x="724" y="196" text-anchor="middle">ch 5</text>
+  <rect class="memory" x="751" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="774" y="178" text-anchor="middle">896</text>
+  <text class="s" x="774" y="196" text-anchor="middle">ch 6</text>
+  <rect class="memory" x="801" y="160" width="46" height="44" rx="4"/>
+  <text class="m" x="824" y="178" text-anchor="middle">960</text>
+  <text class="s" x="824" y="196" text-anchor="middle">ch 7</text>
+  <text class="s" x="50" y="222">byte address of each line (top) and the channel it maps to (bottom): every channel stays busy</text>
+  <text class="h" x="50" y="262">Strided access: one 4-byte value every 512 bytes (for example, a matrix column)</text>
+  <text class="t" x="50" y="303">plain</text>
+  <rect class="alert" x="161" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="201.125" y="294" text-anchor="middle">0</text>
+  <text class="s" x="201.125" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="247.25" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="287.375" y="294" text-anchor="middle">512</text>
+  <text class="s" x="287.375" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="333.5" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="373.625" y="294" text-anchor="middle">1024</text>
+  <text class="s" x="373.625" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="419.75" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="459.875" y="294" text-anchor="middle">1536</text>
+  <text class="s" x="459.875" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="506" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="546.125" y="294" text-anchor="middle">2048</text>
+  <text class="s" x="546.125" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="592.25" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="632.375" y="294" text-anchor="middle">2560</text>
+  <text class="s" x="632.375" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="678.5" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="718.625" y="294" text-anchor="middle">3072</text>
+  <text class="s" x="718.625" y="312" text-anchor="middle">ch 0</text>
+  <rect class="alert" x="764.75" y="276" width="80.25" height="44" rx="4"/>
+  <text class="m" x="804.875" y="294" text-anchor="middle">3584</text>
+  <text class="s" x="804.875" y="312" text-anchor="middle">ch 0</text>
+  <text class="t" x="50" y="361">hashed</text>
+  <rect class="memory" x="161" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="201.125" y="352" text-anchor="middle">0</text>
+  <text class="s" x="201.125" y="370" text-anchor="middle">ch 0</text>
+  <rect class="memory" x="247.25" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="287.375" y="352" text-anchor="middle">512</text>
+  <text class="s" x="287.375" y="370" text-anchor="middle">ch 1</text>
+  <rect class="memory" x="333.5" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="373.625" y="352" text-anchor="middle">1024</text>
+  <text class="s" x="373.625" y="370" text-anchor="middle">ch 2</text>
+  <rect class="memory" x="419.75" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="459.875" y="352" text-anchor="middle">1536</text>
+  <text class="s" x="459.875" y="370" text-anchor="middle">ch 3</text>
+  <rect class="memory" x="506" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="546.125" y="352" text-anchor="middle">2048</text>
+  <text class="s" x="546.125" y="370" text-anchor="middle">ch 4</text>
+  <rect class="memory" x="592.25" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="632.375" y="352" text-anchor="middle">2560</text>
+  <text class="s" x="632.375" y="370" text-anchor="middle">ch 5</text>
+  <rect class="memory" x="678.5" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="718.625" y="352" text-anchor="middle">3072</text>
+  <text class="s" x="718.625" y="370" text-anchor="middle">ch 6</text>
+  <rect class="memory" x="764.75" y="334" width="80.25" height="44" rx="4"/>
+  <text class="m" x="804.875" y="352" text-anchor="middle">3584</text>
+  <text class="s" x="804.875" y="370" text-anchor="middle">ch 7</text>
+  <text class="t" x="50" y="412" xml:space="preserve">plain:   channel = bits [8:6]. Every address in the stride has the same bits, so only channel 0 works.</text>
+  <text class="t" x="50" y="432">hashed: channel = bits [8:6] XOR bits [11:9]. The stride now visits all 8 channels.</text>
+  <rect class="fixed" x="600" y="445" width="14" height="14" rx="3"/>
+  <text class="s" x="620" y="456">channel bits</text>
+  <rect class="alert" x="700" y="445" width="14" height="14" rx="3"/>
+  <text class="s" x="720" y="456">one channel overloaded</text>
+</svg>

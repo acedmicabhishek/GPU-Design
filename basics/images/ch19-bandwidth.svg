@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" width="940" height="380" role="img" aria-label="DRAM traffic per frame for immediate-mode and tile-based rendering in three scenarios">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="379" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="32" text-anchor="middle">Framebuffer and binning DRAM traffic per frame (worked example in 19.3)</text>
+  <text class="t" x="20" y="86">Opaque scene,</text>
+  <text class="t" x="20" y="104">no MSAA</text>
+  <text class="s" x="240" y="80" text-anchor="end">IMR</text>
+  <rect class="io" x="250" y="64" width="110.6" height="22" rx="4"/>
+  <text class="t" x="368.6" y="80">55.3 MB  (3.3 GB/s)</text>
+  <text class="s" x="240" y="108" text-anchor="end">TBR</text>
+  <rect class="compute" x="250" y="92" width="59.8" height="22" rx="4"/>
+  <text class="t" x="317.8" y="108">29.9 MB  (1.8 GB/s)</text>
+  <text class="t" x="20" y="164">Opaque scene,</text>
+  <text class="t" x="20" y="182">4× MSAA</text>
+  <text class="s" x="240" y="158" text-anchor="end">IMR</text>
+  <rect class="io" x="250" y="142" width="525.4" height="22" rx="4"/>
+  <text class="t" x="783.4" y="158">262.7 MB  (15.8 GB/s)</text>
+  <text class="s" x="240" y="186" text-anchor="end">TBR</text>
+  <rect class="compute" x="250" y="170" width="59.8" height="22" rx="4"/>
+  <text class="t" x="317.8" y="186">29.9 MB  (1.8 GB/s)</text>
+  <text class="t" x="20" y="242">Deferred shading,</text>
+  <text class="t" x="20" y="260">16-byte G-buffer</text>
+  <text class="s" x="240" y="236" text-anchor="end">IMR</text>
+  <rect class="io" x="250" y="220" width="301.4" height="22" rx="4"/>
+  <text class="t" x="559.4" y="236">150.7 MB  (9.0 GB/s)</text>
+  <text class="s" x="240" y="264" text-anchor="end">TBR</text>
+  <rect class="compute" x="250" y="248" width="59.8" height="22" rx="4"/>
+  <text class="t" x="317.8" y="264">29.9 MB  (1.8 GB/s)</text>
+  <polyline class="wire" points="250,56 250,286"/>
+  <text class="s" x="20" y="314">1920 × 1080 at 60 frames/s; RGBA8 color, 32-bit depth; average overdraw 3; triangles in random depth order.</text>
+  <text class="s" x="20" y="330">IMR: no cache hits and no compression (worst case). TBR: 8.3 MB final color store plus 21.6 MB of binning</text>
+  <text class="s" x="20" y="346">traffic for 300,000 triangles; depth, samples and G-buffer stay in tile memory. Bandwidth in parentheses.</text>
+</svg>

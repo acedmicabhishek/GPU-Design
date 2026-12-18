@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 476" width="900" height="476" role="img" aria-label="Bit layouts of FP64, FP32, TF32, FP16, BF16, FP8 E4M3, FP8 E5M2, INT8 and INT4 drawn to scale">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="475" rx="12"/>
+
+  <text class="title" x="450" y="30" text-anchor="middle">Number formats drawn to scale (one cell width per bit)</text>
+  <text class="h" x="20" y="75">FP64</text>
+  <rect class="control" x="128" y="56" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="56" width="121" height="28" rx="0"/>
+  <text class="t" x="199.5" y="75" text-anchor="middle">11</text>
+  <rect class="compute" x="260" y="56" width="572" height="28" rx="0"/>
+  <text class="t" x="546" y="75" text-anchor="middle">52</text>
+  <text class="s" x="844" y="75">64 bits</text>
+  <text class="h" x="20" y="115">FP32</text>
+  <rect class="control" x="128" y="96" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="96" width="88" height="28" rx="0"/>
+  <text class="t" x="183" y="115" text-anchor="middle">8</text>
+  <rect class="compute" x="227" y="96" width="253" height="28" rx="0"/>
+  <text class="t" x="353.5" y="115" text-anchor="middle">23</text>
+  <text class="s" x="492" y="115">32 bits</text>
+  <text class="h" x="20" y="155">TF32</text>
+  <rect class="control" x="128" y="136" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="136" width="88" height="28" rx="0"/>
+  <text class="t" x="183" y="155" text-anchor="middle">8</text>
+  <rect class="compute" x="227" y="136" width="110" height="28" rx="0"/>
+  <text class="t" x="282" y="155" text-anchor="middle">10</text>
+  <rect class="io" x="337" y="136" width="143" height="28" rx="0"/>
+  <text class="s" x="408.5" y="155" text-anchor="middle">unused</text>
+  <text class="s" x="492" y="155">19 bits used in a 32-bit register</text>
+  <text class="h" x="20" y="195">FP16</text>
+  <rect class="control" x="128" y="176" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="176" width="55" height="28" rx="0"/>
+  <text class="t" x="166.5" y="195" text-anchor="middle">5</text>
+  <rect class="compute" x="194" y="176" width="110" height="28" rx="0"/>
+  <text class="t" x="249" y="195" text-anchor="middle">10</text>
+  <text class="s" x="316" y="195">16 bits</text>
+  <text class="h" x="20" y="235">BF16</text>
+  <rect class="control" x="128" y="216" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="216" width="88" height="28" rx="0"/>
+  <text class="t" x="183" y="235" text-anchor="middle">8</text>
+  <rect class="compute" x="227" y="216" width="77" height="28" rx="0"/>
+  <text class="t" x="265.5" y="235" text-anchor="middle">7</text>
+  <text class="s" x="316" y="235">16 bits: the top half of FP32</text>
+  <text class="h" x="20" y="275">FP8 E4M3</text>
+  <rect class="control" x="128" y="256" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="256" width="44" height="28" rx="0"/>
+  <text class="t" x="161" y="275" text-anchor="middle">4</text>
+  <rect class="compute" x="183" y="256" width="33" height="28" rx="0"/>
+  <text class="t" x="199.5" y="275" text-anchor="middle">3</text>
+  <text class="s" x="228" y="275">8 bits: more precision</text>
+  <text class="h" x="20" y="315">FP8 E5M2</text>
+  <rect class="control" x="128" y="296" width="11" height="28" rx="0"/>
+  <rect class="fixed" x="139" y="296" width="55" height="28" rx="0"/>
+  <text class="t" x="166.5" y="315" text-anchor="middle">5</text>
+  <rect class="compute" x="194" y="296" width="22" height="28" rx="0"/>
+  <text class="t" x="205" y="315" text-anchor="middle">2</text>
+  <text class="s" x="228" y="315">8 bits: more range</text>
+  <text class="h" x="20" y="355">INT8</text>
+  <rect class="memory" x="128" y="336" width="88" height="28" rx="0"/>
+  <text class="t" x="172" y="355" text-anchor="middle">8</text>
+  <text class="s" x="228" y="355">two's complement, −128 to 127</text>
+  <text class="h" x="20" y="395">INT4</text>
+  <rect class="memory" x="128" y="376" width="44" height="28" rx="0"/>
+  <text class="t" x="150" y="395" text-anchor="middle">4</text>
+  <text class="s" x="184" y="395">two's complement, −8 to 7</text>
+  <rect class="control" x="120" y="440" width="16" height="16" rx="3"/>
+  <text class="t" x="144" y="453">Sign</text>
+  <rect class="fixed" x="199.6" y="440" width="16" height="16" rx="3"/>
+  <text class="t" x="223.6" y="453">Exponent</text>
+  <rect class="compute" x="306.8" y="440" width="16" height="16" rx="3"/>
+  <text class="t" x="330.8" y="453">Mantissa (fraction)</text>
+  <rect class="memory" x="489.9" y="440" width="16" height="16" rx="3"/>
+  <text class="t" x="513.9" y="453">Integer</text>
+  <rect class="io" x="590.2" y="440" width="16" height="16" rx="3"/>
+  <text class="t" x="614.2" y="453">Not used</text>
+</svg>

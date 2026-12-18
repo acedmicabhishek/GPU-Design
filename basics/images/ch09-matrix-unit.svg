@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="A matrix multiply-accumulate instruction D = A times B plus C on 4 by 4 tiles, and the dot-product engine that computes one output element">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="499" rx="12"/>
+
+  <text class="title" x="470" y="30" text-anchor="middle">A matrix unit: D = A × B + C on small tiles</text>
+  <rect class="die" x="20" y="46" width="500" height="330" rx="8"/>
+  <text class="h" x="270" y="70" text-anchor="middle">One MMA instruction, 4 × 4 × 4 tile</text>
+  <text class="t" x="84" y="110" text-anchor="middle">A (4×4)</text>
+  <rect class="memory" x="40" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="62" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="84" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="106" y="120" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="40" y="142" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="62" y="142" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="84" y="142" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="106" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="40" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="62" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="84" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="106" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="40" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="62" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="84" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="106" y="186" width="22" height="22" rx="0"/>
+  <text class="h" x="146" y="170" text-anchor="middle">×</text>
+  <text class="t" x="204" y="110" text-anchor="middle">B (4×4)</text>
+  <rect class="memory" x="160" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="182" y="120" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="204" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="226" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="160" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="182" y="142" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="204" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="226" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="160" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="182" y="164" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="204" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="226" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="160" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="182" y="186" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="204" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="226" y="186" width="22" height="22" rx="0"/>
+  <text class="h" x="266" y="170" text-anchor="middle">+</text>
+  <text class="t" x="324" y="110" text-anchor="middle">C (4×4)</text>
+  <rect class="memory" x="280" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="302" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="324" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="346" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="280" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="302" y="142" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="324" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="346" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="280" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="302" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="324" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="346" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="280" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="302" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="324" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="346" y="186" width="22" height="22" rx="0"/>
+  <text class="h" x="386" y="170" text-anchor="middle">=</text>
+  <text class="t" x="444" y="110" text-anchor="middle">D (4×4)</text>
+  <rect class="memory" x="400" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="422" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="444" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="466" y="120" width="22" height="22" rx="0"/>
+  <rect class="memory" x="400" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="422" y="142" width="22" height="22" rx="0"/>
+  <rect class="fixed" x="444" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="466" y="142" width="22" height="22" rx="0"/>
+  <rect class="memory" x="400" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="422" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="444" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="466" y="164" width="22" height="22" rx="0"/>
+  <rect class="memory" x="400" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="422" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="444" y="186" width="22" height="22" rx="0"/>
+  <rect class="memory" x="466" y="186" width="22" height="22" rx="0"/>
+  <text class="m" x="40" y="248">d[1][2] = a[1][0]·b[0][2] + a[1][1]·b[1][2]</text>
+  <text class="m" x="40" y="268">        + a[1][2]·b[2][2] + a[1][3]·b[3][2] + c[1][2]</text>
+  <text class="s" x="40" y="288">16 outputs × 4 products = 64 multiply-adds per instruction.</text>
+  <text class="s" x="40" y="306">Each loaded value of A is used 4 times, each value of B 4 times:</text>
+  <text class="s" x="40" y="324">that reuse is why a matrix unit outruns the vector lanes.</text>
+  <text class="s" x="40" y="342">Operands come from the registers of all lanes of the warp.</text>
+  <rect class="die" x="540" y="46" width="380" height="400" rx="8"/>
+  <text class="h" x="730" y="70" text-anchor="middle">Dot-product engine for one output</text>
+  <rect class="fixed" x="560" y="90" width="74" height="28" rx="6"/>
+  <text class="s" x="597" y="107.5" text-anchor="middle">a10, b02</text>
+  <polyline class="wire" points="597,118 597,136" marker-end="url(#arrow)"/>
+  <rect class="compute" x="560" y="136" width="74" height="32" rx="6"/>
+  <text class="t" x="597" y="156.5" text-anchor="middle">×</text>
+  <rect class="fixed" x="650" y="90" width="74" height="28" rx="6"/>
+  <text class="s" x="687" y="107.5" text-anchor="middle">a11, b12</text>
+  <polyline class="wire" points="687,118 687,136" marker-end="url(#arrow)"/>
+  <rect class="compute" x="650" y="136" width="74" height="32" rx="6"/>
+  <text class="t" x="687" y="156.5" text-anchor="middle">×</text>
+  <rect class="fixed" x="740" y="90" width="74" height="28" rx="6"/>
+  <text class="s" x="777" y="107.5" text-anchor="middle">a12, b22</text>
+  <polyline class="wire" points="777,118 777,136" marker-end="url(#arrow)"/>
+  <rect class="compute" x="740" y="136" width="74" height="32" rx="6"/>
+  <text class="t" x="777" y="156.5" text-anchor="middle">×</text>
+  <rect class="fixed" x="830" y="90" width="74" height="28" rx="6"/>
+  <text class="s" x="867" y="107.5" text-anchor="middle">a13, b32</text>
+  <polyline class="wire" points="867,118 867,136" marker-end="url(#arrow)"/>
+  <rect class="compute" x="830" y="136" width="74" height="32" rx="6"/>
+  <text class="t" x="867" y="156.5" text-anchor="middle">×</text>
+  <polyline class="wire" points="597,168 597,186 640,186 640,200" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="687,168 687,186 640,186"/>
+  <polyline class="wire" points="777,168 777,186 820,186 820,200" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="867,168 867,186 820,186"/>
+  <rect class="compute" x="600" y="200" width="80" height="32" rx="6"/>
+  <text class="t" x="640" y="220.5" text-anchor="middle">+</text>
+  <rect class="compute" x="780" y="200" width="80" height="32" rx="6"/>
+  <text class="t" x="820" y="220.5" text-anchor="middle">+</text>
+  <polyline class="wire" points="640,232 640,250 730,250 730,264" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="820,232 820,250 730,250"/>
+  <rect class="compute" x="690" y="264" width="80" height="32" rx="6"/>
+  <text class="t" x="730" y="284.5" text-anchor="middle">+</text>
+  <rect class="memory" x="830" y="264" width="74" height="32" rx="6"/>
+  <text class="m" x="867" y="284.5" text-anchor="middle">c12</text>
+  <polyline class="wire" points="730,296 730,316" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="867,296 867,332 770,332" marker-end="url(#arrow)"/>
+  <rect class="compute" x="690" y="316" width="80" height="32" rx="6"/>
+  <text class="t" x="730" y="336.5" text-anchor="middle">+</text>
+  <polyline class="wire" points="730,348 730,366" marker-end="url(#arrow)"/>
+  <rect class="memory" x="690" y="366" width="80" height="32" rx="6"/>
+  <text class="m" x="730" y="386.5" text-anchor="middle">d12</text>
+  <text class="s" x="730" y="418" text-anchor="middle">low-precision products (e.g. FP16, FP8)</text>
+  <text class="s" x="730" y="434" text-anchor="middle">are summed in wider precision (e.g. FP32)</text>
+  <text class="s" x="270" y="400" text-anchor="middle">A full 4×4×4 unit has 16 such engines working in parallel.</text>
+  <rect class="fixed" x="200" y="464" width="16" height="16" rx="3"/>
+  <text class="t" x="224" y="477">Elements used for d[1][2]</text>
+  <rect class="memory" x="424.5" y="464" width="16" height="16" rx="3"/>
+  <text class="t" x="448.5" y="477">Other tile elements</text>
+  <rect class="compute" x="607.6" y="464" width="16" height="16" rx="3"/>
+  <text class="t" x="631.6" y="477">Multiplier / adder</text>
+</svg>

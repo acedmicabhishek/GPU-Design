@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Immediate-mode rendering compared with tile-based rendering">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="499" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="20" y="40">Immediate-mode rendering (IMR): each triangle goes straight through to memory</text>
+  <rect class="compute" x="30" y="56" width="160" height="56" rx="6"/>
+  <text class="t" x="110" y="81.1" text-anchor="middle">Geometry</text>
+  <text class="s" x="110" y="96.7" text-anchor="middle">vertex shade, clip, cull</text>
+  <rect class="fixed" x="215" y="56" width="120" height="56" rx="6"/>
+  <text class="t" x="275" y="88.6" text-anchor="middle">Rasterize</text>
+  <rect class="compute" x="360" y="56" width="130" height="56" rx="6"/>
+  <text class="t" x="425" y="80.1" text-anchor="middle">Fragment</text>
+  <text class="t" x="425" y="97.1" text-anchor="middle">shade</text>
+  <rect class="fixed" x="515" y="56" width="130" height="56" rx="6"/>
+  <text class="t" x="580" y="81.1" text-anchor="middle">ROP</text>
+  <text class="s" x="580" y="96.7" text-anchor="middle">depth test, blend</text>
+  <rect class="memory" x="700" y="56" width="240" height="56" rx="6"/>
+  <text class="t" x="820" y="81.1" text-anchor="middle">Framebuffer in DRAM</text>
+  <text class="s" x="820" y="96.7" text-anchor="middle">color + depth, whole screen</text>
+  <polyline class="wire" points="190,84 214,84" marker-end="url(#arr)"/>
+  <polyline class="wire" points="335,84 359,84" marker-end="url(#arr)"/>
+  <polyline class="wire" points="490,84 514,84" marker-end="url(#arr)"/>
+  <polyline class="wire" points="645,74 699,74" marker-end="url(#arr)"/>
+  <polyline class="wire" points="700,94 646,94" marker-end="url(#arr)"/>
+  <rect class="alert" x="470" y="126" width="470" height="26" rx="6"/>
+  <text class="s" x="705" y="143.2" text-anchor="middle">every fragment: read + write depth, write color (read it too when blending)</text>
+  <text class="h" x="20" y="196">Tile-based rendering (TBR): sort triangles by screen tile, then finish each tile on chip</text>
+  <rect class="die" x="10" y="208" width="660" height="80" rx="6"/>
+  <text class="s" x="22" y="224">Pass 1: binning (once per render pass)</text>
+  <rect class="compute" x="30" y="232" width="160" height="48" rx="6"/>
+  <text class="t" x="110" y="253.1" text-anchor="middle">Geometry</text>
+  <text class="s" x="110" y="268.7" text-anchor="middle">positions, clip, cull</text>
+  <rect class="fixed" x="215" y="232" width="130" height="48" rx="6"/>
+  <text class="t" x="280" y="253.1" text-anchor="middle">Binning</text>
+  <text class="s" x="280" y="268.7" text-anchor="middle">which tiles?</text>
+  <polyline class="wire" points="190,256 214,256" marker-end="url(#arr)"/>
+  <rect class="memory" x="700" y="228" width="240" height="56" rx="6"/>
+  <text class="t" x="820" y="253.1" text-anchor="middle">Parameter buffer in DRAM</text>
+  <text class="s" x="820" y="268.7" text-anchor="middle">per-tile triangle lists + vertex data</text>
+  <polyline class="wire" points="345,256 699,256" marker-end="url(#arr)"/>
+  <rect class="die" x="10" y="316" width="660" height="84" rx="6"/>
+  <text class="s" x="112" y="332">Pass 2: for each tile, using its list</text>
+  <polyline class="wire" points="820,284 820,302 95,302 95,341" marker-end="url(#arr)"/>
+  <text class="s" x="828" y="298">read per tile</text>
+  <rect class="fixed" x="30" y="342" width="130" height="48" rx="6"/>
+  <text class="t" x="95" y="370.6" text-anchor="middle">Rasterize</text>
+  <rect class="compute" x="185" y="342" width="130" height="48" rx="6"/>
+  <text class="t" x="250" y="362.1" text-anchor="middle">Fragment</text>
+  <text class="t" x="250" y="379.1" text-anchor="middle">shade</text>
+  <rect class="memory" x="340" y="342" width="150" height="48" rx="6"/>
+  <text class="t" x="415" y="363.1" text-anchor="middle">Tile memory</text>
+  <text class="s" x="415" y="378.7" text-anchor="middle">color + depth, on chip</text>
+  <rect class="fixed" x="515" y="342" width="130" height="48" rx="6"/>
+  <text class="t" x="580" y="363.1" text-anchor="middle">Store / resolve</text>
+  <text class="s" x="580" y="378.7" text-anchor="middle">once per tile</text>
+  <rect class="memory" x="700" y="342" width="240" height="48" rx="6"/>
+  <text class="t" x="820" y="363.1" text-anchor="middle">Framebuffer in DRAM</text>
+  <text class="s" x="820" y="378.7" text-anchor="middle">final colors only</text>
+  <polyline class="wire" points="160,366 184,366" marker-end="url(#arr)"/>
+  <polyline class="wire" points="315,366 339,366" marker-end="url(#arr)"/>
+  <polyline class="wire" points="490,366 514,366" marker-end="url(#arr)"/>
+  <polyline class="wire" points="645,366 699,366" marker-end="url(#arr)"/>
+  <text class="s" x="20" y="428">Depth tests and blending read and write the tile memory, not DRAM. Depth and MSAA samples usually</text>
+  <text class="s" x="20" y="444">never leave the chip; each pixel's final color is written to DRAM once.</text>
+  <rect class="compute" x="150" y="466" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="479">Shader work</text>
+  <rect class="fixed" x="279" y="466" width="16" height="16" rx="3"/>
+  <text class="t" x="303" y="479">Fixed function</text>
+  <rect class="memory" x="429" y="466" width="16" height="16" rx="3"/>
+  <text class="t" x="453" y="479">Memory</text>
+  <rect class="alert" x="523" y="466" width="16" height="16" rx="3"/>
+  <text class="t" x="547" y="479">Heavy DRAM traffic</text>
+</svg>

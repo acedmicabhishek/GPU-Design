@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="Classic five-stage pipeline: ideal overlap, and a load-use hazard resolved with a one-cycle stall and forwarding">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="599" rx="12"/>
+  <text class="title" x="450" y="30" text-anchor="middle">The classic 5-stage pipeline: IF, ID, EX, MEM, WB</text>
+  <text class="h" x="30" y="62">A. Ideal: independent instructions overlap</text>
+  <text class="s" x="296" y="86" text-anchor="middle">cycle 1</text>
+  <text class="s" x="364" y="86" text-anchor="middle">cycle 2</text>
+  <text class="s" x="432" y="86" text-anchor="middle">cycle 3</text>
+  <text class="s" x="500" y="86" text-anchor="middle">cycle 4</text>
+  <text class="s" x="568" y="86" text-anchor="middle">cycle 5</text>
+  <text class="s" x="636" y="86" text-anchor="middle">cycle 6</text>
+  <text class="s" x="704" y="86" text-anchor="middle">cycle 7</text>
+  <text class="s" x="772" y="86" text-anchor="middle">cycle 8</text>
+  <text class="s" x="840" y="86" text-anchor="middle">cycle 9</text>
+  <text class="m" x="40" y="114">ADD r1, r2, r3</text>
+  <rect class="compute" x="265" y="96" width="62" height="26" rx="4"/>
+  <text class="t" x="296" y="114" text-anchor="middle">IF</text>
+  <rect class="compute" x="333" y="96" width="62" height="26" rx="4"/>
+  <text class="t" x="364" y="114" text-anchor="middle">ID</text>
+  <rect class="compute" x="401" y="96" width="62" height="26" rx="4"/>
+  <text class="t" x="432" y="114" text-anchor="middle">EX</text>
+  <rect class="compute" x="469" y="96" width="62" height="26" rx="4"/>
+  <text class="t" x="500" y="114" text-anchor="middle">MEM</text>
+  <rect class="compute" x="537" y="96" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="114" text-anchor="middle">WB</text>
+  <text class="m" x="40" y="146">SUB r4, r5, r6</text>
+  <rect class="compute" x="333" y="128" width="62" height="26" rx="4"/>
+  <text class="t" x="364" y="146" text-anchor="middle">IF</text>
+  <rect class="compute" x="401" y="128" width="62" height="26" rx="4"/>
+  <text class="t" x="432" y="146" text-anchor="middle">ID</text>
+  <rect class="compute" x="469" y="128" width="62" height="26" rx="4"/>
+  <text class="t" x="500" y="146" text-anchor="middle">EX</text>
+  <rect class="compute" x="537" y="128" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="146" text-anchor="middle">MEM</text>
+  <rect class="compute" x="605" y="128" width="62" height="26" rx="4"/>
+  <text class="t" x="636" y="146" text-anchor="middle">WB</text>
+  <text class="m" x="40" y="178">LW r7, 0(r8)</text>
+  <rect class="compute" x="401" y="160" width="62" height="26" rx="4"/>
+  <text class="t" x="432" y="178" text-anchor="middle">IF</text>
+  <rect class="compute" x="469" y="160" width="62" height="26" rx="4"/>
+  <text class="t" x="500" y="178" text-anchor="middle">ID</text>
+  <rect class="compute" x="537" y="160" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="178" text-anchor="middle">EX</text>
+  <rect class="compute" x="605" y="160" width="62" height="26" rx="4"/>
+  <text class="t" x="636" y="178" text-anchor="middle">MEM</text>
+  <rect class="compute" x="673" y="160" width="62" height="26" rx="4"/>
+  <text class="t" x="704" y="178" text-anchor="middle">WB</text>
+  <text class="m" x="40" y="210">OR r9, r10, r11</text>
+  <rect class="compute" x="469" y="192" width="62" height="26" rx="4"/>
+  <text class="t" x="500" y="210" text-anchor="middle">IF</text>
+  <rect class="compute" x="537" y="192" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="210" text-anchor="middle">ID</text>
+  <rect class="compute" x="605" y="192" width="62" height="26" rx="4"/>
+  <text class="t" x="636" y="210" text-anchor="middle">EX</text>
+  <rect class="compute" x="673" y="192" width="62" height="26" rx="4"/>
+  <text class="t" x="704" y="210" text-anchor="middle">MEM</text>
+  <rect class="compute" x="741" y="192" width="62" height="26" rx="4"/>
+  <text class="t" x="772" y="210" text-anchor="middle">WB</text>
+  <text class="m" x="40" y="242">SW r12, 4(r13)</text>
+  <rect class="compute" x="537" y="224" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="242" text-anchor="middle">IF</text>
+  <rect class="compute" x="605" y="224" width="62" height="26" rx="4"/>
+  <text class="t" x="636" y="242" text-anchor="middle">ID</text>
+  <rect class="compute" x="673" y="224" width="62" height="26" rx="4"/>
+  <text class="t" x="704" y="242" text-anchor="middle">EX</text>
+  <rect class="compute" x="741" y="224" width="62" height="26" rx="4"/>
+  <text class="t" x="772" y="242" text-anchor="middle">MEM</text>
+  <rect class="compute" x="809" y="224" width="62" height="26" rx="4"/>
+  <text class="t" x="840" y="242" text-anchor="middle">WB</text>
+  <text class="s" x="30" y="278">Once the pipeline is full, one instruction finishes every cycle (cycles 5 to 9), although each one still takes 5 cycles.</text>
+  <text class="h" x="30" y="318">B. Load-use hazard: the ADD needs r1 before the load has it</text>
+  <text class="s" x="296" y="342" text-anchor="middle">cycle 1</text>
+  <text class="s" x="364" y="342" text-anchor="middle">cycle 2</text>
+  <text class="s" x="432" y="342" text-anchor="middle">cycle 3</text>
+  <text class="s" x="500" y="342" text-anchor="middle">cycle 4</text>
+  <text class="s" x="568" y="342" text-anchor="middle">cycle 5</text>
+  <text class="s" x="636" y="342" text-anchor="middle">cycle 6</text>
+  <text class="s" x="704" y="342" text-anchor="middle">cycle 7</text>
+  <text class="s" x="772" y="342" text-anchor="middle">cycle 8</text>
+  <text class="s" x="840" y="342" text-anchor="middle">cycle 9</text>
+  <text class="m" x="40" y="370">LW r1, 0(r2)</text>
+  <rect class="compute" x="265" y="352" width="62" height="26" rx="4"/>
+  <text class="t" x="296" y="370" text-anchor="middle">IF</text>
+  <rect class="compute" x="333" y="352" width="62" height="26" rx="4"/>
+  <text class="t" x="364" y="370" text-anchor="middle">ID</text>
+  <rect class="compute" x="401" y="352" width="62" height="26" rx="4"/>
+  <text class="t" x="432" y="370" text-anchor="middle">EX</text>
+  <rect class="compute" x="469" y="352" width="62" height="26" rx="4"/>
+  <text class="t" x="500" y="370" text-anchor="middle">MEM</text>
+  <rect class="compute" x="537" y="352" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="370" text-anchor="middle">WB</text>
+  <text class="m" x="40" y="426">ADD r3, r1, r4</text>
+  <rect class="compute" x="333" y="408" width="62" height="26" rx="4"/>
+  <text class="t" x="364" y="426" text-anchor="middle">IF</text>
+  <rect class="compute" x="401" y="408" width="62" height="26" rx="4"/>
+  <text class="t" x="432" y="426" text-anchor="middle">ID</text>
+  <rect class="alert" x="469" y="408" width="62" height="26" rx="4"/>
+  <text class="s" x="500" y="426" text-anchor="middle">stall</text>
+  <rect class="compute" x="537" y="408" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="426" text-anchor="middle">EX</text>
+  <rect class="compute" x="605" y="408" width="62" height="26" rx="4"/>
+  <text class="t" x="636" y="426" text-anchor="middle">MEM</text>
+  <rect class="compute" x="673" y="408" width="62" height="26" rx="4"/>
+  <text class="t" x="704" y="426" text-anchor="middle">WB</text>
+  <text class="m" x="40" y="482">SUB r5, r3, r6</text>
+  <rect class="compute" x="401" y="464" width="62" height="26" rx="4"/>
+  <text class="t" x="432" y="482" text-anchor="middle">IF</text>
+  <rect class="alert" x="469" y="464" width="62" height="26" rx="4"/>
+  <text class="s" x="500" y="482" text-anchor="middle">stall</text>
+  <rect class="compute" x="537" y="464" width="62" height="26" rx="4"/>
+  <text class="t" x="568" y="482" text-anchor="middle">ID</text>
+  <rect class="compute" x="605" y="464" width="62" height="26" rx="4"/>
+  <text class="t" x="636" y="482" text-anchor="middle">EX</text>
+  <rect class="compute" x="673" y="464" width="62" height="26" rx="4"/>
+  <text class="t" x="704" y="482" text-anchor="middle">MEM</text>
+  <rect class="compute" x="741" y="464" width="62" height="26" rx="4"/>
+  <text class="t" x="772" y="482" text-anchor="middle">WB</text>
+  <path class="wire" d="M500.0,378 C500.0,392 568.0,392 568.0,406" marker-end="url(#arrow)"/>
+  <path class="wire" d="M568.0,434 C568.0,448 636.0,448 636.0,462" marker-end="url(#arrow)"/>
+  <text class="s" x="494" y="398" text-anchor="end">forward r1</text>
+  <text class="s" x="562" y="454" text-anchor="end">forward r3</text>
+  <text class="s" x="30" y="528">The load's data exists only at the end of MEM (cycle 4), so the ADD waits one cycle (a bubble) and then receives r1</text>
+  <text class="s" x="30" y="544">through a forwarding path instead of the register file. The SUB gets r3 straight from the ADD's EX stage with no extra wait.</text>
+  <rect class="alert" x="30" y="564" width="16" height="16" rx="3"/>
+  <text class="t" x="54" y="577">stall: the instruction repeats its stage and a bubble flows down the pipeline</text>
+</svg>

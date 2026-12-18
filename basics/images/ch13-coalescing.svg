@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="Coalescing examples: how many 128-byte lines and 32-byte sectors a 32-lane load touches for unit stride, misaligned, stride 2, stride 32, random and broadcast patterns">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="499" rx="12"/>
+  <text class="title" x="470" y="28" text-anchor="middle">Coalescing: what one 32-lane load of 4-byte words actually moves</text>
+  <text class="h" x="20" y="54">Pattern</text>
+  <text class="h" x="270" y="54">Lines and sectors touched</text>
+  <text class="h" x="790" y="54">Cost</text>
+  <text class="h" x="20" y="86">Unit stride, aligned</text>
+  <text class="m" x="20" y="106">lane i reads a[i]</text>
+  <rect class="bg" x="270" y="72" width="48" height="34" rx="0"/>
+  <rect class="memory" x="271" y="73" width="46" height="32" rx="0"/>
+  <rect class="bg" x="318" y="72" width="48" height="34" rx="0"/>
+  <rect class="memory" x="319" y="73" width="46" height="32" rx="0"/>
+  <rect class="bg" x="366" y="72" width="48" height="34" rx="0"/>
+  <rect class="memory" x="367" y="73" width="46" height="32" rx="0"/>
+  <rect class="bg" x="414" y="72" width="48" height="34" rx="0"/>
+  <rect class="memory" x="415" y="73" width="46" height="32" rx="0"/>
+  <path class="wire" d="M318,72 L318,106"/>
+  <path class="wire" d="M366,72 L366,106"/>
+  <path class="wire" d="M414,72 L414,106"/>
+  <rect class="wire" x="270" y="72" width="192" height="34"/>
+  <text class="s" x="366" y="120" text-anchor="middle">line 0</text>
+  <text class="t" x="790" y="84">1 line, 4 sectors</text>
+  <text class="s" x="790" y="100">128 B moved</text>
+  <text class="s" x="790" y="116">100% useful</text>
+  <text class="h" x="20" y="152">Unit stride, off by 4 B</text>
+  <text class="m" x="20" y="172">lane i reads a[i+1]</text>
+  <rect class="bg" x="270" y="138" width="48" height="34" rx="0"/>
+  <rect class="memory" x="277" y="139" width="40" height="32" rx="0"/>
+  <rect class="bg" x="318" y="138" width="48" height="34" rx="0"/>
+  <rect class="memory" x="319" y="139" width="46" height="32" rx="0"/>
+  <rect class="bg" x="366" y="138" width="48" height="34" rx="0"/>
+  <rect class="memory" x="367" y="139" width="46" height="32" rx="0"/>
+  <rect class="bg" x="414" y="138" width="48" height="34" rx="0"/>
+  <rect class="memory" x="415" y="139" width="46" height="32" rx="0"/>
+  <path class="wire" d="M318,138 L318,172"/>
+  <path class="wire" d="M366,138 L366,172"/>
+  <path class="wire" d="M414,138 L414,172"/>
+  <rect class="wire" x="270" y="138" width="192" height="34"/>
+  <text class="s" x="366" y="186" text-anchor="middle">line 0</text>
+  <rect class="bg" x="476" y="138" width="48" height="34" rx="0"/>
+  <rect class="memory" x="477" y="139" width="4" height="32" rx="0"/>
+  <rect class="io" x="524" y="138" width="48" height="34" rx="0"/>
+  <rect class="io" x="572" y="138" width="48" height="34" rx="0"/>
+  <rect class="io" x="620" y="138" width="48" height="34" rx="0"/>
+  <path class="wire" d="M524,138 L524,172"/>
+  <path class="wire" d="M572,138 L572,172"/>
+  <path class="wire" d="M620,138 L620,172"/>
+  <rect class="wire" x="476" y="138" width="192" height="34"/>
+  <text class="s" x="572" y="186" text-anchor="middle">line 1</text>
+  <text class="t" x="790" y="150">2 lines, 5 sectors</text>
+  <text class="s" x="790" y="166">160 B moved</text>
+  <text class="s" x="790" y="182">80% useful</text>
+  <text class="h" x="20" y="218">Stride 2</text>
+  <text class="m" x="20" y="238">lane i reads a[2i]</text>
+  <rect class="bg" x="270" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="271" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="283" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="295" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="307" y="205" width="4" height="32" rx="0"/>
+  <rect class="bg" x="318" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="319" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="331" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="343" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="355" y="205" width="4" height="32" rx="0"/>
+  <rect class="bg" x="366" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="367" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="379" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="391" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="403" y="205" width="4" height="32" rx="0"/>
+  <rect class="bg" x="414" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="415" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="427" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="439" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="451" y="205" width="4" height="32" rx="0"/>
+  <path class="wire" d="M318,204 L318,238"/>
+  <path class="wire" d="M366,204 L366,238"/>
+  <path class="wire" d="M414,204 L414,238"/>
+  <rect class="wire" x="270" y="204" width="192" height="34"/>
+  <text class="s" x="366" y="252" text-anchor="middle">line 0</text>
+  <rect class="bg" x="476" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="477" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="489" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="501" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="513" y="205" width="4" height="32" rx="0"/>
+  <rect class="bg" x="524" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="525" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="537" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="549" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="561" y="205" width="4" height="32" rx="0"/>
+  <rect class="bg" x="572" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="573" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="585" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="597" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="609" y="205" width="4" height="32" rx="0"/>
+  <rect class="bg" x="620" y="204" width="48" height="34" rx="0"/>
+  <rect class="memory" x="621" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="633" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="645" y="205" width="4" height="32" rx="0"/>
+  <rect class="memory" x="657" y="205" width="4" height="32" rx="0"/>
+  <path class="wire" d="M524,204 L524,238"/>
+  <path class="wire" d="M572,204 L572,238"/>
+  <path class="wire" d="M620,204 L620,238"/>
+  <rect class="wire" x="476" y="204" width="192" height="34"/>
+  <text class="s" x="572" y="252" text-anchor="middle">line 1</text>
+  <text class="t" x="790" y="216">2 lines, 8 sectors</text>
+  <text class="s" x="790" y="232">256 B moved</text>
+  <text class="s" x="790" y="248">50% useful</text>
+  <text class="h" x="20" y="284">Stride 32 (128 B)</text>
+  <text class="m" x="20" y="304">lane i reads a[32i]</text>
+  <rect class="bg" x="270" y="270" width="48" height="34" rx="0"/>
+  <rect class="memory" x="271" y="271" width="4" height="32" rx="0"/>
+  <rect class="io" x="318" y="270" width="48" height="34" rx="0"/>
+  <rect class="io" x="366" y="270" width="48" height="34" rx="0"/>
+  <rect class="io" x="414" y="270" width="48" height="34" rx="0"/>
+  <path class="wire" d="M318,270 L318,304"/>
+  <path class="wire" d="M366,270 L366,304"/>
+  <path class="wire" d="M414,270 L414,304"/>
+  <rect class="wire" x="270" y="270" width="192" height="34"/>
+  <text class="s" x="366" y="318" text-anchor="middle">line 0</text>
+  <rect class="bg" x="476" y="270" width="48" height="34" rx="0"/>
+  <rect class="memory" x="477" y="271" width="4" height="32" rx="0"/>
+  <rect class="io" x="524" y="270" width="48" height="34" rx="0"/>
+  <rect class="io" x="572" y="270" width="48" height="34" rx="0"/>
+  <rect class="io" x="620" y="270" width="48" height="34" rx="0"/>
+  <path class="wire" d="M524,270 L524,304"/>
+  <path class="wire" d="M572,270 L572,304"/>
+  <path class="wire" d="M620,270 L620,304"/>
+  <rect class="wire" x="476" y="270" width="192" height="34"/>
+  <text class="s" x="572" y="318" text-anchor="middle">line 1</text>
+  <text class="t" x="682" y="292">+ 30 more</text>
+  <text class="t" x="790" y="282">32 lines, 32 sectors</text>
+  <text class="s" x="790" y="298">1,024 B moved</text>
+  <text class="s" x="790" y="314">12.5% useful</text>
+  <text class="h" x="20" y="350">Random</text>
+  <text class="m" x="20" y="370">lane i reads a[idx[i]]</text>
+  <rect class="io" x="270" y="336" width="48" height="34" rx="0"/>
+  <rect class="io" x="318" y="336" width="48" height="34" rx="0"/>
+  <rect class="bg" x="366" y="336" width="48" height="34" rx="0"/>
+  <rect class="memory" x="397" y="337" width="4" height="32" rx="0"/>
+  <rect class="io" x="414" y="336" width="48" height="34" rx="0"/>
+  <path class="wire" d="M318,336 L318,370"/>
+  <path class="wire" d="M366,336 L366,370"/>
+  <path class="wire" d="M414,336 L414,370"/>
+  <rect class="wire" x="270" y="336" width="192" height="34"/>
+  <text class="s" x="366" y="384" text-anchor="middle">line 17</text>
+  <rect class="bg" x="476" y="336" width="48" height="34" rx="0"/>
+  <rect class="memory" x="495" y="337" width="4" height="32" rx="0"/>
+  <rect class="io" x="524" y="336" width="48" height="34" rx="0"/>
+  <rect class="io" x="572" y="336" width="48" height="34" rx="0"/>
+  <rect class="io" x="620" y="336" width="48" height="34" rx="0"/>
+  <path class="wire" d="M524,336 L524,370"/>
+  <path class="wire" d="M572,336 L572,370"/>
+  <path class="wire" d="M620,336 L620,370"/>
+  <rect class="wire" x="476" y="336" width="192" height="34"/>
+  <text class="s" x="572" y="384" text-anchor="middle">line 203</text>
+  <text class="t" x="682" y="358">+ ~30 more</text>
+  <text class="t" x="790" y="348">up to 32 lines</text>
+  <text class="s" x="790" y="364">32 sectors, up to 1,024 B</text>
+  <text class="s" x="790" y="380">about 12.5% useful</text>
+  <text class="h" x="20" y="416">Broadcast</text>
+  <text class="m" x="20" y="436">every lane reads a[0]</text>
+  <rect class="bg" x="270" y="402" width="48" height="34" rx="0"/>
+  <rect class="memory" x="271" y="403" width="4" height="32" rx="0"/>
+  <rect class="io" x="318" y="402" width="48" height="34" rx="0"/>
+  <rect class="io" x="366" y="402" width="48" height="34" rx="0"/>
+  <rect class="io" x="414" y="402" width="48" height="34" rx="0"/>
+  <path class="wire" d="M318,402 L318,436"/>
+  <path class="wire" d="M366,402 L366,436"/>
+  <path class="wire" d="M414,402 L414,436"/>
+  <rect class="wire" x="270" y="402" width="192" height="34"/>
+  <text class="s" x="366" y="450" text-anchor="middle">line 0</text>
+  <text class="t" x="790" y="414">1 line, 1 sector</text>
+  <text class="s" x="790" y="430">32 B moved</text>
+  <text class="s" x="790" y="446">4 B serves 32 lanes</text>
+  <rect class="memory" x="20" y="463" width="14" height="14" rx="2"/>
+  <text class="s" x="40" y="474">bytes the lanes asked for</text>
+  <rect class="bg" x="230" y="463" width="14" height="14" rx="2"/>
+  <text class="s" x="250" y="474">fetched but unused</text>
+  <rect class="io" x="410" y="463" width="14" height="14" rx="2"/>
+  <text class="s" x="430" y="474">sector not fetched</text>
+  <text class="s" x="580" y="474">Each box is a 128 B line; dividers mark its four 32 B sectors.</text>
+</svg>

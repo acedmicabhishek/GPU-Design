@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="Scratchpad memory versus cache: direct indexing with explicit copies versus tag lookup with automatic fills">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="429" rx="12"/>
+  <text class="title" x="450" y="30" text-anchor="middle">Two ways to keep data close to the lanes</text>
+  <path class="die" d="M450,48 L450,410"/>
+  <text class="h" x="230" y="62" text-anchor="middle">Scratchpad (shared memory)</text>
+  <rect class="compute" x="70" y="78" width="320" height="30" rx="6"/>
+  <text class="t" x="230" y="98" text-anchor="middle">Lanes of a warp</text>
+  <path class="wire" d="M170,108 L170,148" marker-end="url(#arrow)"/>
+  <text class="s" x="162" y="132" text-anchor="end">offset</text>
+  <path class="wire" d="M290,148 L290,110" marker-end="url(#arrow)"/>
+  <text class="s" x="298" y="132">data</text>
+  <rect class="memory" x="90" y="150" width="280" height="60" rx="6"/>
+  <text class="h" x="230" y="175" text-anchor="middle">Scratchpad SRAM</text>
+  <text class="s" x="230" y="195" text-anchor="middle">no tags: the offset is the index</text>
+  <rect class="io" x="90" y="290" width="280" height="32" rx="6"/>
+  <text class="t" x="230" y="311" text-anchor="middle">Global memory</text>
+  <path class="wire" d="M230,212 L230,288" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="240" y="246">explicit copies,</text>
+  <text class="s" x="240" y="262">written in the kernel</text>
+  <text class="s" x="70" y="352">+ no tag storage, no tag compare</text>
+  <text class="s" x="70" y="368">+ fixed latency (unless banks conflict)</text>
+  <text class="s" x="70" y="384">- the program must copy data in and out</text>
+  <text class="s" x="70" y="400">- contents last only as long as the workgroup</text>
+  <text class="h" x="675" y="62" text-anchor="middle">Cache (L1)</text>
+  <rect class="compute" x="510" y="78" width="330" height="30" rx="6"/>
+  <text class="t" x="675" y="98" text-anchor="middle">Lanes of a warp</text>
+  <path class="wire" d="M575,108 L575,148" marker-end="url(#arrow)"/>
+  <text class="s" x="567" y="132" text-anchor="end">address</text>
+  <path class="wire" d="M790,148 L790,110" marker-end="url(#arrow)"/>
+  <text class="s" x="782" y="132" text-anchor="end">data</text>
+  <rect class="memory" x="510" y="150" width="130" height="60" rx="6"/>
+  <text class="h" x="575" y="175" text-anchor="middle">Tags</text>
+  <text class="s" x="575" y="195" text-anchor="middle">+ valid bits</text>
+  <rect class="memory" x="680" y="150" width="160" height="60" rx="6"/>
+  <text class="h" x="760" y="175" text-anchor="middle">Data lines</text>
+  <text class="s" x="760" y="195" text-anchor="middle">copies of memory</text>
+  <path class="wire" d="M575,210 L575,230" marker-end="url(#arrow)"/>
+  <rect class="control" x="520" y="232" width="110" height="30" rx="6"/>
+  <text class="t" x="575" y="252" text-anchor="middle">compare</text>
+  <path class="wire" d="M630,247 H730 V212" marker-end="url(#arrow)"/>
+  <text class="s" x="642" y="241">hit</text>
+  <path class="wire" d="M575,262 L575,288" marker-end="url(#arrow)"/>
+  <text class="s" x="583" y="280">miss</text>
+  <rect class="io" x="510" y="290" width="330" height="32" rx="6"/>
+  <text class="t" x="675" y="311" text-anchor="middle">L2 / DRAM (next level)</text>
+  <path class="wire" d="M800,288 L800,212" marker-end="url(#arrow)"/>
+  <text class="s" x="808" y="255">fill</text>
+  <text class="s" x="510" y="352">+ automatic: works for any access pattern</text>
+  <text class="s" x="510" y="368">+ keeps whatever gets reused, no code changes</text>
+  <text class="s" x="510" y="384">- tags, compare and fill logic cost area and energy</text>
+  <text class="s" x="510" y="400">- latency depends on hit or miss</text>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 462" width="940" height="462" role="img" aria-label="GPU cache organization: per-unit L1 caches, a crossbar, L2 slices each paired with a memory channel, and a sectored cache line">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="461" rx="12"/>
+  <text class="title" x="470" y="30" text-anchor="middle">L1 per compute unit, L2 sliced by address, lines split into sectors</text>
+  <rect class="die" x="20" y="48" width="590" height="330" rx="8"/>
+  <rect class="io" x="40" y="62" width="120" height="76" rx="6"/>
+  <text class="t" x="100" y="82" text-anchor="middle">Compute unit 0</text>
+  <rect class="memory" x="52" y="94" width="96" height="32" rx="4"/>
+  <text class="t" x="100" y="115" text-anchor="middle">L1</text>
+  <path class="wire" d="M100,138 L100,164" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="185" y="62" width="120" height="76" rx="6"/>
+  <text class="t" x="245" y="82" text-anchor="middle">Compute unit 1</text>
+  <rect class="memory" x="197" y="94" width="96" height="32" rx="4"/>
+  <text class="t" x="245" y="115" text-anchor="middle">L1</text>
+  <path class="wire" d="M245,138 L245,164" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="h" x="390" y="100" text-anchor="middle">...</text>
+  <rect class="io" x="475" y="62" width="120" height="76" rx="6"/>
+  <text class="t" x="535" y="82" text-anchor="middle">Compute unit N-1</text>
+  <rect class="memory" x="487" y="94" width="96" height="32" rx="4"/>
+  <text class="t" x="535" y="115" text-anchor="middle">L1</text>
+  <path class="wire" d="M535,138 L535,164" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="40" y="166" width="555" height="32" rx="6"/>
+  <text class="t" x="317" y="187" text-anchor="middle">Crossbar: routes each request to the slice that owns its address</text>
+  <path class="wire" d="M100,198 L100,224" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="40" y="226" width="120" height="34" rx="5"/>
+  <text class="t" x="100" y="248" text-anchor="middle">L2 slice 0</text>
+  <path class="wire" d="M100,260 L100,282" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="control" x="40" y="284" width="120" height="34" rx="5"/>
+  <text class="t" x="100" y="306" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M100,318 L100,394" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="40" y="396" width="120" height="42" rx="5"/>
+  <text class="t" x="100" y="414" text-anchor="middle">DRAM</text>
+  <text class="s" x="100" y="430" text-anchor="middle">channel 0</text>
+  <path class="wire" d="M245,198 L245,224" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="185" y="226" width="120" height="34" rx="5"/>
+  <text class="t" x="245" y="248" text-anchor="middle">L2 slice 1</text>
+  <path class="wire" d="M245,260 L245,282" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="control" x="185" y="284" width="120" height="34" rx="5"/>
+  <text class="t" x="245" y="306" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M245,318 L245,394" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="185" y="396" width="120" height="42" rx="5"/>
+  <text class="t" x="245" y="414" text-anchor="middle">DRAM</text>
+  <text class="s" x="245" y="430" text-anchor="middle">channel 1</text>
+  <text class="h" x="390" y="270" text-anchor="middle">...</text>
+  <path class="wire" d="M535,198 L535,224" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="475" y="226" width="120" height="34" rx="5"/>
+  <text class="t" x="535" y="248" text-anchor="middle">L2 slice M-1</text>
+  <path class="wire" d="M535,260 L535,282" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="control" x="475" y="284" width="120" height="34" rx="5"/>
+  <text class="t" x="535" y="306" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M535,318 L535,394" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="475" y="396" width="120" height="42" rx="5"/>
+  <text class="t" x="535" y="414" text-anchor="middle">DRAM</text>
+  <text class="s" x="535" y="430" text-anchor="middle">channel M-1</text>
+  <text class="h" x="628" y="70">One 128 B line, four 32 B sectors</text>
+  <rect class="io" x="628" y="86" width="50" height="34" rx="0"/>
+  <text class="m" x="653" y="108" text-anchor="middle">tag</text>
+  <rect class="bg" x="678" y="86" width="60" height="34" rx="0"/>
+  <text class="s" x="708" y="102" text-anchor="middle">sector 0</text>
+  <text class="s" x="708" y="116" text-anchor="middle">empty</text>
+  <rect class="memory" x="738" y="86" width="60" height="34" rx="0"/>
+  <text class="s" x="768" y="102" text-anchor="middle">sector 1</text>
+  <text class="s" x="768" y="116" text-anchor="middle">valid</text>
+  <rect class="memory" x="798" y="86" width="60" height="34" rx="0"/>
+  <text class="s" x="828" y="102" text-anchor="middle">sector 2</text>
+  <text class="s" x="828" y="116" text-anchor="middle">valid</text>
+  <rect class="bg" x="858" y="86" width="60" height="34" rx="0"/>
+  <text class="s" x="888" y="102" text-anchor="middle">sector 3</text>
+  <text class="s" x="888" y="116" text-anchor="middle">empty</text>
+  <text class="t" x="628" y="152">One tag covers 128 B, which keeps</text>
+  <text class="t" x="628" y="171">tag storage small.</text>
+  <text class="t" x="628" y="209">A miss fetches only the 32 B</text>
+  <text class="t" x="628" y="228">sectors the warp needs, which</text>
+  <text class="t" x="628" y="247">saves DRAM bandwidth when</text>
+  <text class="t" x="628" y="266">accesses are scattered.</text>
+  <text class="t" x="628" y="304">Each sector has its own valid bit</text>
+  <text class="t" x="628" y="323">(and, in a write-back L2, dirty</text>
+  <text class="t" x="628" y="342">or byte-written bits).</text>
+  <text class="t" x="628" y="380">Each address has exactly one home</text>
+  <text class="t" x="628" y="399">slice, so slices never hold copies</text>
+  <text class="t" x="628" y="418">of each other's data: the L2 needs</text>
+  <text class="t" x="628" y="437">no coherence protocol inside itself.</text>
+</svg>

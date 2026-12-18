@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" role="img" aria-label="A bounding volume hierarchy: a scene with nested boxes and the matching tree, with one ray's traversal">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="439" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="240" y="30" text-anchor="middle">Scene (2D for clarity) and one ray</text>
+  <text class="h" x="715" y="30" text-anchor="middle">The BVH tree and what the ray visits</text>
+  <rect class="die" x="45" y="50" width="410" height="320" rx="2"/>
+  <text class="s" x="52" y="66">Root</text>
+  <rect class="die" x="55" y="75" width="200" height="260" rx="2"/>
+  <text class="h" x="60" y="330">L</text>
+  <rect class="die" x="285" y="62" width="160" height="296" rx="2"/>
+  <rect class="wire" x="60" y="80" width="90" height="90" rx="2"/>
+  <text class="h" x="66" y="96">A</text>
+  <rect class="wire" x="170" y="200" width="80" height="130" rx="2"/>
+  <text class="h" x="176" y="216">B</text>
+  <rect class="wire" x="290" y="70" width="80" height="80" rx="2"/>
+  <text class="h" x="296" y="86">C</text>
+  <rect class="wire" x="330" y="200" width="110" height="150" rx="2"/>
+  <text class="h" x="336" y="344">D</text>
+  <text class="h" x="290" y="352">R</text>
+  <polygon class="compute" points="75,104 140,110 82,165"/>
+  <polygon class="compute" points="140,122 145,165 100,165"/>
+  <polygon class="fixed" points="176,226 246,236 190,300"/>
+  <polygon class="compute" points="215,295 246,325 180,325"/>
+  <polygon class="compute" points="300,92 365,96 305,145"/>
+  <polygon class="compute" points="365,108 365,145 320,145"/>
+  <polygon class="compute" points="350,222 430,226 385,265"/>
+  <polygon class="compute" points="345,295 435,285 420,345"/>
+  <polyline class="wire" points="25,250 176.653,234.835" marker-end="url(#arr)"/>
+  <polyline class="wired" points="177.653,234.735 470,205.5"/>
+  <circle class="dot" cx="25" cy="250" r="4"/>
+  <circle class="dot" cx="177.7" cy="234.7" r="5"/>
+  <text class="s" x="20" y="270">ray origin</text>
+  <text class="s" x="160" y="264" text-anchor="end">closest hit</text>
+  <text class="s" x="240" y="396" text-anchor="middle">boxes: dashed = inner nodes (Root, L, R); solid = leaf boxes A to D</text>
+  <text class="s" x="240" y="412" text-anchor="middle">after the hit, the ray is only tested up to the hit distance (dashed part)</text>
+  <polyline class="wire" points="715,75 610,135"/>
+  <polyline class="wire" points="715,75 820,135"/>
+  <polyline class="wire" points="610,165 555,215"/>
+  <polyline class="wire" points="610,165 660,215"/>
+  <polyline class="wire" points="820,165 770,215"/>
+  <polyline class="wire" points="820,165 875,215"/>
+  <polyline class="wire" points="555,245 533,293"/>
+  <polyline class="wire" points="555,245 577,293"/>
+  <polyline class="wire" points="660,245 638,293"/>
+  <polyline class="wire" points="660,245 682,293"/>
+  <polyline class="wire" points="770,245 748,293"/>
+  <polyline class="wire" points="770,245 792,293"/>
+  <polyline class="wire" points="875,245 853,293"/>
+  <polyline class="wire" points="875,245 897,293"/>
+  <rect class="compute" x="680" y="45" width="70" height="30" rx="4"/>
+  <text class="t" x="715" y="64.6" text-anchor="middle">Root</text>
+  <rect class="compute" x="575" y="135" width="70" height="30" rx="4"/>
+  <text class="t" x="610" y="154.6" text-anchor="middle">L</text>
+  <rect class="io" x="785" y="135" width="70" height="30" rx="4"/>
+  <text class="t" x="820" y="154.6" text-anchor="middle">R</text>
+  <rect class="alert" x="520" y="215" width="70" height="30" rx="4"/>
+  <text class="t" x="555" y="234.6" text-anchor="middle">A</text>
+  <rect class="compute" x="625" y="215" width="70" height="30" rx="4"/>
+  <text class="t" x="660" y="234.6" text-anchor="middle">B</text>
+  <rect class="bg" x="735" y="215" width="70" height="30" rx="4"/>
+  <text class="t" x="770" y="234.6" text-anchor="middle">C</text>
+  <rect class="bg" x="840" y="215" width="70" height="30" rx="4"/>
+  <text class="t" x="875" y="234.6" text-anchor="middle">D</text>
+  <rect class="bg" x="514" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="533" y="310.2" text-anchor="middle">t1</text>
+  <rect class="bg" x="558" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="577" y="310.2" text-anchor="middle">t2</text>
+  <rect class="fixed" x="619" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="638" y="310.2" text-anchor="middle">t3</text>
+  <rect class="alert" x="663" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="682" y="310.2" text-anchor="middle">t4</text>
+  <rect class="bg" x="729" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="748" y="310.2" text-anchor="middle">t5</text>
+  <rect class="bg" x="773" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="792" y="310.2" text-anchor="middle">t6</text>
+  <rect class="bg" x="834" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="853" y="310.2" text-anchor="middle">t7</text>
+  <rect class="bg" x="878" y="293" width="38" height="26" rx="3"/>
+  <text class="s" x="897" y="310.2" text-anchor="middle">t8</text>
+  <text class="s" x="930" y="60" text-anchor="end">R: entered beyond the hit,</text>
+  <text class="s" x="930" y="74" text-anchor="end">so it is skipped</text>
+  <rect class="compute" x="500" y="346" width="16" height="16" rx="3"/>
+  <text class="t" x="524" y="359">box hit: visit children</text>
+  <rect class="alert" x="720" y="346" width="16" height="16" rx="3"/>
+  <text class="t" x="744" y="359">test missed</text>
+  <rect class="io" x="500" y="370" width="16" height="16" rx="3"/>
+  <text class="t" x="524" y="383">skipped by distance</text>
+  <rect class="fixed" x="720" y="370" width="16" height="16" rx="3"/>
+  <text class="t" x="744" y="383">closest hit</text>
+  <rect class="bg" x="500" y="394" width="16" height="16" rx="3"/>
+  <text class="t" x="524" y="407">never tested</text>
+  <text class="t" x="715" y="428" text-anchor="middle">5 box tests + 2 triangle tests, instead of 8 triangle tests</text>
+</svg>

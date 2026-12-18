@@ -117,7 +117,6 @@
   <text class="m" x="720" y="272" text-anchor="middle">-4 (kept)</text>
   <rect class="compute" x="764" y="252" width="72" height="30" rx="4"/>
   <text class="m" x="800" y="272" text-anchor="middle">25</text>
-  <text class="s" x="30" y="128"></text>
   <text class="t" x="30" y="318">mask = 0xA5 = 1010 0101 in binary (lane 7 … lane 0): lanes 0, 2, 5, 7 are active.</text>
   <text class="s" x="30" y="338">A masked-off lane's result is thrown away: no register write, no memory access, no fault. Its lane slot is simply idle this cycle.</text>
   <rect class="compute" x="640" y="306" width="14" height="14" rx="3"/>

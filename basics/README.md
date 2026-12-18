@@ -4,6 +4,8 @@ This chapter explains how GPUs work, from first principles up to a full chip, an
 
 It is vendor-neutral. When vendors use different names for the same idea, the chapters use one generic term and list the vendor names next to it. For example, a group of threads that run in lockstep is a *warp* (NVIDIA), a *wavefront* (AMD), a *subgroup* (Vulkan/OpenCL) or a *SIMD-group* (Metal).
 
+Part VII builds **Ember**, a small compute GPU for an FPGA board (4 cores, 8 threads per warp, its own 32-bit instruction set). Chapters 1–25 each end with design notes for Ember, and [Chapter 27](27-specifying-our-gpu.md) is its full specification. The working assembler, simulator, runtime and compiler are in [code/ember-sw/](code/ember-sw/).
+
 ---
 
 ## Chapter Index

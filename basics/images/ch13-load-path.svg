@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="The path of a load from issue through address generation, coalescing, L1, miss handling, L2 and DRAM back to register writeback">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="469" rx="12"/>
+  <text class="title" x="470" y="28" text-anchor="middle">The path of a load instruction</text>
+  <rect class="memory" x="480" y="46" width="270" height="42" rx="6"/>
+  <text class="t" x="615" y="64" text-anchor="middle">Shared memory</text>
+  <text class="s" x="615" y="80" text-anchor="middle">bank conflict check, 1 or more passes</text>
+  <rect class="control" x="20" y="118" width="130" height="52" rx="6"/>
+  <text class="t" x="85" y="140" text-anchor="middle">Issue</text>
+  <text class="s" x="85" y="158" text-anchor="middle">warp scheduler</text>
+  <rect class="memory" x="170" y="118" width="130" height="52" rx="6"/>
+  <text class="t" x="235" y="140" text-anchor="middle">Register read</text>
+  <text class="s" x="235" y="158" text-anchor="middle">base address, data</text>
+  <rect class="compute" x="320" y="118" width="130" height="52" rx="6"/>
+  <text class="t" x="385" y="140" text-anchor="middle">Address gen</text>
+  <text class="s" x="385" y="158" text-anchor="middle">one adder per lane</text>
+  <rect class="control" x="470" y="118" width="130" height="52" rx="6"/>
+  <text class="t" x="535" y="140" text-anchor="middle">Coalescer</text>
+  <text class="s" x="535" y="158" text-anchor="middle">group lanes by line</text>
+  <rect class="memory" x="620" y="118" width="130" height="52" rx="6"/>
+  <text class="t" x="685" y="140" text-anchor="middle">L1 cache</text>
+  <text class="s" x="685" y="158" text-anchor="middle">tag check, data</text>
+  <rect class="memory" x="770" y="118" width="130" height="52" rx="6"/>
+  <text class="t" x="835" y="140" text-anchor="middle">Writeback</text>
+  <text class="s" x="835" y="158" text-anchor="middle">registers, scoreboard</text>
+  <path class="wire" d="M150,144 L168,144" marker-end="url(#arrow)"/>
+  <path class="wire" d="M300,144 L318,144" marker-end="url(#arrow)"/>
+  <path class="wire" d="M450,144 L468,144" marker-end="url(#arrow)"/>
+  <path class="wire" d="M600,144 L618,144" marker-end="url(#arrow)"/>
+  <path class="wire" d="M750,144 L768,144" marker-end="url(#arrow)"/>
+  <text class="s" x="760" y="136" text-anchor="middle">hit</text>
+  <path class="wire" d="M385,118 V67 H478" marker-end="url(#arrow)"/>
+  <text class="s" x="393" y="104">shared</text>
+  <path class="wire" d="M750,67 H835 V116" marker-end="url(#arrow)"/>
+  <rect class="io" x="27" y="250" width="116" height="52" rx="6"/>
+  <text class="t" x="85" y="272" text-anchor="middle">DRAM</text>
+  <text class="s" x="85" y="290" text-anchor="middle">off-chip</text>
+  <rect class="control" x="177" y="250" width="116" height="52" rx="6"/>
+  <text class="t" x="235" y="272" text-anchor="middle">Memory ctrl</text>
+  <text class="s" x="235" y="290" text-anchor="middle">schedules DRAM</text>
+  <rect class="memory" x="327" y="250" width="116" height="52" rx="6"/>
+  <text class="t" x="385" y="272" text-anchor="middle">L2 slice</text>
+  <text class="s" x="385" y="290" text-anchor="middle">hit or miss</text>
+  <rect class="io" x="477" y="250" width="116" height="52" rx="6"/>
+  <text class="t" x="535" y="272" text-anchor="middle">Interconnect</text>
+  <text class="s" x="535" y="290" text-anchor="middle">to the right slice</text>
+  <rect class="control" x="627" y="250" width="116" height="52" rx="6"/>
+  <text class="t" x="685" y="272" text-anchor="middle">MSHRs</text>
+  <text class="s" x="685" y="290" text-anchor="middle">track open misses</text>
+  <path class="wire" d="M145,276 L175,276" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M295,276 L325,276" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M445,276 L475,276" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M595,276 L625,276" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M685,170 L685,248" marker-end="url(#arrow)"/>
+  <text class="s" x="693" y="214">miss</text>
+  <path class="wire" d="M743,276 H835 V172" marker-end="url(#arrow)"/>
+  <text class="s" x="843" y="230">fill</text>
+  <text class="h" x="20" y="342">Illustrative load-to-use latency in cycles (large GPU, about 1.5 GHz)</text>
+  <text class="t" x="170" y="369" text-anchor="end">Shared memory</text>
+  <rect class="memory" x="180" y="356" width="25" height="16" rx="2"/>
+  <text class="t" x="213" y="369">~25</text>
+  <text class="t" x="170" y="393" text-anchor="end">L1 hit</text>
+  <rect class="memory" x="180" y="380" width="35" height="16" rx="2"/>
+  <text class="t" x="223" y="393">~35</text>
+  <text class="t" x="170" y="417" text-anchor="end">L2 hit</text>
+  <rect class="memory" x="180" y="404" width="250" height="16" rx="2"/>
+  <text class="t" x="438" y="417">~250</text>
+  <text class="t" x="170" y="441" text-anchor="end">DRAM</text>
+  <rect class="io" x="180" y="428" width="600" height="16" rx="2"/>
+  <text class="t" x="788" y="441">~600</text>
+</svg>

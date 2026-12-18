@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="Pixels are shaded in 2 by 2 quads so derivatives can be computed; uncovered pixels in a quad run as helper lanes">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="399" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="460" y="30" text-anchor="middle">Fragments are shaded in 2×2 quads</text>
+  <rect class="alert" x="40" y="70" width="40" height="40" rx="0"/>
+  <rect class="alert" x="80" y="70" width="40" height="40" rx="0"/>
+  <rect class="alert" x="40" y="110" width="40" height="40" rx="0"/>
+  <rect class="compute" x="80" y="110" width="40" height="40" rx="0"/>
+  <rect class="alert" x="120" y="70" width="40" height="40" rx="0"/>
+  <rect class="alert" x="160" y="70" width="40" height="40" rx="0"/>
+  <rect class="compute" x="120" y="110" width="40" height="40" rx="0"/>
+  <rect class="compute" x="160" y="110" width="40" height="40" rx="0"/>
+  <rect class="bg" x="200" y="70" width="40" height="40" rx="0"/>
+  <rect class="bg" x="240" y="70" width="40" height="40" rx="0"/>
+  <rect class="bg" x="200" y="110" width="40" height="40" rx="0"/>
+  <rect class="bg" x="240" y="110" width="40" height="40" rx="0"/>
+  <rect class="bg" x="280" y="70" width="40" height="40" rx="0"/>
+  <rect class="bg" x="320" y="70" width="40" height="40" rx="0"/>
+  <rect class="bg" x="280" y="110" width="40" height="40" rx="0"/>
+  <rect class="bg" x="320" y="110" width="40" height="40" rx="0"/>
+  <rect class="alert" x="40" y="150" width="40" height="40" rx="0"/>
+  <rect class="compute" x="80" y="150" width="40" height="40" rx="0"/>
+  <rect class="alert" x="40" y="190" width="40" height="40" rx="0"/>
+  <rect class="alert" x="80" y="190" width="40" height="40" rx="0"/>
+  <rect class="compute" x="120" y="150" width="40" height="40" rx="0"/>
+  <rect class="compute" x="160" y="150" width="40" height="40" rx="0"/>
+  <rect class="compute" x="120" y="190" width="40" height="40" rx="0"/>
+  <rect class="compute" x="160" y="190" width="40" height="40" rx="0"/>
+  <rect class="compute" x="200" y="150" width="40" height="40" rx="0"/>
+  <rect class="compute" x="240" y="150" width="40" height="40" rx="0"/>
+  <rect class="compute" x="200" y="190" width="40" height="40" rx="0"/>
+  <rect class="compute" x="240" y="190" width="40" height="40" rx="0"/>
+  <rect class="compute" x="280" y="150" width="40" height="40" rx="0"/>
+  <rect class="alert" x="320" y="150" width="40" height="40" rx="0"/>
+  <rect class="alert" x="280" y="190" width="40" height="40" rx="0"/>
+  <rect class="alert" x="320" y="190" width="40" height="40" rx="0"/>
+  <rect class="bg" x="40" y="230" width="40" height="40" rx="0"/>
+  <rect class="bg" x="80" y="230" width="40" height="40" rx="0"/>
+  <rect class="bg" x="40" y="270" width="40" height="40" rx="0"/>
+  <rect class="bg" x="80" y="270" width="40" height="40" rx="0"/>
+  <rect class="compute" x="120" y="230" width="40" height="40" rx="0"/>
+  <rect class="compute" x="160" y="230" width="40" height="40" rx="0"/>
+  <rect class="compute" x="120" y="270" width="40" height="40" rx="0"/>
+  <rect class="alert" x="160" y="270" width="40" height="40" rx="0"/>
+  <rect class="bg" x="200" y="230" width="40" height="40" rx="0"/>
+  <rect class="bg" x="240" y="230" width="40" height="40" rx="0"/>
+  <rect class="bg" x="200" y="270" width="40" height="40" rx="0"/>
+  <rect class="bg" x="240" y="270" width="40" height="40" rx="0"/>
+  <rect class="bg" x="280" y="230" width="40" height="40" rx="0"/>
+  <rect class="bg" x="320" y="230" width="40" height="40" rx="0"/>
+  <rect class="bg" x="280" y="270" width="40" height="40" rx="0"/>
+  <rect class="bg" x="320" y="270" width="40" height="40" rx="0"/>
+  <rect class="wire" x="40" y="70" width="80" height="80" rx="0"/>
+  <rect class="wire" x="120" y="70" width="80" height="80" rx="0"/>
+  <rect class="wire" x="200" y="70" width="80" height="80" rx="0"/>
+  <rect class="wire" x="280" y="70" width="80" height="80" rx="0"/>
+  <rect class="wire" x="40" y="150" width="80" height="80" rx="0"/>
+  <rect class="wire" x="120" y="150" width="80" height="80" rx="0"/>
+  <rect class="wire" x="200" y="150" width="80" height="80" rx="0"/>
+  <rect class="wire" x="280" y="150" width="80" height="80" rx="0"/>
+  <rect class="wire" x="40" y="230" width="80" height="80" rx="0"/>
+  <rect class="wire" x="120" y="230" width="80" height="80" rx="0"/>
+  <rect class="wire" x="200" y="230" width="80" height="80" rx="0"/>
+  <rect class="wire" x="280" y="230" width="80" height="80" rx="0"/>
+  <polygon class="wire" points="56,94 348,162 136,302"/>
+  <text class="s" x="200" y="334" text-anchor="middle">thick squares = quads; thin squares = pixels</text>
+  <rect class="compute" x="40" y="354" width="16" height="16" rx="3"/>
+  <text class="t" x="64" y="367">covered</text>
+  <rect class="alert" x="150" y="354" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="367">helper lane</text>
+  <rect class="bg" x="280" y="354" width="16" height="16" rx="3"/>
+  <text class="t" x="304" y="367">no work</text>
+  <text class="t" x="400" y="84">This triangle covers 16 pixels but touches 7 quads,</text>
+  <text class="t" x="400" y="104">so 28 lanes run: 12 of them are helpers (57% useful).</text>
+  <text class="s" x="400" y="124">A 1-pixel triangle would still occupy a whole quad: 25% useful.</text>
+  <rect class="compute" x="430" y="160" width="70" height="70" rx="0"/>
+  <text class="m" x="465" y="190" text-anchor="middle">u = 0.10</text>
+  <text class="s" x="465" y="210" text-anchor="middle">lane 0</text>
+  <rect class="compute" x="500" y="160" width="70" height="70" rx="0"/>
+  <text class="m" x="535" y="190" text-anchor="middle">u = 0.12</text>
+  <text class="s" x="535" y="210" text-anchor="middle">lane 1</text>
+  <rect class="compute" x="430" y="230" width="70" height="70" rx="0"/>
+  <text class="m" x="465" y="260" text-anchor="middle">u = 0.14</text>
+  <text class="s" x="465" y="280" text-anchor="middle">lane 2</text>
+  <rect class="compute" x="500" y="230" width="70" height="70" rx="0"/>
+  <text class="m" x="535" y="260" text-anchor="middle">u = 0.16</text>
+  <text class="s" x="535" y="280" text-anchor="middle">lane 3</text>
+  <rect class="wire" x="430" y="160" width="140" height="140" rx="0"/>
+  <text class="s" x="500" y="148" text-anchor="middle">one quad = 4 lanes of a warp</text>
+  <text class="h" x="600" y="180">Derivatives come from neighbour lanes:</text>
+  <text class="m" x="600" y="208">du/dx ≈ u(lane 1) − u(lane 0)</text>
+  <text class="m" x="650" y="226">= 0.12 − 0.10 = 0.02</text>
+  <text class="m" x="600" y="254">du/dy ≈ u(lane 2) − u(lane 0)</text>
+  <text class="m" x="650" y="272">= 0.14 − 0.10 = 0.04</text>
+  <text class="s" x="600" y="298">The texture unit uses these to pick a mip level.</text>
+  <text class="s" x="430" y="334">Helper lanes run the shader only so their neighbours have</text>
+  <text class="s" x="430" y="350">values to subtract; their results are never written.</text>
+</svg>

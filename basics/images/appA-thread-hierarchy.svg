@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="The thread hierarchy with the name each vendor and API uses for every level">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .grid { fill: none; stroke: #D9DEE5; stroke-width: 1; }
+    .lc { fill: none; stroke: #2F6FDB; stroke-width: 2.5; }
+    .lm { fill: none; stroke: #2E8B57; stroke-width: 2.5; }
+    .lk { fill: none; stroke: #7B4FD6; stroke-width: 2.5; }
+    .lf { fill: none; stroke: #D9822B; stroke-width: 2.5; }
+    .la { fill: none; stroke: #D64545; stroke-width: 2.5; }
+    .dash { stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="499" rx="12"/>
+  <text class="title" x="450.0" y="32.0" text-anchor="middle">One hierarchy, many names</text>
+  <line class="grid" x1="340.0" y1="52.0" x2="340.0" y2="205.0"/>
+  <line class="grid" x1="340.0" y1="252.0" x2="340.0" y2="452.0"/>
+  <line class="grid" x1="520.0" y1="52.0" x2="520.0" y2="205.0"/>
+  <line class="grid" x1="520.0" y1="252.0" x2="520.0" y2="452.0"/>
+  <line class="grid" x1="700.0" y1="52.0" x2="700.0" y2="205.0"/>
+  <line class="grid" x1="700.0" y1="252.0" x2="700.0" y2="452.0"/>
+  <rect class="compute" x="238.0" y="100.0" width="24.0" height="24.0" rx="4"/>
+  <rect class="compute" x="354.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="373.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="392.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="411.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="430.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="449.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="468.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="compute" x="487.0" y="100.0" width="15.0" height="24.0" rx="3"/>
+  <rect class="die" x="348.0" y="94.0" width="164.0" height="36.0" rx="6"/>
+  <rect class="control" x="536.0" y="66.0" width="148.0" height="96.0" rx="6"/>
+  <rect class="compute" x="548.0" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="563.5" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="579.0" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="594.5" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="610.0" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="625.5" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="641.0" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="656.5" y="76.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="548.0" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="563.5" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="579.0" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="594.5" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="610.0" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="625.5" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="641.0" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="656.5" y="96.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="548.0" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="563.5" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="579.0" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="594.5" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="610.0" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="625.5" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="641.0" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="656.5" y="116.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="548.0" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="563.5" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="579.0" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="594.5" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="610.0" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="625.5" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="641.0" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="compute" x="656.5" y="136.0" width="12.0" height="14.0" rx="2"/>
+  <rect class="die" x="704.0" y="60.0" width="172.0" height="108.0" rx="6"/>
+  <rect class="control" x="714.0" y="68.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="753.0" y="68.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="792.0" y="68.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="831.0" y="68.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="714.0" y="101.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="753.0" y="101.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="792.0" y="101.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="831.0" y="101.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="714.0" y="134.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="753.0" y="134.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="792.0" y="134.0" width="34.0" height="26.0" rx="3"/>
+  <rect class="control" x="831.0" y="134.0" width="34.0" height="26.0" rx="3"/>
+  <line class="wire" x1="334.0" y1="112.0" x2="342.0" y2="112.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="268.0" y1="112.0" x2="344.0" y2="112.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="516.0" y1="112.0" x2="532.0" y2="112.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="688.0" y1="112.0" x2="700.0" y2="112.0" marker-end="url(#arrow)"/>
+  <text class="s" x="250.0" y="192.0" text-anchor="middle">one program instance</text>
+  <text class="s" x="430.0" y="192.0" text-anchor="middle">8-64 threads in lockstep</text>
+  <text class="s" x="610.0" y="192.0" text-anchor="middle">warps sharing a core</text>
+  <text class="s" x="790.0" y="192.0" text-anchor="middle">all workgroups of a launch</text>
+  <rect class="io" x="24.0" y="214.0" width="852.0" height="28.0" rx="4"/>
+  <text class="t" x="146.0" y="232.0" text-anchor="end">Generic (this book)</text>
+  <text class="h" x="250.0" y="232.0" text-anchor="middle">thread</text>
+  <text class="h" x="430.0" y="232.0" text-anchor="middle">warp</text>
+  <text class="h" x="610.0" y="232.0" text-anchor="middle">workgroup</text>
+  <text class="h" x="790.0" y="232.0" text-anchor="middle">grid</text>
+  <text class="t" x="146.0" y="260.0" text-anchor="end">NVIDIA / CUDA</text>
+  <text class="t" x="250.0" y="260.0" text-anchor="middle">thread</text>
+  <text class="t" x="430.0" y="260.0" text-anchor="middle">warp</text>
+  <text class="t" x="610.0" y="260.0" text-anchor="middle">thread block (CTA)</text>
+  <text class="t" x="790.0" y="260.0" text-anchor="middle">grid</text>
+  <text class="t" x="146.0" y="284.0" text-anchor="end">AMD / HIP</text>
+  <text class="t" x="250.0" y="284.0" text-anchor="middle">work-item (thread)</text>
+  <text class="t" x="430.0" y="284.0" text-anchor="middle">wavefront</text>
+  <text class="t" x="610.0" y="284.0" text-anchor="middle">workgroup</text>
+  <text class="t" x="790.0" y="284.0" text-anchor="middle">grid</text>
+  <text class="t" x="146.0" y="308.0" text-anchor="end">Intel / SYCL</text>
+  <text class="t" x="250.0" y="308.0" text-anchor="middle">work-item</text>
+  <text class="t" x="430.0" y="308.0" text-anchor="middle">sub-group</text>
+  <text class="t" x="610.0" y="308.0" text-anchor="middle">work-group</text>
+  <text class="t" x="790.0" y="308.0" text-anchor="middle">ND-range</text>
+  <text class="t" x="146.0" y="332.0" text-anchor="end">Apple / Metal</text>
+  <text class="t" x="250.0" y="332.0" text-anchor="middle">thread</text>
+  <text class="t" x="430.0" y="332.0" text-anchor="middle">SIMD-group</text>
+  <text class="t" x="610.0" y="332.0" text-anchor="middle">threadgroup</text>
+  <text class="t" x="790.0" y="332.0" text-anchor="middle">grid</text>
+  <text class="t" x="146.0" y="356.0" text-anchor="end">OpenCL</text>
+  <text class="t" x="250.0" y="356.0" text-anchor="middle">work-item</text>
+  <text class="t" x="430.0" y="356.0" text-anchor="middle">sub-group</text>
+  <text class="t" x="610.0" y="356.0" text-anchor="middle">work-group</text>
+  <text class="t" x="790.0" y="356.0" text-anchor="middle">NDRange</text>
+  <text class="t" x="146.0" y="380.0" text-anchor="end">Vulkan / SPIR-V</text>
+  <text class="t" x="250.0" y="380.0" text-anchor="middle">invocation</text>
+  <text class="t" x="430.0" y="380.0" text-anchor="middle">subgroup</text>
+  <text class="t" x="610.0" y="380.0" text-anchor="middle">workgroup</text>
+  <text class="t" x="790.0" y="380.0" text-anchor="middle">dispatch</text>
+  <text class="t" x="146.0" y="404.0" text-anchor="end">Direct3D / HLSL</text>
+  <text class="t" x="250.0" y="404.0" text-anchor="middle">thread</text>
+  <text class="t" x="430.0" y="404.0" text-anchor="middle">wave</text>
+  <text class="t" x="610.0" y="404.0" text-anchor="middle">thread group</text>
+  <text class="t" x="790.0" y="404.0" text-anchor="middle">dispatch</text>
+  <line class="grid" x1="24.0" y1="414.0" x2="876.0" y2="414.0"/>
+  <text class="s" x="146.0" y="432.0" text-anchor="end">Runs on</text>
+  <text class="s" x="250.0" y="432.0" text-anchor="middle">one lane</text>
+  <text class="s" x="430.0" y="432.0" text-anchor="middle">one SIMD unit</text>
+  <text class="s" x="610.0" y="432.0" text-anchor="middle">one compute unit</text>
+  <text class="s" x="790.0" y="432.0" text-anchor="middle">the whole GPU</text>
+  <text class="s" x="450.0" y="484.0" text-anchor="middle">Warp width: 8 in Ember, 32 on NVIDIA and Apple, 32 or 64 on AMD, typically 8-32 on Intel (chosen by the compiler).</text>
+</svg>
