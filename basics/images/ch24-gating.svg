@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="Clock gating stops the clock to idle logic; power gating disconnects its supply">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .grid { fill: none; stroke: #D9DEE5; stroke-width: 1; }
+    .lc { fill: none; stroke: #2F6FDB; stroke-width: 2.5; }
+    .lm { fill: none; stroke: #2E8B57; stroke-width: 2.5; }
+    .lk { fill: none; stroke: #7B4FD6; stroke-width: 2.5; }
+    .lf { fill: none; stroke: #D9822B; stroke-width: 2.5; }
+    .la { fill: none; stroke: #D64545; stroke-width: 2.5; }
+    .dash { stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="459" rx="12"/>
+  <line class="die" x1="450.0" y1="20.0" x2="450.0" y2="400.0"/>
+  <text class="title" x="225.0" y="38.0" text-anchor="middle">Clock gating: stop the clock, keep the state</text>
+  <rect class="io" x="30.0" y="66.0" width="96.0" height="52.0" rx="6"/>
+  <text class="t" x="78.0" y="89.0" text-anchor="middle">Clock</text>
+  <text class="s" x="78.0" y="105.0" text-anchor="middle">(from PLL)</text>
+  <rect class="control" x="172.0" y="62.0" width="118.0" height="60.0" rx="6"/>
+  <text class="t" x="231.0" y="88.0" text-anchor="middle">Gating cell</text>
+  <text class="s" x="231.0" y="106.0" text-anchor="middle">latch + AND</text>
+  <rect class="memory" x="336.0" y="62.0" width="96.0" height="60.0" rx="6"/>
+  <text class="t" x="384.0" y="88.0" text-anchor="middle">Flip-flops</text>
+  <text class="s" x="384.0" y="106.0" text-anchor="middle">of one unit</text>
+  <line class="wire" x1="126.0" y1="92.0" x2="170.0" y2="92.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="290.0" y1="92.0" x2="334.0" y2="92.0" marker-end="url(#arrow)"/>
+  <text class="s" x="312.0" y="84.0" text-anchor="middle">GCLK</text>
+  <text class="s" x="148.0" y="84.0" text-anchor="middle">CLK</text>
+  <line class="wire" x1="231.0" y1="160.0" x2="231.0" y2="124.0" marker-end="url(#arrow)"/>
+  <text class="s" x="231.0" y="176.0" text-anchor="middle">EN = "this unit has work"</text>
+  <text class="m" x="80.0" y="214.0" text-anchor="end">CLK</text>
+  <text class="m" x="80.0" y="254.0" text-anchor="end">EN</text>
+  <text class="m" x="80.0" y="294.0" text-anchor="end">GCLK</text>
+  <path class="lk" d="M92,220 L92,200 L112.0,200 L112.0,220 L132,220 L132,200 L152.0,200 L152.0,220 L172,220 L172,200 L192.0,200 L192.0,220 L212,220 L212,200 L232.0,200 L232.0,220 L252,220 L252,200 L272.0,200 L272.0,220 L292,220 L292,200 L312.0,200 L312.0,220 L332,220 L332,200 L352.0,200 L352.0,220 L372,220 L372,200 L392.0,200 L392.0,220 L412,220"/>
+  <path class="lk" d="M92,240 L202.0,240 L202.0,260 L322.0,260 L322.0,240 L412,240"/>
+  <rect class="alert" x="196.0" y="278.0" width="132.0" height="26.0" rx="4"/>
+  <path class="lc" d="M92,300 L92,300 L92,280 L112.0,280 L112.0,300 L132,300 L132,280 L152.0,280 L152.0,300 L172,300 L172,280 L192.0,280 L192.0,300 L332,300 L332,280 L352.0,280 L352.0,300 L372,300 L372,280 L392.0,280 L392.0,300 L412,300"/>
+  <text class="s" x="272.0" y="322.0" text-anchor="middle">no clock edges: flops hold, no switching</text>
+  <text class="s" x="225.0" y="352.0" text-anchor="middle">Saves: clock-tree and flip-flop switching (dynamic power).</text>
+  <text class="s" x="225.0" y="368.0" text-anchor="middle">Cost: tiny; wakes in about a cycle. Leakage continues.</text>
+  <text class="title" x="675.0" y="38.0" text-anchor="middle">Power gating: cut the supply, lose the state</text>
+  <line class="lf" x1="480.0" y1="72.0" x2="870.0" y2="72.0"/>
+  <text class="s" x="870.0" y="64.0" text-anchor="end">VDD (always on)</text>
+  <rect class="io" x="620.0" y="92.0" width="110.0" height="40.0" rx="6"/>
+  <text class="t" x="675.0" y="117.0" text-anchor="middle">Sleep switch</text>
+  <line class="wire" x1="675.0" y1="72.0" x2="675.0" y2="92.0"/>
+  <line class="wire" x1="675.0" y1="132.0" x2="675.0" y2="150.0"/>
+  <line class="lf" x1="560.0" y1="150.0" x2="820.0" y2="150.0" stroke-dasharray="6 4"/>
+  <text class="s" x="820.0" y="144.0" text-anchor="end">virtual VDD</text>
+  <rect class="control" x="480.0" y="86.0" width="104.0" height="52.0" rx="6"/>
+  <text class="t" x="532.0" y="108.0" text-anchor="middle">Power</text>
+  <text class="t" x="532.0" y="125.0" text-anchor="middle">controller</text>
+  <line class="wire" x1="584.0" y1="112.0" x2="618.0" y2="112.0" marker-end="url(#arrow)"/>
+  <text class="s" x="601.0" y="106.0"></text>
+  <rect class="compute" x="560.0" y="166.0" width="230.0" height="96.0" rx="6"/>
+  <text class="t" x="675.0" y="188.0" text-anchor="middle">Gated block</text>
+  <text class="s" x="675.0" y="204.0" text-anchor="middle">(e.g. an idle compute unit)</text>
+  <rect class="memory" x="580.0" y="216.0" width="190.0" height="34.0" rx="4"/>
+  <text class="s" x="675.0" y="237.0" text-anchor="middle">retention flops (optional)</text>
+  <line class="wire" x1="675.0" y1="150.0" x2="675.0" y2="166.0"/>
+  <rect class="fixed" x="806.0" y="196.0" width="70.0" height="36.0" rx="4"/>
+  <text class="s" x="841.0" y="218.0" text-anchor="middle">Isolation</text>
+  <line class="wire" x1="790.0" y1="214.0" x2="806.0" y2="214.0"/>
+  <line class="wire" x1="841.0" y1="232.0" x2="841.0" y2="300.0" marker-end="url(#arrow)"/>
+  <text class="s" x="841.0" y="316.0" text-anchor="middle">outputs held</text>
+  <text class="s" x="841.0" y="330.0" text-anchor="middle">at 0 when off</text>
+  <line class="lf" x1="480.0" y1="286.0" x2="790.0" y2="286.0"/>
+  <line class="wire" x1="675.0" y1="262.0" x2="675.0" y2="286.0"/>
+  <text class="s" x="482.0" y="280.0">GND</text>
+  <text class="s" x="660.0" y="352.0" text-anchor="middle">Saves: leakage as well as switching power.</text>
+  <text class="s" x="660.0" y="368.0" text-anchor="middle">Cost: switch and isolation area; wake-up takes many cycles;</text>
+  <text class="s" x="660.0" y="384.0" text-anchor="middle">state is lost unless saved in retention flops.</text>
+  <rect class="control" x="150.0" y="420.0" width="16.0" height="16.0" rx="3"/>
+  <text class="t" x="172.0" y="433.0">Control</text>
+  <rect class="memory" x="262.0" y="420.0" width="16.0" height="16.0" rx="3"/>
+  <text class="t" x="284.0" y="433.0">State (flip-flops)</text>
+  <rect class="compute" x="434.0" y="420.0" width="16.0" height="16.0" rx="3"/>
+  <text class="t" x="456.0" y="433.0">Logic</text>
+  <rect class="fixed" x="536.0" y="420.0" width="16.0" height="16.0" rx="3"/>
+  <text class="t" x="558.0" y="433.0">Isolation cells</text>
+  <rect class="io" x="688.0" y="420.0" width="16.0" height="16.0" rx="3"/>
+  <text class="t" x="710.0" y="433.0">Clock / power infrastructure</text>
+</svg>

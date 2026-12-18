@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" role="img" aria-label="Tiled matrix multiply: tiles of A and B are copied once into shared memory and reused T times">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="439" rx="12"/>
+  <text class="title" x="470" y="30" text-anchor="middle">Tiling: copy a tile once, use it T times</text>
+  <rect class="io" x="110" y="200" width="140" height="140" rx="2"/>
+  <text class="h" x="98" y="275" text-anchor="end">A</text>
+  <rect class="io" x="290" y="50" width="140" height="140" rx="2"/>
+  <text class="h" x="280" y="125" text-anchor="end">B</text>
+  <rect class="io" x="290" y="200" width="140" height="140" rx="2"/>
+  <text class="h" x="360" y="362" text-anchor="middle">C = A x B</text>
+  <rect class="bg" x="110" y="312" width="28" height="28" rx="0"/>
+  <rect class="memory" x="138" y="312" width="28" height="28" rx="0"/>
+  <rect class="bg" x="166" y="312" width="28" height="28" rx="0"/>
+  <rect class="bg" x="194" y="312" width="28" height="28" rx="0"/>
+  <rect class="bg" x="222" y="312" width="28" height="28" rx="0"/>
+  <rect class="bg" x="346" y="50" width="28" height="28" rx="0"/>
+  <rect class="memory" x="346" y="78" width="28" height="28" rx="0"/>
+  <rect class="bg" x="346" y="106" width="28" height="28" rx="0"/>
+  <rect class="bg" x="346" y="134" width="28" height="28" rx="0"/>
+  <rect class="bg" x="346" y="162" width="28" height="28" rx="0"/>
+  <rect class="compute" x="346" y="312" width="28" height="28" rx="0"/>
+  <text class="s" x="360" y="330" text-anchor="middle">T</text>
+  <rect class="die" x="520" y="112" width="180" height="140" rx="8"/>
+  <text class="t" x="610" y="134" text-anchor="middle">Shared memory</text>
+  <text class="s" x="610" y="152" text-anchor="middle">(2 x T x T floats)</text>
+  <rect class="memory" x="540" y="170" width="56" height="56" rx="3"/>
+  <text class="s" x="568" y="202" text-anchor="middle">A tile</text>
+  <rect class="memory" x="624" y="170" width="56" height="56" rx="3"/>
+  <text class="s" x="652" y="202" text-anchor="middle">B tile</text>
+  <path class="wire" d="M374,92 H652 V168" marker-end="url(#arrow)"/>
+  <text class="s" x="500" y="84" text-anchor="middle">copy tile of B (each element once)</text>
+  <path class="wire" d="M152,340 V392 H582 V228" marker-end="url(#arrow)"/>
+  <text class="s" x="360" y="410" text-anchor="middle">copy tile of A (each element once)</text>
+  <path class="wire" d="M520,206 H462 V326 H376" marker-end="url(#arrow)"/>
+  <text class="s" x="470" y="286">each element is</text>
+  <text class="s" x="470" y="300">reused T times</text>
+  <text class="h" x="730" y="80">For each step along k:</text>
+  <text class="t" x="730" y="102">1. Threads copy one T x T tile</text>
+  <text class="t" x="748" y="120">of A and one of B into</text>
+  <text class="t" x="748" y="138">shared memory.</text>
+  <text class="t" x="730" y="156">2. Barrier.</text>
+  <text class="t" x="730" y="174">3. Each thread does T FMAs for</text>
+  <text class="t" x="748" y="192">its element of C, reading</text>
+  <text class="t" x="748" y="210">only shared memory.</text>
+  <text class="t" x="730" y="228">4. Barrier; slide to the next</text>
+  <text class="t" x="748" y="246">tiles along k.</text>
+  <text class="h" x="730" y="284">Per step, per workgroup:</text>
+  <text class="t" x="730" y="306">DRAM traffic: 2T² x 4 B = 8T² B</text>
+  <text class="t" x="730" y="324">Work: T³ FMAs = 2T³ FLOP</text>
+  <text class="t" x="730" y="342">Intensity: T/4 FLOP per byte</text>
+  <rect class="memory" x="110" y="417" width="14" height="14" rx="2"/>
+  <text class="s" x="130" y="428">tile being loaded / reused</text>
+  <rect class="compute" x="330" y="417" width="14" height="14" rx="2"/>
+  <text class="s" x="350" y="428">output tile (accumulated in registers)</text>
+  <rect class="bg" x="610" y="417" width="14" height="14" rx="2"/>
+  <text class="s" x="630" y="428">other tiles</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490" width="940" height="490" role="img" aria-label="Bandwidth each memory level can supply compared with what the lanes demand, on a log scale, for an illustrative GPU">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="489" rx="12"/>
+  <text class="title" x="470" y="32" text-anchor="middle">Bandwidth falls at every level; reuse must make up the difference</text>
+  <text class="s" x="470" y="52" text-anchor="middle">Illustrative GPU: 100 compute units x 64 FP32 lanes x 1.5 GHz = 19.2 TFLOP/s (FMA). Log scale.</text>
+  <text class="h" x="900" y="82" text-anchor="end">Reuse needed</text>
+  <text class="t" x="30" y="107">What the lanes want</text>
+  <text class="s" x="30" y="123">6,400 FMAs/cycle x 12 B</text>
+  <rect class="compute" x="300" y="96" width="406.145" height="26" rx="3"/>
+  <text class="t" x="714.145" y="114">115 TB/s</text>
+  <text class="t" x="30" y="157">Register file</text>
+  <text class="s" x="30" y="173">3 operand reads per lane</text>
+  <rect class="memory" x="300" y="146" width="406.145" height="26" rx="3"/>
+  <text class="t" x="714.145" y="164">115 TB/s</text>
+  <text class="h" x="900" y="164" text-anchor="end">1x</text>
+  <text class="t" x="30" y="207">Shared memory / L1</text>
+  <text class="s" x="30" y="223">128 B/cycle per unit</text>
+  <rect class="memory" x="300" y="196" width="328.33" height="26" rx="3"/>
+  <text class="t" x="636.33" y="214">19 TB/s</text>
+  <text class="h" x="900" y="214" text-anchor="end">6x</text>
+  <text class="t" x="30" y="257">L2 cache</text>
+  <text class="s" x="30" y="273">all slices together</text>
+  <rect class="memory" x="300" y="246" width="269.897" height="26" rx="3"/>
+  <text class="t" x="577.897" y="264">5 TB/s</text>
+  <text class="h" x="900" y="264" text-anchor="end">23x</text>
+  <text class="t" x="30" y="307">DRAM</text>
+  <text class="s" x="30" y="323">HBM or GDDR</text>
+  <rect class="io" x="300" y="296" width="217.609" height="26" rx="3"/>
+  <text class="t" x="525.609" y="314">1.5 TB/s</text>
+  <text class="h" x="900" y="314" text-anchor="end">77x</text>
+  <text class="t" x="30" y="357">Host link</text>
+  <text class="s" x="30" y="373">PCIe 4.0 x16, one direction</text>
+  <rect class="io" x="300" y="346" width="49.8311" height="26" rx="3"/>
+  <text class="t" x="357.831" y="364">32 GB/s</text>
+  <text class="h" x="900" y="364" text-anchor="end">~3,600x</text>
+  <path class="wire" d="M300,402 L800,402"/>
+  <path class="wire" d="M300,402 L300,408"/>
+  <text class="s" x="300" y="424" text-anchor="middle">10 GB/s</text>
+  <path class="wire" d="M400,402 L400,408"/>
+  <text class="s" x="400" y="424" text-anchor="middle">100 GB/s</text>
+  <path class="wire" d="M500,402 L500,408"/>
+  <text class="s" x="500" y="424" text-anchor="middle">1 TB/s</text>
+  <path class="wire" d="M600,402 L600,408"/>
+  <text class="s" x="600" y="424" text-anchor="middle">10 TB/s</text>
+  <path class="wire" d="M700,402 L700,408"/>
+  <text class="s" x="700" y="424" text-anchor="middle">100 TB/s</text>
+  <path class="wire" d="M800,402 L800,408"/>
+  <text class="s" x="800" y="424" text-anchor="middle">1 PB/s</text>
+  <text class="s" x="30" y="452">Reuse needed = demand / supply: how many times, on average, each byte a level delivers must be used by the lanes</text>
+  <text class="s" x="30" y="468">before the lanes can run at full speed. Values are rounded and illustrative.</text>
+</svg>

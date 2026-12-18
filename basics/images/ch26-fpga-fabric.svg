@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-label="FPGA fabric: a grid of logic blocks, block RAM and DSP columns joined by programmable routing">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="489" rx="12"/>
+  <text class="title" x="460" y="32" text-anchor="middle">What is inside an FPGA</text>
+  <text class="h" x="250" y="58" text-anchor="middle">A grid of configurable tiles</text>
+  <rect class="die" x="30" y="70" width="440" height="370" rx="8"/>
+  <rect class="io" x="52" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="52" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="80" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="80" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="108" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="108" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="136" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="136" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="164" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="164" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="192" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="192" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="220" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="220" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="248" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="248" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="276" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="276" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="304" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="304" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="332" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="332" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="360" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="360" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="388" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="388" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="416" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="416" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="444" y="76" width="14" height="12" rx="2"/>
+  <rect class="io" x="444" y="422" width="14" height="12" rx="2"/>
+  <rect class="io" x="36" y="104" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="104" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="132" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="132" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="160" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="160" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="188" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="188" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="216" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="216" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="244" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="244" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="272" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="272" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="300" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="300" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="328" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="328" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="356" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="356" width="12" height="14" rx="2"/>
+  <rect class="io" x="36" y="384" width="12" height="14" rx="2"/>
+  <rect class="io" x="452" y="384" width="12" height="14" rx="2"/>
+  <line class="io" x1="61.0" y1="100" x2="61.0" y2="402"/>
+  <line class="io" x1="115.0" y1="100" x2="115.0" y2="402"/>
+  <line class="io" x1="169.0" y1="100" x2="169.0" y2="402"/>
+  <line class="io" x1="223.0" y1="100" x2="223.0" y2="402"/>
+  <line class="io" x1="277.0" y1="100" x2="277.0" y2="402"/>
+  <line class="io" x1="331.0" y1="100" x2="331.0" y2="402"/>
+  <line class="io" x1="385.0" y1="100" x2="385.0" y2="402"/>
+  <line class="io" x1="439.0" y1="100" x2="439.0" y2="402"/>
+  <line class="io" x1="60" y1="101.0" x2="440" y2="101.0"/>
+  <line class="io" x1="60" y1="151.0" x2="440" y2="151.0"/>
+  <line class="io" x1="60" y1="201.0" x2="440" y2="201.0"/>
+  <line class="io" x1="60" y1="251.0" x2="440" y2="251.0"/>
+  <line class="io" x1="60" y1="301.0" x2="440" y2="301.0"/>
+  <line class="io" x1="60" y1="351.0" x2="440" y2="351.0"/>
+  <line class="io" x1="60" y1="401.0" x2="440" y2="401.0"/>
+  <rect class="io" x="58.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="58.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="58.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="58.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="58.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="58.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="58.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="112.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="166.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="220.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="274.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="328.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="382.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="98.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="148.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="198.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="248.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="298.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="348.0" width="6" height="6" rx="1"/>
+  <rect class="io" x="436.0" y="398.0" width="6" height="6" rx="1"/>
+  <rect class="compute" x="66" y="106" width="44" height="40" rx="4"/>
+  <text class="s" x="88.0" y="130.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="66" y="156" width="44" height="40" rx="4"/>
+  <text class="s" x="88.0" y="180.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="66" y="206" width="44" height="40" rx="4"/>
+  <text class="s" x="88.0" y="230.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="66" y="256" width="44" height="40" rx="4"/>
+  <text class="s" x="88.0" y="280.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="66" y="306" width="44" height="40" rx="4"/>
+  <text class="s" x="88.0" y="330.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="66" y="356" width="44" height="40" rx="4"/>
+  <text class="s" x="88.0" y="380.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="120" y="106" width="44" height="40" rx="4"/>
+  <text class="s" x="142.0" y="130.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="120" y="156" width="44" height="40" rx="4"/>
+  <text class="s" x="142.0" y="180.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="120" y="206" width="44" height="40" rx="4"/>
+  <text class="s" x="142.0" y="230.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="120" y="256" width="44" height="40" rx="4"/>
+  <text class="s" x="142.0" y="280.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="120" y="306" width="44" height="40" rx="4"/>
+  <text class="s" x="142.0" y="330.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="120" y="356" width="44" height="40" rx="4"/>
+  <text class="s" x="142.0" y="380.0" text-anchor="middle">CLB</text>
+  <rect class="memory" x="174" y="106" width="44" height="90" rx="4"/>
+  <text class="s" x="196.0" y="149.0" text-anchor="middle">BRAM</text>
+  <text class="s" x="196.0" y="163.0" text-anchor="middle">36 Kb</text>
+  <rect class="memory" x="174" y="206" width="44" height="90" rx="4"/>
+  <text class="s" x="196.0" y="249.0" text-anchor="middle">BRAM</text>
+  <text class="s" x="196.0" y="263.0" text-anchor="middle">36 Kb</text>
+  <rect class="memory" x="174" y="306" width="44" height="90" rx="4"/>
+  <text class="s" x="196.0" y="349.0" text-anchor="middle">BRAM</text>
+  <text class="s" x="196.0" y="363.0" text-anchor="middle">36 Kb</text>
+  <rect class="compute" x="228" y="106" width="44" height="40" rx="4"/>
+  <text class="s" x="250.0" y="130.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="228" y="156" width="44" height="40" rx="4"/>
+  <text class="s" x="250.0" y="180.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="228" y="206" width="44" height="40" rx="4"/>
+  <text class="s" x="250.0" y="230.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="228" y="256" width="44" height="40" rx="4"/>
+  <text class="s" x="250.0" y="280.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="228" y="306" width="44" height="40" rx="4"/>
+  <text class="s" x="250.0" y="330.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="228" y="356" width="44" height="40" rx="4"/>
+  <text class="s" x="250.0" y="380.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="282" y="106" width="44" height="40" rx="4"/>
+  <text class="s" x="304.0" y="130.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="282" y="156" width="44" height="40" rx="4"/>
+  <text class="s" x="304.0" y="180.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="282" y="206" width="44" height="40" rx="4"/>
+  <text class="s" x="304.0" y="230.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="282" y="256" width="44" height="40" rx="4"/>
+  <text class="s" x="304.0" y="280.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="282" y="306" width="44" height="40" rx="4"/>
+  <text class="s" x="304.0" y="330.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="282" y="356" width="44" height="40" rx="4"/>
+  <text class="s" x="304.0" y="380.0" text-anchor="middle">CLB</text>
+  <rect class="fixed" x="336" y="106" width="44" height="90" rx="4"/>
+  <text class="s" x="358.0" y="149.0" text-anchor="middle">DSP</text>
+  <text class="s" x="358.0" y="163.0" text-anchor="middle">25x18</text>
+  <rect class="fixed" x="336" y="206" width="44" height="90" rx="4"/>
+  <text class="s" x="358.0" y="249.0" text-anchor="middle">DSP</text>
+  <text class="s" x="358.0" y="263.0" text-anchor="middle">25x18</text>
+  <rect class="fixed" x="336" y="306" width="44" height="90" rx="4"/>
+  <text class="s" x="358.0" y="349.0" text-anchor="middle">DSP</text>
+  <text class="s" x="358.0" y="363.0" text-anchor="middle">25x18</text>
+  <rect class="compute" x="390" y="106" width="44" height="40" rx="4"/>
+  <text class="s" x="412.0" y="130.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="390" y="156" width="44" height="40" rx="4"/>
+  <text class="s" x="412.0" y="180.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="390" y="206" width="44" height="40" rx="4"/>
+  <text class="s" x="412.0" y="230.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="390" y="256" width="44" height="40" rx="4"/>
+  <text class="s" x="412.0" y="280.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="390" y="306" width="44" height="40" rx="4"/>
+  <text class="s" x="412.0" y="330.0" text-anchor="middle">CLB</text>
+  <rect class="compute" x="390" y="356" width="44" height="40" rx="4"/>
+  <text class="s" x="412.0" y="380.0" text-anchor="middle">CLB</text>
+  <text class="h" x="700" y="58" text-anchor="middle">Inside the tiles (AMD 7-series)</text>
+  <rect class="die" x="500" y="70" width="400" height="196" rx="8"/>
+  <text class="t" x="512" y="92">One CLB slice: 4 LUTs, 8 flip-flops, carry chain</text>
+  <line class="wire" x1="512" y1="111" x2="528" y2="111"/>
+  <line class="wire" x1="512" y1="119" x2="528" y2="119"/>
+  <line class="wire" x1="512" y1="127" x2="528" y2="127"/>
+  <rect class="compute" x="530" y="104" width="62" height="30" rx="6"/>
+  <text class="s" x="561.0" y="122.5" text-anchor="middle">LUT6</text>
+  <line class="wire" x1="592" y1="119" x2="640" y2="119" marker-end="url(#arrow)"/>
+  <rect class="memory" x="680" y="104" width="28" height="30" rx="3"/>
+  <text class="s" x="694" y="123" text-anchor="middle">FF</text>
+  <rect class="memory" x="716" y="104" width="28" height="30" rx="3"/>
+  <text class="s" x="730" y="123" text-anchor="middle">FF</text>
+  <line class="wire" x1="512" y1="149" x2="528" y2="149"/>
+  <line class="wire" x1="512" y1="157" x2="528" y2="157"/>
+  <line class="wire" x1="512" y1="165" x2="528" y2="165"/>
+  <rect class="compute" x="530" y="142" width="62" height="30" rx="6"/>
+  <text class="s" x="561.0" y="160.5" text-anchor="middle">LUT6</text>
+  <line class="wire" x1="592" y1="157" x2="640" y2="157" marker-end="url(#arrow)"/>
+  <rect class="memory" x="680" y="142" width="28" height="30" rx="3"/>
+  <text class="s" x="694" y="161" text-anchor="middle">FF</text>
+  <rect class="memory" x="716" y="142" width="28" height="30" rx="3"/>
+  <text class="s" x="730" y="161" text-anchor="middle">FF</text>
+  <line class="wire" x1="512" y1="187" x2="528" y2="187"/>
+  <line class="wire" x1="512" y1="195" x2="528" y2="195"/>
+  <line class="wire" x1="512" y1="203" x2="528" y2="203"/>
+  <rect class="compute" x="530" y="180" width="62" height="30" rx="6"/>
+  <text class="s" x="561.0" y="198.5" text-anchor="middle">LUT6</text>
+  <line class="wire" x1="592" y1="195" x2="640" y2="195" marker-end="url(#arrow)"/>
+  <rect class="memory" x="680" y="180" width="28" height="30" rx="3"/>
+  <text class="s" x="694" y="199" text-anchor="middle">FF</text>
+  <rect class="memory" x="716" y="180" width="28" height="30" rx="3"/>
+  <text class="s" x="730" y="199" text-anchor="middle">FF</text>
+  <line class="wire" x1="512" y1="225" x2="528" y2="225"/>
+  <line class="wire" x1="512" y1="233" x2="528" y2="233"/>
+  <line class="wire" x1="512" y1="241" x2="528" y2="241"/>
+  <rect class="compute" x="530" y="218" width="62" height="30" rx="6"/>
+  <text class="s" x="561.0" y="236.5" text-anchor="middle">LUT6</text>
+  <line class="wire" x1="592" y1="233" x2="640" y2="233" marker-end="url(#arrow)"/>
+  <rect class="memory" x="680" y="218" width="28" height="30" rx="3"/>
+  <text class="s" x="694" y="237" text-anchor="middle">FF</text>
+  <rect class="memory" x="716" y="218" width="28" height="30" rx="3"/>
+  <text class="s" x="730" y="237" text-anchor="middle">FF</text>
+  <rect class="compute" x="642" y="104" width="26" height="144" rx="4"/>
+  <text class="s" x="655" y="176" text-anchor="middle" transform="rotate(-90 655 176)">CARRY4</text>
+  <line class="wire" x1="668" y1="119" x2="678" y2="119" marker-end="url(#arrow)"/>
+  <line class="wire" x1="668" y1="157" x2="678" y2="157" marker-end="url(#arrow)"/>
+  <line class="wire" x1="668" y1="195" x2="678" y2="195" marker-end="url(#arrow)"/>
+  <line class="wire" x1="668" y1="233" x2="678" y2="233" marker-end="url(#arrow)"/>
+  <text class="s" x="756" y="118">LUT6: any logic</text>
+  <text class="s" x="756" y="136">function of 6 inputs</text>
+  <text class="s" x="756" y="154">(a 64-entry truth</text>
+  <text class="s" x="756" y="172">table), or a 64 x 1</text>
+  <text class="s" x="756" y="190">small RAM (LUTRAM)</text>
+  <text class="s" x="756" y="226">FF: one bit of state</text>
+  <rect class="memory" x="500" y="282" width="194" height="118" rx="6"/>
+  <text class="t" x="597.0" y="315.5" text-anchor="middle">Block RAM (BRAM)</text>
+  <text class="s" x="597.0" y="330.5" text-anchor="middle">36 Kb, or two 18 Kb halves</text>
+  <text class="s" x="597.0" y="345.5" text-anchor="middle">two ports, configurable</text>
+  <text class="s" x="597.0" y="360.5" text-anchor="middle">shape: 1K x 36, 512 x 72...</text>
+  <text class="s" x="597.0" y="375.5" text-anchor="middle">XC7A100T: 135 blocks</text>
+  <rect class="fixed" x="706" y="282" width="194" height="118" rx="6"/>
+  <text class="t" x="803.0" y="315.5" text-anchor="middle">DSP48E1 slice</text>
+  <text class="s" x="803.0" y="330.5" text-anchor="middle">25 x 18-bit multiplier</text>
+  <text class="s" x="803.0" y="345.5" text-anchor="middle">+ 48-bit add / accumulate</text>
+  <text class="s" x="803.0" y="360.5" text-anchor="middle">pipeline registers inside</text>
+  <text class="s" x="803.0" y="375.5" text-anchor="middle">XC7A100T: 240 slices</text>
+  <text class="s" x="500" y="424">Routing: wires plus programmable switches</text>
+  <text class="s" x="500" y="440">(gray grid) connect any tile to any other.</text>
+  <rect class="compute" x="120" y="454" width="16" height="16" rx="3"/>
+  <text class="t" x="144" y="467">CLB (LUTs + flip-flops)</text>
+  <rect class="memory" x="325.6" y="454" width="16" height="16" rx="3"/>
+  <text class="t" x="349.6" y="467">Block RAM</text>
+  <rect class="fixed" x="430.40000000000003" y="454" width="16" height="16" rx="3"/>
+  <text class="t" x="454.40000000000003" y="467">DSP slice</text>
+  <rect class="io" x="535.2" y="454" width="16" height="16" rx="3"/>
+  <text class="t" x="559.2" y="467">I/O pads, routing switches</text>
+</svg>

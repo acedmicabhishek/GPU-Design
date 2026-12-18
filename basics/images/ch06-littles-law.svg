@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Little's law drawn to scale: a 600-cycle memory pipe that accepts one request every 15 cycles holds 40 requests; with only 10 requests in flight it delivers a quarter of the bandwidth">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="329" rx="12"/>
+  <text class="title" x="450" y="30" text-anchor="middle">Little's law: requests in flight = latency × throughput</text>
+  <text class="h" x="24" y="92">40 warps</text>
+  <text class="s" x="24" y="110">1 load each in flight</text>
+  <rect class="io" x="170" y="70" width="600" height="44" rx="10"/>
+  <rect class="memory" x="173" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="188" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="203" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="218" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="233" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="248" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="263" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="278" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="293" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="308" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="323" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="338" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="353" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="368" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="383" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="398" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="413" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="428" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="443" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="458" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="473" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="488" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="503" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="518" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="533" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="548" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="563" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="578" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="593" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="608" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="623" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="638" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="653" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="668" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="683" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="698" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="713" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="728" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="743" y="82" width="9" height="20" rx="2"/>
+  <rect class="memory" x="758" y="82" width="9" height="20" rx="2"/>
+  <line class="wire" x1="144" y1="92" x2="166" y2="92" marker-end="url(#arrow)"/>
+  <line class="wire" x1="774" y1="92" x2="796" y2="92" marker-end="url(#arrow)"/>
+  <text class="t" x="804" y="90">8.3 B/cycle</text>
+  <text class="s" x="804" y="106">100% of peak</text>
+  <line class="wire" x1="170" y1="128" x2="770" y2="128" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text class="s" x="470" y="150" text-anchor="middle">latency = 600 cycles (drawn to scale: 1 px = 1 cycle)</text>
+  <text class="h" x="24" y="190">10 warps</text>
+  <text class="s" x="24" y="208">1 load each in flight</text>
+  <rect class="io" x="170" y="168" width="600" height="44" rx="10"/>
+  <rect class="memory" x="173" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="233" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="293" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="353" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="413" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="473" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="533" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="593" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="653" y="180" width="9" height="20" rx="2"/>
+  <rect class="memory" x="713" y="180" width="9" height="20" rx="2"/>
+  <line class="wire" x1="144" y1="190" x2="166" y2="190" marker-end="url(#arrow)"/>
+  <line class="wire" x1="774" y1="190" x2="796" y2="190" marker-end="url(#arrow)"/>
+  <text class="t" x="804" y="188">2.1 B/cycle</text>
+  <text class="s" x="804" y="204">26% of peak</text>
+  <text class="t" x="24" y="252">Illustrative compute unit: DRAM share = 8.3 B/cycle; one warp load = 128 B, so one request every 15 cycles;</text>
+  <text class="t" x="24" y="271">load latency = 600 cycles. In flight needed = 600 / 15 = 40 requests. With one outstanding load per warp,</text>
+  <text class="t" x="24" y="290">that is about 40 warps. With 10 warps: 10 × 128 B / 600 cycles = 2.1 B/cycle, about a quarter of the peak.</text>
+  <rect class="memory" x="600" y="306" width="10" height="14" rx="2"/>
+  <text class="s" x="618" y="317">one 128-byte request in flight</text>
+</svg>

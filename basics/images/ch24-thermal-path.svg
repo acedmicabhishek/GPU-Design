@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 490" width="880" height="490" role="img" aria-label="Heat path from the GPU die to the air, with a worked temperature budget">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .grid { fill: none; stroke: #D9DEE5; stroke-width: 1; }
+    .lc { fill: none; stroke: #2F6FDB; stroke-width: 2.5; }
+    .lm { fill: none; stroke: #2E8B57; stroke-width: 2.5; }
+    .lk { fill: none; stroke: #7B4FD6; stroke-width: 2.5; }
+    .lf { fill: none; stroke: #D9822B; stroke-width: 2.5; }
+    .la { fill: none; stroke: #D64545; stroke-width: 2.5; }
+    .dash { stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="489" rx="12"/>
+  <text class="title" x="440.0" y="34.0" text-anchor="middle">Where the heat goes: a 300 W GPU and its thermal resistances (illustrative)</text>
+  <line class="wire" x1="120.0" y1="96.0" x2="120.0" y2="66.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="170.0" y1="96.0" x2="170.0" y2="66.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="220.0" y1="96.0" x2="220.0" y2="66.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="270.0" y1="96.0" x2="270.0" y2="66.0" marker-end="url(#arrow)"/>
+  <line class="wire" x1="320.0" y1="96.0" x2="320.0" y2="66.0" marker-end="url(#arrow)"/>
+  <text class="s" x="210.0" y="56.0" text-anchor="middle"></text>
+  <rect class="io" x="88.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="116.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="144.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="172.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="200.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="228.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="256.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="284.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="312.0" y="104.0" width="14.0" height="74.0" rx="2"/>
+  <rect class="io" x="80.0" y="178.0" width="260.0" height="22.0" rx="3"/>
+  <text class="t" x="372.0" y="140.0">Heatsink + fan</text>
+  <text class="s" x="372.0" y="194.0">Heatsink base</text>
+  <rect class="fixed" x="80.0" y="200.0" width="260.0" height="7.0" rx="1"/>
+  <text class="s" x="372.0" y="208.0">Thermal paste (TIM)</text>
+  <rect class="io" x="100.0" y="207.0" width="220.0" height="24.0" rx="3"/>
+  <text class="s" x="372.0" y="224.0">Heat spreader (lid)</text>
+  <rect class="fixed" x="150.0" y="231.0" width="120.0" height="6.0" rx="1"/>
+  <rect class="compute" x="150.0" y="237.0" width="120.0" height="22.0" rx="3"/>
+  <text class="s" x="210.0" y="253.0" text-anchor="middle">GPU die</text>
+  <text class="s" x="372.0" y="252.0">Die: transistors = heat source</text>
+  <rect class="io" x="90.0" y="259.0" width="240.0" height="16.0" rx="2"/>
+  <text class="s" x="372.0" y="271.0">Package substrate</text>
+  <rect class="io" x="70.0" y="275.0" width="280.0" height="10.0" rx="2"/>
+  <text class="s" x="372.0" y="288.0">Board</text>
+  <line class="wire" x1="56.0" y1="250.0" x2="56.0" y2="120.0" marker-end="url(#arrow)"/>
+  <text class="s" x="44.0" y="185.0" text-anchor="middle" transform="rotate(-90 44 185)">heat flow</text>
+  <text class="s" x="210.0" y="318.0" text-anchor="middle">Air leaves warmer; the fan and fins set how fast</text>
+  <text class="s" x="210.0" y="333.0" text-anchor="middle">heat can be carried away (sink-to-air resistance).</text>
+  <text class="h" x="700.0" y="66.0" text-anchor="middle">Temperature budget at 300 W</text>
+  <line class="wire" x1="556.0" y1="391.4" x2="564.0" y2="391.4"/>
+  <text class="s" x="552.0" y="395.4" text-anchor="end">40 °C</text>
+  <line class="wire" x1="556.0" y1="294.3" x2="564.0" y2="294.3"/>
+  <text class="s" x="552.0" y="298.3" text-anchor="end">60 °C</text>
+  <line class="wire" x1="556.0" y1="197.1" x2="564.0" y2="197.1"/>
+  <text class="s" x="552.0" y="201.1" text-anchor="end">80 °C</text>
+  <line class="wire" x1="556.0" y1="100.0" x2="564.0" y2="100.0"/>
+  <text class="s" x="552.0" y="104.0" text-anchor="end">100 °C</text>
+  <line class="wire" x1="560.0" y1="440.0" x2="560.0" y2="100.0"/>
+  <circle class="io" cx="590.0" cy="415.7" r="6"/>
+  <text class="t" x="604.0" y="419.7">Air in the case: 35 °C</text>
+  <circle class="io" cx="590.0" cy="240.9" r="6"/>
+  <text class="t" x="604.0" y="244.9">Heatsink base: 71 °C</text>
+  <circle class="io" cx="590.0" cy="197.1" r="6"/>
+  <text class="t" x="604.0" y="201.1">Lid: 80 °C</text>
+  <circle class="compute" cx="590.0" cy="124.3" r="6"/>
+  <text class="t" x="604.0" y="128.3">Junction (die): 95 °C</text>
+  <line class="la" x1="590.0" y1="408.7" x2="590.0" y2="247.9"/>
+  <line class="la" x1="590.0" y1="233.9" x2="590.0" y2="204.1"/>
+  <line class="la" x1="590.0" y1="190.1" x2="590.0" y2="131.3"/>
+  <text class="s" x="604.0" y="332.3">sink to air: 0.12 °C/W x 300 W = 36 °C</text>
+  <text class="s" x="604.0" y="223.0">paste + lid: 0.03 °C/W = 9 °C</text>
+  <text class="s" x="604.0" y="164.7">die to lid: 0.05 °C/W = 15 °C</text>
+  <text class="s" x="604.0" y="226.9"></text>
+  <text class="s" x="210.0" y="380.0" text-anchor="middle">Total: 0.12 + 0.03 + 0.05 = 0.20 °C/W, so 300 W</text>
+  <text class="s" x="210.0" y="395.0" text-anchor="middle">raises the die 60 °C above the air around it.</text>
+  <text class="s" x="210.0" y="420.0" text-anchor="middle">Near the junction limit, the power manager must</text>
+  <text class="s" x="210.0" y="435.0" text-anchor="middle">lower clocks (thermal throttling).</text>
+</svg>

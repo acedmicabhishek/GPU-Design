@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="A loop where each lane runs a different number of iterations: the warp runs 9 iterations and only 31 of 72 lane-iterations do useful work">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="859" height="439" rx="12"/>
+  <text class="title" x="430" y="30" text-anchor="middle">Loop with per-lane exits: while (k &lt; trips[i]) { ...; k++; }</text>
+  <text class="s" x="362" y="52" text-anchor="middle">iteration of the warp</text>
+  <text class="h" x="138" y="68" text-anchor="middle">1</text>
+  <text class="h" x="194" y="68" text-anchor="middle">2</text>
+  <text class="h" x="250" y="68" text-anchor="middle">3</text>
+  <text class="h" x="306" y="68" text-anchor="middle">4</text>
+  <text class="h" x="362" y="68" text-anchor="middle">5</text>
+  <text class="h" x="418" y="68" text-anchor="middle">6</text>
+  <text class="h" x="474" y="68" text-anchor="middle">7</text>
+  <text class="h" x="530" y="68" text-anchor="middle">8</text>
+  <text class="h" x="586" y="68" text-anchor="middle">9</text>
+  <text class="s" x="650" y="68">trips[i]</text>
+  <text class="t" x="24" y="95">lane 0</text>
+  <rect class="compute" x="113" y="76" width="50" height="28" rx="4"/>
+  <rect class="compute" x="169" y="76" width="50" height="28" rx="4"/>
+  <rect class="compute" x="225" y="76" width="50" height="28" rx="4"/>
+  <rect class="io" x="281" y="76" width="50" height="28" rx="4"/>
+  <rect class="io" x="337" y="76" width="50" height="28" rx="4"/>
+  <rect class="io" x="393" y="76" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="76" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="76" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="76" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="95" text-anchor="middle">3</text>
+  <text class="t" x="24" y="129">lane 1</text>
+  <rect class="compute" x="113" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="169" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="225" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="281" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="337" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="393" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="110" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="110" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="129" text-anchor="middle">1</text>
+  <text class="t" x="24" y="163">lane 2</text>
+  <rect class="compute" x="113" y="144" width="50" height="28" rx="4"/>
+  <rect class="compute" x="169" y="144" width="50" height="28" rx="4"/>
+  <rect class="compute" x="225" y="144" width="50" height="28" rx="4"/>
+  <rect class="compute" x="281" y="144" width="50" height="28" rx="4"/>
+  <rect class="io" x="337" y="144" width="50" height="28" rx="4"/>
+  <rect class="io" x="393" y="144" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="144" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="144" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="144" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="163" text-anchor="middle">4</text>
+  <text class="t" x="24" y="197">lane 3</text>
+  <rect class="compute" x="113" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="169" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="225" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="281" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="337" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="393" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="178" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="178" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="197" text-anchor="middle">1</text>
+  <text class="t" x="24" y="231">lane 4</text>
+  <rect class="compute" x="113" y="212" width="50" height="28" rx="4"/>
+  <rect class="compute" x="169" y="212" width="50" height="28" rx="4"/>
+  <rect class="compute" x="225" y="212" width="50" height="28" rx="4"/>
+  <rect class="compute" x="281" y="212" width="50" height="28" rx="4"/>
+  <rect class="compute" x="337" y="212" width="50" height="28" rx="4"/>
+  <rect class="io" x="393" y="212" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="212" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="212" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="212" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="231" text-anchor="middle">5</text>
+  <text class="t" x="24" y="265">lane 5</text>
+  <rect class="compute" x="113" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="169" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="225" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="281" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="337" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="393" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="449" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="505" y="246" width="50" height="28" rx="4"/>
+  <rect class="compute" x="561" y="246" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="265" text-anchor="middle">9</text>
+  <text class="t" x="24" y="299">lane 6</text>
+  <rect class="compute" x="113" y="280" width="50" height="28" rx="4"/>
+  <rect class="compute" x="169" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="225" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="281" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="337" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="393" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="280" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="280" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="299" text-anchor="middle">2</text>
+  <text class="t" x="24" y="333">lane 7</text>
+  <rect class="compute" x="113" y="314" width="50" height="28" rx="4"/>
+  <rect class="compute" x="169" y="314" width="50" height="28" rx="4"/>
+  <rect class="compute" x="225" y="314" width="50" height="28" rx="4"/>
+  <rect class="compute" x="281" y="314" width="50" height="28" rx="4"/>
+  <rect class="compute" x="337" y="314" width="50" height="28" rx="4"/>
+  <rect class="compute" x="393" y="314" width="50" height="28" rx="4"/>
+  <rect class="io" x="449" y="314" width="50" height="28" rx="4"/>
+  <rect class="io" x="505" y="314" width="50" height="28" rx="4"/>
+  <rect class="io" x="561" y="314" width="50" height="28" rx="4"/>
+  <text class="m" x="668" y="333" text-anchor="middle">6</text>
+  <text class="t" x="24" y="375">active</text>
+  <rect class="control" x="113" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="138" y="375" text-anchor="middle">8/8</text>
+  <rect class="control" x="169" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="194" y="375" text-anchor="middle">6/8</text>
+  <rect class="control" x="225" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="250" y="375" text-anchor="middle">5/8</text>
+  <rect class="control" x="281" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="306" y="375" text-anchor="middle">4/8</text>
+  <rect class="control" x="337" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="362" y="375" text-anchor="middle">3/8</text>
+  <rect class="control" x="393" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="418" y="375" text-anchor="middle">2/8</text>
+  <rect class="control" x="449" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="474" y="375" text-anchor="middle">1/8</text>
+  <rect class="control" x="505" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="530" y="375" text-anchor="middle">1/8</text>
+  <rect class="control" x="561" y="356" width="50" height="28" rx="4"/>
+  <text class="m" x="586" y="375" text-anchor="middle">1/8</text>
+  <text class="m" x="668" y="375" text-anchor="middle">Σ=31</text>
+  <text class="t" x="24" y="414">The warp keeps looping until its last lane is done: 9 iterations × 8 lanes = 72 lane-iterations,</text>
+  <text class="t" x="24" y="432">but only 31 are useful. SIMD efficiency = 31 / 72 = 43%.</text>
+  <rect class="compute" x="720" y="100" width="14" height="14" rx="3"/>
+  <text class="s" x="740" y="111">lane runs body</text>
+  <rect class="io" x="720" y="124" width="14" height="14" rx="3"/>
+  <text class="s" x="740" y="135">lane has exited,</text>
+  <text class="s" x="740" y="149">masked off</text>
+  <rect class="control" x="720" y="172" width="14" height="14" rx="3"/>
+  <text class="s" x="740" y="183">active lanes</text>
+</svg>

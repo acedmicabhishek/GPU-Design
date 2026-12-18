@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" role="img" aria-label="An 8-bit counter in SystemVerilog and the netlist that synthesis builds from it">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="449" rx="12"/>
+  <text class="title" x="460" y="32" text-anchor="middle">From RTL to gates: an 8-bit counter</text>
+  <text class="h" x="190" y="62" text-anchor="middle">RTL (what you write)</text>
+  <rect class="io" x="20" y="74" width="340" height="216" rx="6"/>
+  <text class="m" x="36.0" y="108">// count is an 8-bit register</text>
+  <text class="m" x="36.0" y="132">always_ff @(posedge clk) begin</text>
+  <text class="m" x="50.5" y="156">if (rst)</text>
+  <text class="m" x="64.9" y="180">count &lt;= '0;</text>
+  <text class="m" x="50.5" y="204">else if (en)</text>
+  <text class="m" x="64.9" y="228">count &lt;= count + 1'b1;</text>
+  <text class="m" x="36.0" y="252">end</text>
+  <rect class="alert" x="20" y="320" width="340" height="100" rx="6"/>
+  <text class="t" x="190.0" y="352.0" text-anchor="middle">Simulation-only (testbenches)</text>
+  <text class="s" x="190.0" y="367.0" text-anchor="middle">#10 delays, $display, file I/O,</text>
+  <text class="s" x="190.0" y="382.0" text-anchor="middle">initial blocks that drive stimulus:</text>
+  <text class="s" x="190.0" y="397.0" text-anchor="middle">the simulator runs them, synthesis cannot</text>
+  <line class="wire" x1="366" y1="182" x2="416" y2="182" marker-end="url(#arrow)"/>
+  <text class="s" x="391" y="172" text-anchor="middle">synthesis</text>
+  <text class="h" x="655" y="62" text-anchor="middle">Generic netlist (what synthesis builds)</text>
+  <rect class="die" x="422" y="74" width="478" height="236" rx="6"/>
+  <rect class="compute" x="448" y="170" width="84" height="50" rx="6"/>
+  <text class="t" x="490.0" y="192.0" text-anchor="middle">+1</text>
+  <text class="s" x="490.0" y="207.0" text-anchor="middle">incrementer</text>
+  <polygon class="compute" points="560,115 600,135 600,205 560,225"/>
+  <text class="s" x="566" y="149">0</text>
+  <text class="s" x="566" y="199">1</text>
+  <polygon class="control" points="650,115 690,135 690,205 650,225"/>
+  <text class="s" x="656" y="149">0</text>
+  <text class="s" x="656" y="199">1</text>
+  <rect class="memory" x="740" y="120" width="100" height="100" rx="6"/>
+  <text class="t" x="790.0" y="167.0" text-anchor="middle">count</text>
+  <text class="s" x="790.0" y="182.0" text-anchor="middle">8 D flip-flops</text>
+  <polyline class="wire" points="740,198 750,206 740,214"/>
+  <path class="wire" d="M 860 170 L 860 296 L 434 296 L 434 145 L 558 145" marker-end="url(#arrow)"/>
+  <circle cx="434" cy="195" r="3" fill="#334E68"/>
+  <circle cx="860" cy="170" r="3" fill="#334E68"/>
+  <line class="wire" x1="434" y1="195" x2="446" y2="195" marker-end="url(#arrow)"/>
+  <line class="wire" x1="532" y1="195" x2="558" y2="195" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 600 170 L 625 170 L 625 145 L 648 145" marker-end="url(#arrow)"/>
+  <text class="m" x="626" y="199" text-anchor="end">0</text>
+  <line class="wire" x1="632" y1="195" x2="648" y2="195" marker-end="url(#arrow)"/>
+  <line class="wire" x1="690" y1="170" x2="738" y2="170" marker-end="url(#arrow)"/>
+  <line class="wire" x1="840" y1="170" x2="892" y2="170" marker-end="url(#arrow)"/>
+  <text class="m" x="878" y="160" text-anchor="middle">count</text>
+  <line class="wire" x1="580" y1="250" x2="580" y2="218" marker-end="url(#arrow)"/>
+  <text class="t" x="580" y="266" text-anchor="middle">en</text>
+  <line class="wire" x1="670" y1="250" x2="670" y2="218" marker-end="url(#arrow)"/>
+  <text class="t" x="670" y="266" text-anchor="middle">rst</text>
+  <line class="wire" x1="790" y1="250" x2="790" y2="222" marker-end="url(#arrow)"/>
+  <text class="t" x="790" y="266" text-anchor="middle">clk</text>
+  <rect class="compute" x="422" y="320" width="232" height="100" rx="6"/>
+  <text class="t" x="538.0" y="352.0" text-anchor="middle">On an FPGA (AMD 7-series)</text>
+  <text class="s" x="538.0" y="367.0" text-anchor="middle">8 FDRE flip-flops: en drives the</text>
+  <text class="s" x="538.0" y="382.0" text-anchor="middle">CE pin, rst drives the R pin;</text>
+  <text class="s" x="538.0" y="397.0" text-anchor="middle">+1 uses LUTs and a CARRY4 chain</text>
+  <rect class="io" x="668" y="320" width="232" height="100" rx="6"/>
+  <text class="t" x="784.0" y="352.0" text-anchor="middle">On an ASIC</text>
+  <text class="s" x="784.0" y="367.0" text-anchor="middle">8 D flip-flop cells,</text>
+  <text class="s" x="784.0" y="382.0" text-anchor="middle">a half-adder chain for +1,</text>
+  <text class="s" x="784.0" y="397.0" text-anchor="middle">mux or AND-OR cells for en, rst</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" width="940" height="660" role="img" aria-label="Command submission path from application through runtime, user-mode driver, kernel-mode driver, ring buffer and doorbell to the command processor, with completion reported back through a fence and interrupt">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+    <marker id="arrowrev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="659" rx="12"/>
+  <text class="title" x="470" y="30" text-anchor="middle">Submitting work and getting completion back</text>
+  <text class="h" x="30" y="70">User space</text>
+  <text class="h" x="30" y="348">Kernel space</text>
+  <text class="h" x="30" y="446">GPU</text>
+  <text class="s" x="30" y="464">(and memory it reads)</text>
+  <path class="die" d="M24,318 L916,318"/>
+  <path class="die" d="M24,426 L916,426"/>
+  <text class="s" x="470" y="312" text-anchor="middle">system call: submit</text>
+  <rect class="io" x="170" y="52" width="400" height="52" rx="6"/>
+  <text class="h" x="370" y="75.5" text-anchor="middle">Application</text>
+  <text class="s" x="370" y="90.5" text-anchor="middle">vkCmdDispatch / hipLaunchKernel / dispatchThreadgroups ...</text>
+  <rect class="control" x="170" y="128" width="400" height="52" rx="6"/>
+  <text class="h" x="370" y="151.5" text-anchor="middle">API runtime</text>
+  <text class="s" x="370" y="166.5" text-anchor="middle">checks arguments, tracks objects, picks the driver</text>
+  <rect class="control" x="170" y="204" width="400" height="84" rx="6"/>
+  <text class="h" x="370" y="228.5" text-anchor="middle">User-mode driver (UMD)</text>
+  <text class="s" x="370" y="243.5" text-anchor="middle">compiles shaders / kernels (or loads cached binaries)</text>
+  <text class="s" x="370" y="258.5" text-anchor="middle">translates API calls into hardware command packets</text>
+  <text class="s" x="370" y="273.5" text-anchor="middle">writes them into command buffers</text>
+  <rect class="control" x="170" y="336" width="400" height="72" rx="6"/>
+  <text class="h" x="370" y="362" text-anchor="middle">Kernel-mode driver (KMD)</text>
+  <text class="s" x="370" y="377" text-anchor="middle">allocates and maps GPU memory, makes it resident</text>
+  <text class="s" x="370" y="392" text-anchor="middle">schedules contexts, submits to a hardware queue</text>
+  <rect class="memory" x="170" y="444" width="400" height="52" rx="6"/>
+  <text class="h" x="370" y="467.5" text-anchor="middle">Ring buffer + doorbell</text>
+  <text class="s" x="370" y="482.5" text-anchor="middle">packets in memory; one MMIO write says new work</text>
+  <rect class="control" x="170" y="520" width="400" height="48" rx="6"/>
+  <text class="h" x="370" y="541.5" text-anchor="middle">Command processor</text>
+  <text class="s" x="370" y="556.5" text-anchor="middle">fetches and executes packets</text>
+  <rect class="compute" x="170" y="592" width="400" height="44" rx="6"/>
+  <text class="t" x="370" y="618.5" text-anchor="middle">Compute units run the workgroups</text>
+  <path class="wire" d="M370,104 L370,126" marker-end="url(#arrow)"/>
+  <path class="wire" d="M370,180 L370,202" marker-end="url(#arrow)"/>
+  <path class="wire" d="M370,288 L370,334" marker-end="url(#arrow)"/>
+  <path class="wire" d="M370,408 L370,442" marker-end="url(#arrow)"/>
+  <path class="wire" d="M370,496 L370,518" marker-end="url(#arrow)"/>
+  <path class="wire" d="M370,568 L370,590" marker-end="url(#arrow)"/>
+  <path class="wire" d="M156,246 L136,246 L136,470 L168,470" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+  <text class="s" x="132" y="380" text-anchor="end">user-mode</text>
+  <text class="s" x="132" y="394" text-anchor="end">queues</text>
+  <text class="h" x="770" y="70" text-anchor="middle">Completion path</text>
+  <rect class="io" x="640" y="128" width="260" height="52" rx="6"/>
+  <text class="t" x="770" y="151" text-anchor="middle">App's wait returns</text>
+  <text class="s" x="770" y="166" text-anchor="middle">vkWaitForFences / event sync</text>
+  <rect class="control" x="640" y="336" width="260" height="72" rx="6"/>
+  <text class="t" x="770" y="361.5" text-anchor="middle">KMD interrupt handler</text>
+  <text class="s" x="770" y="376.5" text-anchor="middle">reads fence value,</text>
+  <text class="s" x="770" y="391.5" text-anchor="middle">wakes waiting threads</text>
+  <rect class="control" x="640" y="444" width="260" height="52" rx="6"/>
+  <text class="t" x="770" y="467" text-anchor="middle">Interrupt (MSI-X)</text>
+  <text class="s" x="770" y="482" text-anchor="middle">optional, when requested</text>
+  <rect class="memory" x="640" y="520" width="260" height="48" rx="6"/>
+  <text class="t" x="770" y="541" text-anchor="middle">Fence value written</text>
+  <text class="s" x="770" y="556" text-anchor="middle">to memory: "work up to N done"</text>
+  <path class="wire" d="M570,544 L638,544" marker-end="url(#arrow)"/>
+  <path class="wire" d="M770,518 L770,498" marker-end="url(#arrow)"/>
+  <path class="wire" d="M770,442 L770,410" marker-end="url(#arrow)"/>
+  <path class="wire" d="M770,334 L770,182" marker-end="url(#arrow)"/>
+  <text class="s" x="778" y="250">signal</text>
+  <path class="wire" d="M914,544 L924,544 L924,154 L902,154" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+  <text class="s" x="920" y="300" text-anchor="end">poll</text>
+</svg>

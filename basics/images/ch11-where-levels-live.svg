@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="Where each memory level lives on a GPU chip: registers and shared memory inside compute units, L2 slices beside memory controllers, DRAM off-chip">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="499" rx="12"/>
+  <text class="title" x="460" y="32" text-anchor="middle">Where each level lives on the chip</text>
+  <rect class="die" x="25" y="50" width="650" height="352" rx="8"/>
+  <text class="s" x="35" y="66">GPU die</text>
+  <rect class="io" x="45" y="74" width="140" height="158" rx="6"/>
+  <text class="t" x="115" y="92" text-anchor="middle">Compute unit 0</text>
+  <rect class="control" x="55" y="100" width="120" height="26" rx="4"/>
+  <text class="s" x="115" y="117" text-anchor="middle">warp scheduler</text>
+  <rect class="compute" x="55" y="132" width="120" height="26" rx="4"/>
+  <text class="s" x="115" y="149" text-anchor="middle">lanes (ALU / FPU)</text>
+  <rect class="memory" x="55" y="164" width="120" height="26" rx="4"/>
+  <text class="s" x="115" y="181" text-anchor="middle">register file</text>
+  <rect class="memory" x="55" y="196" width="120" height="26" rx="4"/>
+  <text class="s" x="115" y="213" text-anchor="middle">shared memory / L1</text>
+  <rect class="io" x="205" y="74" width="140" height="158" rx="6"/>
+  <text class="t" x="275" y="92" text-anchor="middle">Compute unit 1</text>
+  <rect class="control" x="215" y="100" width="120" height="26" rx="4"/>
+  <text class="s" x="275" y="117" text-anchor="middle">warp scheduler</text>
+  <rect class="compute" x="215" y="132" width="120" height="26" rx="4"/>
+  <text class="s" x="275" y="149" text-anchor="middle">lanes (ALU / FPU)</text>
+  <rect class="memory" x="215" y="164" width="120" height="26" rx="4"/>
+  <text class="s" x="275" y="181" text-anchor="middle">register file</text>
+  <rect class="memory" x="215" y="196" width="120" height="26" rx="4"/>
+  <text class="s" x="275" y="213" text-anchor="middle">shared memory / L1</text>
+  <rect class="io" x="365" y="74" width="140" height="158" rx="6"/>
+  <text class="t" x="435" y="92" text-anchor="middle">Compute unit N-2</text>
+  <rect class="control" x="375" y="100" width="120" height="26" rx="4"/>
+  <text class="s" x="435" y="117" text-anchor="middle">warp scheduler</text>
+  <rect class="compute" x="375" y="132" width="120" height="26" rx="4"/>
+  <text class="s" x="435" y="149" text-anchor="middle">lanes (ALU / FPU)</text>
+  <rect class="memory" x="375" y="164" width="120" height="26" rx="4"/>
+  <text class="s" x="435" y="181" text-anchor="middle">register file</text>
+  <rect class="memory" x="375" y="196" width="120" height="26" rx="4"/>
+  <text class="s" x="435" y="213" text-anchor="middle">shared memory / L1</text>
+  <rect class="io" x="525" y="74" width="140" height="158" rx="6"/>
+  <text class="t" x="595" y="92" text-anchor="middle">Compute unit N-1</text>
+  <rect class="control" x="535" y="100" width="120" height="26" rx="4"/>
+  <text class="s" x="595" y="117" text-anchor="middle">warp scheduler</text>
+  <rect class="compute" x="535" y="132" width="120" height="26" rx="4"/>
+  <text class="s" x="595" y="149" text-anchor="middle">lanes (ALU / FPU)</text>
+  <rect class="memory" x="535" y="164" width="120" height="26" rx="4"/>
+  <text class="s" x="595" y="181" text-anchor="middle">register file</text>
+  <rect class="memory" x="535" y="196" width="120" height="26" rx="4"/>
+  <text class="s" x="595" y="213" text-anchor="middle">shared memory / L1</text>
+  <text class="h" x="355" y="160" text-anchor="middle">...</text>
+  <text class="h" x="355" y="339" text-anchor="middle">...</text>
+  <rect class="io" x="45" y="262" width="620" height="32" rx="6"/>
+  <text class="t" x="355" y="283" text-anchor="middle">On-chip interconnect (crossbar or network-on-chip)</text>
+  <path class="wire" d="M115,232 L115,260" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M275,232 L275,260" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M435,232 L435,260" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M595,232 L595,260" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="wire" d="M115,294 L115,318" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="55" y="320" width="120" height="28" rx="5"/>
+  <text class="t" x="115" y="339" text-anchor="middle">L2 slice 0</text>
+  <path class="wire" d="M115,348 L115,360"/>
+  <rect class="control" x="55" y="360" width="120" height="28" rx="5"/>
+  <text class="t" x="115" y="379" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M115,388 L115,422" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="55" y="424" width="120" height="30" rx="5"/>
+  <text class="t" x="115" y="444" text-anchor="middle">DRAM chips</text>
+  <path class="wire" d="M275,294 L275,318" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="215" y="320" width="120" height="28" rx="5"/>
+  <text class="t" x="275" y="339" text-anchor="middle">L2 slice 1</text>
+  <path class="wire" d="M275,348 L275,360"/>
+  <rect class="control" x="215" y="360" width="120" height="28" rx="5"/>
+  <text class="t" x="275" y="379" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M275,388 L275,422" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="215" y="424" width="120" height="30" rx="5"/>
+  <text class="t" x="275" y="444" text-anchor="middle">DRAM chips</text>
+  <path class="wire" d="M435,294 L435,318" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="375" y="320" width="120" height="28" rx="5"/>
+  <text class="t" x="435" y="339" text-anchor="middle">L2 slice M-2</text>
+  <path class="wire" d="M435,348 L435,360"/>
+  <rect class="control" x="375" y="360" width="120" height="28" rx="5"/>
+  <text class="t" x="435" y="379" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M435,388 L435,422" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="375" y="424" width="120" height="30" rx="5"/>
+  <text class="t" x="435" y="444" text-anchor="middle">DRAM chips</text>
+  <path class="wire" d="M595,294 L595,318" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="535" y="320" width="120" height="28" rx="5"/>
+  <text class="t" x="595" y="339" text-anchor="middle">L2 slice M-1</text>
+  <path class="wire" d="M595,348 L595,360"/>
+  <rect class="control" x="535" y="360" width="120" height="28" rx="5"/>
+  <text class="t" x="595" y="379" text-anchor="middle">memory controller</text>
+  <path class="wire" d="M595,388 L595,422" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="535" y="424" width="120" height="30" rx="5"/>
+  <text class="t" x="595" y="444" text-anchor="middle">DRAM chips</text>
+  <text class="h" x="700" y="110">Inside each compute unit</text>
+  <text class="s" x="700" y="128">registers: private to one thread</text>
+  <text class="s" x="700" y="144">shared memory: one workgroup</text>
+  <text class="s" x="700" y="160">L1: all warps on this unit</text>
+  <text class="s" x="700" y="176">latency: a few to tens of cycles</text>
+  <text class="h" x="700" y="320">Chip-wide</text>
+  <text class="s" x="700" y="338">L2: shared by every compute unit;</text>
+  <text class="s" x="700" y="354">each address lives in one slice</text>
+  <text class="s" x="700" y="370">latency: hundreds of cycles</text>
+  <text class="h" x="700" y="436">Off-chip</text>
+  <text class="s" x="700" y="454">global memory, gigabytes</text>
+  <text class="s" x="700" y="470">latency: hundreds of ns</text>
+  <rect class="compute" x="45" y="467" width="14" height="14" rx="3"/>
+  <text class="s" x="65" y="478">execution</text>
+  <rect class="memory" x="155" y="467" width="14" height="14" rx="3"/>
+  <text class="s" x="175" y="478">on-chip SRAM</text>
+  <rect class="control" x="290" y="467" width="14" height="14" rx="3"/>
+  <text class="s" x="310" y="478">control</text>
+  <rect class="io" x="385" y="467" width="14" height="14" rx="3"/>
+  <text class="s" x="405" y="478">interconnect / off-chip</text>
+</svg>

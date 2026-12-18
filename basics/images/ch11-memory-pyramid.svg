@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="GPU memory hierarchy pyramid with illustrative capacity, latency and bandwidth per level">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="439" rx="12"/>
+  <text class="title" x="480" y="32" text-anchor="middle">The GPU memory hierarchy: each level trades capacity for speed</text>
+  <text class="h" x="210" y="62" text-anchor="middle">Level</text>
+  <text class="h" x="440" y="62">Capacity</text>
+  <text class="h" x="650" y="62">Latency (load to use)</text>
+  <text class="h" x="815" y="62">Bandwidth (chip)</text>
+  <polygon class="memory" points="190,80 230,80 270,152 150,152"/>
+  <text class="h" x="210" y="118" text-anchor="middle">Registers</text>
+  <text class="s" x="210" y="135" text-anchor="middle">private to a thread</text>
+  <text class="t" x="440" y="115">~256 KiB per compute unit</text>
+  <text class="s" x="440" y="132">tens of MiB per chip</text>
+  <text class="t" x="650" y="115">~1 cycle</text>
+  <text class="s" x="650" y="132">part of the pipeline</text>
+  <text class="t" x="815" y="115">~100 TB/s</text>
+  <text class="s" x="815" y="132">3 operands per lane</text>
+  <polygon class="memory" points="150,152 270,152 310,224 110,224"/>
+  <text class="h" x="210" y="190" text-anchor="middle">Shared mem / L1</text>
+  <text class="s" x="210" y="207" text-anchor="middle">one per compute unit</text>
+  <text class="t" x="440" y="187">64-256 KiB per</text>
+  <text class="s" x="440" y="204">compute unit</text>
+  <text class="t" x="650" y="193">~20-40 cycles</text>
+  <text class="t" x="815" y="187">~10-30 TB/s</text>
+  <text class="s" x="815" y="204">~128 B/cycle per unit</text>
+  <polygon class="memory" points="110,224 310,224 350,296 70,296"/>
+  <text class="h" x="210" y="262" text-anchor="middle">L2 cache</text>
+  <text class="s" x="210" y="279" text-anchor="middle">shared by the whole chip</text>
+  <text class="t" x="440" y="265">4-100 MiB per chip</text>
+  <text class="t" x="650" y="265">~150-300 cycles</text>
+  <text class="t" x="815" y="265">~3-10 TB/s</text>
+  <polygon class="io" points="70,296 350,296 390,368 30,368"/>
+  <text class="h" x="210" y="334" text-anchor="middle">DRAM (global memory)</text>
+  <text class="s" x="210" y="351" text-anchor="middle">off-chip: GDDR, HBM, LPDDR</text>
+  <text class="t" x="440" y="337">8-192 GB</text>
+  <text class="t" x="650" y="331">~400-800 cycles</text>
+  <text class="s" x="650" y="348">(hundreds of ns)</text>
+  <text class="t" x="815" y="337">~0.5-5 TB/s</text>
+  <path class="wire" d="M412,350 L412,92" marker-end="url(#arrow)"/>
+  <text class="s" x="404" y="225" text-anchor="middle" transform="rotate(-90 404 225)">faster, smaller</text>
+  <text class="s" x="480" y="392" text-anchor="middle">Up the pyramid: smaller, faster, closer to the lanes.  Down: larger, slower, shared by more threads.</text>
+  <text class="s" x="480" y="412" text-anchor="middle">All numbers are illustrative orders of magnitude for a large current GPU, not the figures of any one product.</text>
+</svg>

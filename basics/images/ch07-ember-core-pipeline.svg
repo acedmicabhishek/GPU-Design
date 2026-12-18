@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Ember compute core pipeline: fetch, decode, issue, register read, execute, writeback">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="559" rx="12"/>
+
+  <text class="title" x="480" y="26" text-anchor="middle">Ember core: six stages, one warp-instruction issued per cycle</text>
+  <rect class="io" x="20" y="38" width="140" height="26" rx="6"/>
+  <text class="h" x="90" y="55.5" text-anchor="middle">F · Fetch</text>
+  <rect class="io" x="184" y="38" width="120" height="26" rx="6"/>
+  <text class="h" x="244" y="55.5" text-anchor="middle">D · Decode</text>
+  <rect class="io" x="328" y="38" width="150" height="26" rx="6"/>
+  <text class="h" x="403" y="55.5" text-anchor="middle">I · Issue</text>
+  <rect class="io" x="502" y="38" width="120" height="26" rx="6"/>
+  <text class="h" x="562" y="55.5" text-anchor="middle">R · Reg read</text>
+  <rect class="io" x="656" y="38" width="160" height="26" rx="6"/>
+  <text class="h" x="736" y="55.5" text-anchor="middle">X · Execute</text>
+  <rect class="io" x="840" y="38" width="100" height="26" rx="6"/>
+  <text class="h" x="890" y="55.5" text-anchor="middle">W · Writeback</text>
+  <text class="s" x="380" y="80" text-anchor="middle">branch outcome: new PC, active mask, SIMT stack push/pop</text>
+  <polyline class="wire" points="736,100 736,86 90,86 90,100" marker-end="url(#arrow)"/>
+  <rect class="control" x="20" y="100" width="140" height="62" rx="6"/>
+  <text class="t" x="90" y="120.5" text-anchor="middle">Warp state ×8</text>
+  <text class="s" x="90" y="135.5" text-anchor="middle">PC, active mask,</text>
+  <text class="s" x="90" y="150.5" text-anchor="middle">SIMT stack (16)</text>
+  <rect class="control" x="20" y="176" width="140" height="46" rx="6"/>
+  <text class="t" x="90" y="196" text-anchor="middle">Fetch picker</text>
+  <text class="s" x="90" y="211" text-anchor="middle">RR, empty buffer</text>
+  <rect class="memory" x="20" y="236" width="140" height="46" rx="6"/>
+  <text class="t" x="90" y="256" text-anchor="middle">I-cache</text>
+  <text class="s" x="90" y="271" text-anchor="middle">4 KiB, direct-mapped</text>
+  <polyline class="wire" points="90,162 90,176" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="90,222 90,236" marker-end="url(#arrow)"/>
+  <rect class="control" x="184" y="236" width="120" height="46" rx="6"/>
+  <text class="t" x="244" y="256" text-anchor="middle">Decode</text>
+  <text class="s" x="244" y="271" text-anchor="middle">fields, unit, regs</text>
+  <polyline class="wire" points="160,259 184,259" marker-end="url(#arrow)"/>
+  <rect class="control" x="184" y="300" width="120" height="70" rx="6"/>
+  <text class="t" x="244" y="318" text-anchor="middle">Instr. buffers</text>
+  <text class="s" x="244" y="334" text-anchor="middle">1 entry per warp</text>
+  <rect class="io" x="193" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="206" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="219" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="232" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="245" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="258" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="271" y="343" width="11" height="14" rx="2"/>
+  <rect class="io" x="284" y="343" width="11" height="14" rx="2"/>
+  <polyline class="wire" points="244,282 244,300" marker-end="url(#arrow)"/>
+  <rect class="control" x="328" y="150" width="150" height="50" rx="6"/>
+  <text class="t" x="403" y="172" text-anchor="middle">Scoreboard</text>
+  <text class="s" x="403" y="187" text-anchor="middle">8 warps × 32 bits</text>
+  <rect class="control" x="328" y="300" width="150" height="70" rx="6"/>
+  <text class="t" x="403" y="324.5" text-anchor="middle">Warp scheduler</text>
+  <text class="s" x="403" y="339.5" text-anchor="middle">loose round-robin,</text>
+  <text class="s" x="403" y="354.5" text-anchor="middle">one warp per cycle</text>
+  <rect class="control" x="328" y="390" width="150" height="50" rx="6"/>
+  <text class="t" x="403" y="404.5" text-anchor="middle">Ready if:</text>
+  <text class="s" x="403" y="419.5" text-anchor="middle">regs clear, unit free,</text>
+  <text class="s" x="403" y="434.5" text-anchor="middle">not at a barrier</text>
+  <polyline class="wire" points="304,335 328,335" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="403,200 403,300" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="403,390 403,370" marker-end="url(#arrow)"/>
+  <rect class="memory" x="502" y="150" width="120" height="290" rx="6"/>
+  <text class="t" x="562" y="262" text-anchor="middle">Register file</text>
+  <text class="s" x="562" y="280" text-anchor="middle">8 lane slices</text>
+  <text class="s" x="562" y="296" text-anchor="middle">× 3 BRAM copies</text>
+  <text class="s" x="562" y="318" text-anchor="middle">read ports:</text>
+  <text class="s" x="562" y="334" text-anchor="middle">rs1, rs2, rs3</text>
+  <text class="s" x="562" y="356" text-anchor="middle">8 KiB logical</text>
+  <polyline class="wire" points="478,335 502,335" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="622,250 639,250"/>
+  <polyline class="wire" points="639,123 639,303"/>
+  <rect class="control" x="656" y="100" width="160" height="46" rx="6"/>
+  <text class="t" x="736" y="120" text-anchor="middle">Branch unit</text>
+  <text class="s" x="736" y="135" text-anchor="middle">PC, mask, SIMT stack</text>
+  <polyline class="wire" points="639,123 656,123" marker-end="url(#arrow)"/>
+  <rect class="compute" x="656" y="160" width="160" height="46" rx="6"/>
+  <text class="t" x="736" y="180" text-anchor="middle">ALU × 8 lanes</text>
+  <text class="s" x="736" y="195" text-anchor="middle">integer, 1 cycle</text>
+  <polyline class="wire" points="639,183 656,183" marker-end="url(#arrow)"/>
+  <rect class="compute" x="656" y="220" width="160" height="46" rx="6"/>
+  <text class="t" x="736" y="240" text-anchor="middle">FPU × 8 lanes</text>
+  <text class="s" x="736" y="255" text-anchor="middle">FP32, 4-stage pipe</text>
+  <polyline class="wire" points="639,243 656,243" marker-end="url(#arrow)"/>
+  <rect class="compute" x="656" y="280" width="160" height="46" rx="6"/>
+  <text class="t" x="736" y="300" text-anchor="middle">LSU + coalescer</text>
+  <text class="s" x="736" y="315" text-anchor="middle">variable latency</text>
+  <polyline class="wire" points="639,303 656,303" marker-end="url(#arrow)"/>
+  <rect class="memory" x="840" y="160" width="100" height="166" rx="6"/>
+  <text class="t" x="890" y="220" text-anchor="middle">RF write</text>
+  <text class="s" x="890" y="238" text-anchor="middle">1 port per</text>
+  <text class="s" x="890" y="254" text-anchor="middle">lane slice;</text>
+  <text class="s" x="890" y="274" text-anchor="middle">clears the</text>
+  <text class="s" x="890" y="290" text-anchor="middle">scoreboard bit</text>
+  <polyline class="wire" points="816,183 840,183" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="816,243 840,243" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="816,303 840,303" marker-end="url(#arrow)"/>
+  <rect class="memory" x="640" y="380" width="140" height="50" rx="6"/>
+  <text class="t" x="710" y="402" text-anchor="middle">Shared memory</text>
+  <text class="s" x="710" y="417" text-anchor="middle">16 KiB, 8 banks</text>
+  <rect class="memory" x="796" y="380" width="144" height="50" rx="6"/>
+  <text class="t" x="868" y="402" text-anchor="middle">L1 D-cache</text>
+  <text class="s" x="868" y="417" text-anchor="middle">4 KiB, write-through</text>
+  <polyline class="wire" points="700,326 700,380" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="800,326 800,380" marker-end="url(#arrow)"/>
+  <rect class="io" x="328" y="460" width="294" height="46" rx="6"/>
+  <text class="t" x="475" y="480" text-anchor="middle">Memory arbiter (all cores)</text>
+  <text class="s" x="475" y="495" text-anchor="middle">→ atomic unit → DRAM controller</text>
+  <polyline class="wire" points="868,430 868,483 622,483" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <polyline class="wire" points="90,282 90,483 328,483" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="control" x="230" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="254" y="539">Control</text>
+  <rect class="compute" x="330.3" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="354.3" y="539">Execution</text>
+  <rect class="memory" x="444.4" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="468.4" y="539">Storage</text>
+  <rect class="io" x="544.7" y="526" width="16" height="16" rx="3"/>
+  <text class="t" x="568.7" y="539">Shared / off-core</text>
+</svg>

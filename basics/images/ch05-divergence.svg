@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="920" height="444" role="img" aria-label="Lane-by-lane execution of an if/else: lanes with x &gt; 0 run the then path while the others are masked, then the else path runs, then all lanes rejoin">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="443" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">A warp of 8 lanes runs: if (x &gt; 0) { y = x * 2; y = y + 1; } else { y = -x; }</text>
+  <text class="s" x="20" y="62">slot</text>
+  <text class="s" x="60" y="62">instruction</text>
+  <text class="h" x="280" y="62" text-anchor="middle">lane 0</text>
+  <text class="h" x="340" y="62" text-anchor="middle">lane 1</text>
+  <text class="h" x="400" y="62" text-anchor="middle">lane 2</text>
+  <text class="h" x="460" y="62" text-anchor="middle">lane 3</text>
+  <text class="h" x="520" y="62" text-anchor="middle">lane 4</text>
+  <text class="h" x="580" y="62" text-anchor="middle">lane 5</text>
+  <text class="h" x="640" y="62" text-anchor="middle">lane 6</text>
+  <text class="h" x="700" y="62" text-anchor="middle">lane 7</text>
+  <text class="s" x="750" y="62">active lanes</text>
+  <text class="t" x="30" y="96">1</text>
+  <text class="m" x="60" y="96">x = in[i]</text>
+  <rect class="compute" x="254" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="280" y="96" text-anchor="middle">3</text>
+  <rect class="compute" x="314" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="340" y="96" text-anchor="middle">-1</text>
+  <rect class="compute" x="374" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="400" y="96" text-anchor="middle">4</text>
+  <rect class="compute" x="434" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="460" y="96" text-anchor="middle">-1</text>
+  <rect class="compute" x="494" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="520" y="96" text-anchor="middle">-5</text>
+  <rect class="compute" x="554" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="580" y="96" text-anchor="middle">9</text>
+  <rect class="compute" x="614" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="640" y="96" text-anchor="middle">-2</text>
+  <rect class="compute" x="674" y="74" width="52" height="34" rx="4"/>
+  <text class="m" x="700" y="96" text-anchor="middle">6</text>
+  <text class="t" x="790" y="96" text-anchor="middle">8 / 8</text>
+  <text class="t" x="30" y="138">2</text>
+  <text class="m" x="60" y="138">c = (x &gt; 0)</text>
+  <rect class="compute" x="254" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="280" y="138" text-anchor="middle">1</text>
+  <rect class="compute" x="314" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="340" y="138" text-anchor="middle">0</text>
+  <rect class="compute" x="374" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="400" y="138" text-anchor="middle">1</text>
+  <rect class="compute" x="434" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="460" y="138" text-anchor="middle">0</text>
+  <rect class="compute" x="494" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="520" y="138" text-anchor="middle">0</text>
+  <rect class="compute" x="554" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="580" y="138" text-anchor="middle">1</text>
+  <rect class="compute" x="614" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="640" y="138" text-anchor="middle">0</text>
+  <rect class="compute" x="674" y="116" width="52" height="34" rx="4"/>
+  <text class="m" x="700" y="138" text-anchor="middle">1</text>
+  <text class="t" x="790" y="138" text-anchor="middle">8 / 8</text>
+  <text class="t" x="30" y="180">3</text>
+  <text class="m" x="60" y="180">branch on c</text>
+  <rect class="compute" x="254" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="280" y="180" text-anchor="middle">T</text>
+  <rect class="compute" x="314" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="340" y="180" text-anchor="middle">F</text>
+  <rect class="compute" x="374" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="400" y="180" text-anchor="middle">T</text>
+  <rect class="compute" x="434" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="460" y="180" text-anchor="middle">F</text>
+  <rect class="compute" x="494" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="520" y="180" text-anchor="middle">F</text>
+  <rect class="compute" x="554" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="580" y="180" text-anchor="middle">T</text>
+  <rect class="compute" x="614" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="640" y="180" text-anchor="middle">F</text>
+  <rect class="compute" x="674" y="158" width="52" height="34" rx="4"/>
+  <text class="m" x="700" y="180" text-anchor="middle">T</text>
+  <text class="t" x="790" y="180" text-anchor="middle">8 / 8</text>
+  <text class="t" x="30" y="222">4</text>
+  <text class="m" x="60" y="222">then: y = x * 2</text>
+  <rect class="compute" x="254" y="200" width="52" height="34" rx="4"/>
+  <text class="m" x="280" y="222" text-anchor="middle">6</text>
+  <rect class="io" x="314" y="200" width="52" height="34" rx="4"/>
+  <rect class="compute" x="374" y="200" width="52" height="34" rx="4"/>
+  <text class="m" x="400" y="222" text-anchor="middle">8</text>
+  <rect class="io" x="434" y="200" width="52" height="34" rx="4"/>
+  <rect class="io" x="494" y="200" width="52" height="34" rx="4"/>
+  <rect class="compute" x="554" y="200" width="52" height="34" rx="4"/>
+  <text class="m" x="580" y="222" text-anchor="middle">18</text>
+  <rect class="io" x="614" y="200" width="52" height="34" rx="4"/>
+  <rect class="compute" x="674" y="200" width="52" height="34" rx="4"/>
+  <text class="m" x="700" y="222" text-anchor="middle">12</text>
+  <text class="t" x="790" y="222" text-anchor="middle">4 / 8</text>
+  <text class="t" x="30" y="264">5</text>
+  <text class="m" x="60" y="264">then: y = y + 1</text>
+  <rect class="compute" x="254" y="242" width="52" height="34" rx="4"/>
+  <text class="m" x="280" y="264" text-anchor="middle">7</text>
+  <rect class="io" x="314" y="242" width="52" height="34" rx="4"/>
+  <rect class="compute" x="374" y="242" width="52" height="34" rx="4"/>
+  <text class="m" x="400" y="264" text-anchor="middle">9</text>
+  <rect class="io" x="434" y="242" width="52" height="34" rx="4"/>
+  <rect class="io" x="494" y="242" width="52" height="34" rx="4"/>
+  <rect class="compute" x="554" y="242" width="52" height="34" rx="4"/>
+  <text class="m" x="580" y="264" text-anchor="middle">19</text>
+  <rect class="io" x="614" y="242" width="52" height="34" rx="4"/>
+  <rect class="compute" x="674" y="242" width="52" height="34" rx="4"/>
+  <text class="m" x="700" y="264" text-anchor="middle">13</text>
+  <text class="t" x="790" y="264" text-anchor="middle">4 / 8</text>
+  <text class="t" x="30" y="306">6</text>
+  <text class="m" x="60" y="306">else: y = -x</text>
+  <rect class="io" x="254" y="284" width="52" height="34" rx="4"/>
+  <rect class="compute" x="314" y="284" width="52" height="34" rx="4"/>
+  <text class="m" x="340" y="306" text-anchor="middle">1</text>
+  <rect class="io" x="374" y="284" width="52" height="34" rx="4"/>
+  <rect class="compute" x="434" y="284" width="52" height="34" rx="4"/>
+  <text class="m" x="460" y="306" text-anchor="middle">1</text>
+  <rect class="compute" x="494" y="284" width="52" height="34" rx="4"/>
+  <text class="m" x="520" y="306" text-anchor="middle">5</text>
+  <rect class="io" x="554" y="284" width="52" height="34" rx="4"/>
+  <rect class="compute" x="614" y="284" width="52" height="34" rx="4"/>
+  <text class="m" x="640" y="306" text-anchor="middle">2</text>
+  <rect class="io" x="674" y="284" width="52" height="34" rx="4"/>
+  <text class="t" x="790" y="306" text-anchor="middle">4 / 8</text>
+  <text class="t" x="30" y="348">7</text>
+  <text class="m" x="60" y="348">join: out[i] = y</text>
+  <rect class="compute" x="254" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="280" y="348" text-anchor="middle">7</text>
+  <rect class="compute" x="314" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="340" y="348" text-anchor="middle">1</text>
+  <rect class="compute" x="374" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="400" y="348" text-anchor="middle">9</text>
+  <rect class="compute" x="434" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="460" y="348" text-anchor="middle">1</text>
+  <rect class="compute" x="494" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="520" y="348" text-anchor="middle">5</text>
+  <rect class="compute" x="554" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="580" y="348" text-anchor="middle">19</text>
+  <rect class="compute" x="614" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="640" y="348" text-anchor="middle">2</text>
+  <rect class="compute" x="674" y="326" width="52" height="34" rx="4"/>
+  <text class="m" x="700" y="348" text-anchor="middle">13</text>
+  <text class="t" x="790" y="348" text-anchor="middle">8 / 8</text>
+  <path class="wire" d="M832,200 L840,200 L840,318 L832,318"/>
+  <text class="s" x="848" y="253">divergent</text>
+  <text class="s" x="848" y="268">region</text>
+  <text class="t" x="30" y="392">Divergent region: 3 issue slots × 8 lanes = 24 lane-slots, of which 4 + 4 + 4 = 12 do useful work (50%).</text>
+  <rect class="compute" x="30" y="408" width="16" height="16" rx="3"/>
+  <text class="t" x="54" y="421">active lane (value it computes)</text>
+  <rect class="io" x="300" y="408" width="16" height="16" rx="3"/>
+  <text class="t" x="324" y="421">masked-off lane (idle this slot)</text>
+</svg>

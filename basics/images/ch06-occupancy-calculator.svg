@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Occupancy calculator: registers allow 6 workgroups, shared memory 5, warp slots 6, workgroup slots 16; the minimum, 5 workgroups or 40 of 48 warps, gives 83% occupancy">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="469" rx="12"/>
+  <text class="title" x="450" y="30" text-anchor="middle">Occupancy calculator: how many workgroups fit on one compute unit?</text>
+  <rect class="io" x="24" y="48" width="412" height="104" rx="6"/>
+  <text class="h" x="40" y="70">Compute unit (illustrative hardware)</text>
+  <text class="t" x="40" y="92">65,536 32-bit registers</text>
+  <text class="t" x="40" y="111">64 KiB shared memory</text>
+  <text class="t" x="40" y="130">48 warp slots,  16 workgroup slots</text>
+  <rect class="compute" x="464" y="48" width="412" height="104" rx="6"/>
+  <text class="h" x="480" y="70">Kernel (reported by the compiler)</text>
+  <text class="t" x="480" y="92">256 threads per workgroup = 8 warps of 32</text>
+  <text class="t" x="480" y="111">40 registers per thread</text>
+  <text class="t" x="480" y="130">12 KiB shared memory per workgroup</text>
+  <text class="s" x="400" y="182">workgroups that fit (one box = one workgroup)</text>
+  <text class="t" x="24" y="209">Registers</text>
+  <text class="s" x="160" y="209">65,536 ÷ (256 × 40) = 6.4</text>
+  <rect class="compute" x="401" y="194" width="22" height="22" rx="3"/>
+  <rect class="compute" x="427" y="194" width="22" height="22" rx="3"/>
+  <rect class="compute" x="453" y="194" width="22" height="22" rx="3"/>
+  <rect class="compute" x="479" y="194" width="22" height="22" rx="3"/>
+  <rect class="compute" x="505" y="194" width="22" height="22" rx="3"/>
+  <rect class="compute" x="531" y="194" width="22" height="22" rx="3"/>
+  <text class="t" x="826" y="210">→ 6</text>
+  <text class="h" x="24" y="245">Shared memory</text>
+  <text class="s" x="160" y="245">64 KiB ÷ 12 KiB = 5.3</text>
+  <rect class="alert" x="401" y="230" width="22" height="22" rx="3"/>
+  <rect class="alert" x="427" y="230" width="22" height="22" rx="3"/>
+  <rect class="alert" x="453" y="230" width="22" height="22" rx="3"/>
+  <rect class="alert" x="479" y="230" width="22" height="22" rx="3"/>
+  <rect class="alert" x="505" y="230" width="22" height="22" rx="3"/>
+  <text class="h" x="826" y="246">→ 5</text>
+  <text class="s" x="536" y="245">← the limiter</text>
+  <text class="t" x="24" y="281">Warp slots</text>
+  <text class="s" x="160" y="281">48 ÷ 8 = 6</text>
+  <rect class="compute" x="401" y="266" width="22" height="22" rx="3"/>
+  <rect class="compute" x="427" y="266" width="22" height="22" rx="3"/>
+  <rect class="compute" x="453" y="266" width="22" height="22" rx="3"/>
+  <rect class="compute" x="479" y="266" width="22" height="22" rx="3"/>
+  <rect class="compute" x="505" y="266" width="22" height="22" rx="3"/>
+  <rect class="compute" x="531" y="266" width="22" height="22" rx="3"/>
+  <text class="t" x="826" y="282">→ 6</text>
+  <text class="t" x="24" y="317">Workgroup slots</text>
+  <text class="s" x="160" y="317">hardware maximum</text>
+  <rect class="compute" x="401" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="427" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="453" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="479" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="505" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="531" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="557" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="583" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="609" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="635" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="661" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="687" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="713" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="739" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="765" y="302" width="22" height="22" rx="3"/>
+  <rect class="compute" x="791" y="302" width="22" height="22" rx="3"/>
+  <text class="t" x="826" y="318">→ 16</text>
+  <rect class="control" x="24" y="346" width="852" height="64" rx="6"/>
+  <text class="t" x="450" y="372" text-anchor="middle">Resident workgroups = min(6, 5, 6, 16) = 5  →  5 × 8 = 40 warps</text>
+  <text class="t" x="450" y="392" text-anchor="middle">Occupancy = 40 resident warps ÷ 48 warp slots = 83%</text>
+  <text class="s" x="24" y="436">What-if: at 64 registers per thread, registers allow 65,536 ÷ 16,384 = 4 workgroups (32 warps, 67%) and become the limiter.</text>
+</svg>

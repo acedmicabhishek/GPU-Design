@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="Scoreboard with one pending bit per register per warp; warp 3's next instruction FADD r7, r4, r5 is not ready because r4 still has a load in flight">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="399" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">Scoreboard: one pending-write bit per register per warp (8 warps × 32 registers)</text>
+  <text class="s" x="90" y="70" text-anchor="middle">r0</text>
+  <text class="s" x="138" y="70" text-anchor="middle">r4</text>
+  <text class="s" x="186" y="70" text-anchor="middle">r8</text>
+  <text class="s" x="234" y="70" text-anchor="middle">r12</text>
+  <text class="s" x="282" y="70" text-anchor="middle">r16</text>
+  <text class="s" x="330" y="70" text-anchor="middle">r20</text>
+  <text class="s" x="378" y="70" text-anchor="middle">r24</text>
+  <text class="s" x="426" y="70" text-anchor="middle">r28</text>
+  <text class="t" x="24" y="92">warp 0</text>
+  <rect class="io" x="85" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="78" width="10" height="18" rx="2"/>
+  <rect class="alert" x="157" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="78" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="78" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="114">warp 1</text>
+  <rect class="io" x="85" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="100" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="100" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="136">warp 2</text>
+  <rect class="io" x="85" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="122" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="122" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="158">warp 3</text>
+  <rect class="io" x="85" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="144" width="10" height="18" rx="2"/>
+  <rect class="alert" x="133" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="144" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="144" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="180">warp 4</text>
+  <rect class="io" x="85" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="166" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="166" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="202">warp 5</text>
+  <rect class="io" x="85" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="188" width="10" height="18" rx="2"/>
+  <rect class="alert" x="241" y="188" width="10" height="18" rx="2"/>
+  <rect class="alert" x="253" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="188" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="188" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="224">warp 6</text>
+  <rect class="io" x="85" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="210" width="10" height="18" rx="2"/>
+  <rect class="alert" x="181" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="325" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="210" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="210" width="10" height="18" rx="2"/>
+  <text class="t" x="24" y="246">warp 7</text>
+  <rect class="io" x="85" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="97" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="109" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="121" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="133" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="145" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="157" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="169" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="181" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="193" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="205" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="217" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="229" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="241" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="253" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="265" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="277" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="289" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="301" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="313" y="232" width="10" height="18" rx="2"/>
+  <rect class="alert" x="325" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="337" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="349" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="361" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="373" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="385" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="397" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="409" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="421" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="433" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="445" y="232" width="10" height="18" rx="2"/>
+  <rect class="io" x="457" y="232" width="10" height="18" rx="2"/>
+  <rect class="die" x="81" y="141" width="390" height="24" rx="4"/>
+  <text class="s" x="24" y="270">A set bit: an instruction that writes this register</text>
+  <text class="s" x="24" y="285">has issued but has not yet written back.</text>
+  <text class="h" x="520" y="70">Can warp 3 issue its next instruction?</text>
+  <rect class="control" x="520" y="84" width="230" height="36" rx="6"/>
+  <text class="m" x="635" y="107" text-anchor="middle">FADD r7, r4, r5</text>
+  <text class="s" x="760" y="106">instruction buffer</text>
+  <rect class="io" x="560" y="146" width="120" height="28" rx="4"/>
+  <text class="m" x="620" y="164" text-anchor="middle">r7 (dest): 0</text>
+  <line class="wire" x1="682" y1="160" x2="734" y2="176" marker-end="url(#arrow)"/>
+  <rect class="alert" x="560" y="186" width="120" height="28" rx="4"/>
+  <text class="m" x="620" y="204" text-anchor="middle">r4 (src): 1</text>
+  <line class="wire" x1="682" y1="200" x2="734" y2="186" marker-end="url(#arrow)"/>
+  <rect class="io" x="560" y="226" width="120" height="28" rx="4"/>
+  <text class="m" x="620" y="244" text-anchor="middle">r5 (src): 0</text>
+  <line class="wire" x1="682" y1="240" x2="734" y2="196" marker-end="url(#arrow)"/>
+  <path class="wire" d="M540,120 L540,240 "/>
+  <line class="wire" x1="540" y1="160" x2="558" y2="160" marker-end="url(#arrow)"/>
+  <line class="wire" x1="540" y1="200" x2="558" y2="200" marker-end="url(#arrow)"/>
+  <line class="wire" x1="540" y1="240" x2="558" y2="240" marker-end="url(#arrow)"/>
+  <rect class="control" x="736" y="166" width="54" height="40" rx="6"/>
+  <text class="t" x="763" y="191" text-anchor="middle">OR</text>
+  <line class="wire" x1="792" y1="186" x2="816" y2="186" marker-end="url(#arrow)"/>
+  <rect class="alert" x="818" y="166" width="74" height="40" rx="6"/>
+  <text class="t" x="855" y="184" text-anchor="middle">1: stall</text>
+  <text class="s" x="855" y="198" text-anchor="middle">not ready</text>
+  <text class="s" x="520" y="278">Checking the destination too prevents a write-after-write</text>
+  <text class="s" x="520" y="293">hazard with an older instruction still in flight.</text>
+  <text class="h" x="24" y="318">Life of one bit (warp 3, r4)</text>
+  <rect class="control" x="24" y="330" width="196" height="46" rx="6"/>
+  <text class="t" x="122" y="349" text-anchor="middle">LDW r4 issues</text>
+  <text class="s" x="122" y="366" text-anchor="middle">set bit r4</text>
+  <line class="wire" x1="222" y1="353" x2="246" y2="353" marker-end="url(#arrow)"/>
+  <rect class="memory" x="248" y="330" width="196" height="46" rx="6"/>
+  <text class="t" x="346" y="349" text-anchor="middle">load in flight</text>
+  <text class="s" x="346" y="366" text-anchor="middle">bit stays 1; warp 3 stalls</text>
+  <line class="wire" x1="446" y1="353" x2="470" y2="353" marker-end="url(#arrow)"/>
+  <rect class="compute" x="472" y="330" width="196" height="46" rx="6"/>
+  <text class="t" x="570" y="349" text-anchor="middle">data written back</text>
+  <text class="s" x="570" y="366" text-anchor="middle">clear bit r4</text>
+  <line class="wire" x1="670" y1="353" x2="694" y2="353" marker-end="url(#arrow)"/>
+  <rect class="control" x="696" y="330" width="196" height="46" rx="6"/>
+  <text class="t" x="794" y="349" text-anchor="middle">FADD can issue</text>
+  <text class="s" x="794" y="366" text-anchor="middle">all bits are 0</text>
+</svg>

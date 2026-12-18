@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="CPU versus GPU: how each spends its chip area">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="409" rx="12"/>
+
+  <!-- ===== CPU ===== -->
+  <text class="title" x="225" y="38" text-anchor="middle">CPU: a few powerful cores, built for latency</text>
+  <rect class="die" x="40" y="58" width="370" height="240" rx="6"/>
+
+  <rect class="control" x="52" y="70" width="168" height="118" rx="6"/>
+  <text class="h" x="136" y="118" text-anchor="middle">Control</text>
+  <text class="s" x="136" y="138" text-anchor="middle">branch prediction,</text>
+  <text class="s" x="136" y="153" text-anchor="middle">out-of-order, speculation</text>
+
+  <rect class="compute" x="230" y="70" width="84" height="54" rx="6"/>
+  <text class="t" x="272" y="102" text-anchor="middle">ALU</text>
+  <rect class="compute" x="324" y="70" width="74" height="54" rx="6"/>
+  <text class="t" x="361" y="102" text-anchor="middle">ALU</text>
+  <rect class="compute" x="230" y="134" width="84" height="54" rx="6"/>
+  <text class="t" x="272" y="166" text-anchor="middle">ALU</text>
+  <rect class="compute" x="324" y="134" width="74" height="54" rx="6"/>
+  <text class="t" x="361" y="166" text-anchor="middle">ALU</text>
+
+  <rect class="memory" x="52" y="198" width="346" height="88" rx="6"/>
+  <text class="h" x="225" y="238" text-anchor="middle">Large cache hierarchy</text>
+  <text class="s" x="225" y="258" text-anchor="middle">L1 / L2 / L3: hides memory latency</text>
+
+  <rect class="io" x="40" y="310" width="370" height="38" rx="6"/>
+  <text class="t" x="225" y="334" text-anchor="middle">DRAM: tuned for low latency</text>
+
+  <!-- ===== GPU ===== -->
+  <text class="title" x="655" y="38" text-anchor="middle">GPU: many simple lanes, built for throughput</text>
+  <rect class="die" x="470" y="58" width="370" height="240" rx="6"/>
+
+  <defs>
+    <g id="gpu-row">
+      <rect class="control" x="480" y="0" width="22" height="22" rx="3"/>
+      <rect class="memory" x="506" y="0" width="22" height="22" rx="3"/>
+      <rect class="compute" x="536" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="559" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="582" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="605" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="628" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="651" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="674" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="697" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="720" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="743" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="766" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="789" y="0" width="19" height="22" rx="2"/>
+      <rect class="compute" x="812" y="0" width="19" height="22" rx="2"/>
+    </g>
+  </defs>
+  <use href="#gpu-row" y="68"/>
+  <use href="#gpu-row" y="96"/>
+  <use href="#gpu-row" y="124"/>
+  <use href="#gpu-row" y="152"/>
+  <use href="#gpu-row" y="180"/>
+  <use href="#gpu-row" y="208"/>
+  <use href="#gpu-row" y="236"/>
+  <use href="#gpu-row" y="264"/>
+
+  <rect class="io" x="470" y="310" width="370" height="38" rx="6"/>
+  <text class="t" x="655" y="334" text-anchor="middle">DRAM: tuned for high bandwidth</text>
+
+  <!-- ===== Legend ===== -->
+  <rect class="control" x="250" y="368" width="16" height="16" rx="3"/>
+  <text class="t" x="274" y="381">Control logic</text>
+  <rect class="memory" x="390" y="368" width="16" height="16" rx="3"/>
+  <text class="t" x="414" y="381">Cache / on-chip memory</text>
+  <rect class="compute" x="580" y="368" width="16" height="16" rx="3"/>
+  <text class="t" x="604" y="381">Arithmetic (ALU lanes)</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="Timeline of one FFMA instruction moving through a compute unit while other warps use the issue slot">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="329" rx="12"/>
+
+  <text class="title" x="460" y="30" text-anchor="middle">One instruction's journey: warp 3 executes FFMA r5, r1, r2, r3 (illustrative cycles)</text>
+  <text class="s" x="218" y="58" text-anchor="middle">1</text>
+  <text class="s" x="262" y="58" text-anchor="middle">2</text>
+  <text class="s" x="306" y="58" text-anchor="middle">3</text>
+  <text class="s" x="350" y="58" text-anchor="middle">4</text>
+  <text class="s" x="394" y="58" text-anchor="middle">5</text>
+  <text class="s" x="438" y="58" text-anchor="middle">6</text>
+  <text class="s" x="482" y="58" text-anchor="middle">7</text>
+  <text class="s" x="526" y="58" text-anchor="middle">8</text>
+  <text class="s" x="570" y="58" text-anchor="middle">9</text>
+  <text class="s" x="614" y="58" text-anchor="middle">10</text>
+  <text class="s" x="658" y="58" text-anchor="middle">11</text>
+  <text class="s" x="702" y="58" text-anchor="middle">12</text>
+  <text class="s" x="746" y="58" text-anchor="middle">13</text>
+  <text class="s" x="790" y="58" text-anchor="middle">14</text>
+  <text class="s" x="834" y="58" text-anchor="middle">15</text>
+  <text class="s" x="878" y="58" text-anchor="middle">16</text>
+  <text class="s" x="184" y="58" text-anchor="end">cycle</text>
+  <text class="t" x="24" y="89">Warp 3: FFMA</text>
+  <text class="s" x="24" y="104">r5 = r1 × r2 + r3</text>
+  <rect class="control" x="198" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="218" y="95.5" text-anchor="middle">F</text>
+  <rect class="control" x="242" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="262" y="95.5" text-anchor="middle">D</text>
+  <rect class="alert" x="286" y="72" width="216" height="38" rx="4"/>
+  <text class="s" x="394" y="95.5" text-anchor="middle">in buffer: r2 not ready yet</text>
+  <rect class="control" x="506" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="526" y="95.5" text-anchor="middle">I</text>
+  <rect class="memory" x="550" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="570" y="95.5" text-anchor="middle">R</text>
+  <rect class="compute" x="594" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="614" y="95.5" text-anchor="middle">X1</text>
+  <rect class="compute" x="638" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="658" y="95.5" text-anchor="middle">X2</text>
+  <rect class="compute" x="682" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="702" y="95.5" text-anchor="middle">X3</text>
+  <rect class="compute" x="726" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="746" y="95.5" text-anchor="middle">X4</text>
+  <rect class="memory" x="770" y="72" width="40" height="38" rx="4"/>
+  <text class="t" x="790" y="95.5" text-anchor="middle">W</text>
+  <text class="t" x="24" y="141">Issue slot</text>
+  <text class="s" x="24" y="156">warp picked each cycle</text>
+  <rect class="io" x="198" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="218" y="147.5" text-anchor="middle">W1</text>
+  <rect class="io" x="242" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="262" y="147.5" text-anchor="middle">W6</text>
+  <rect class="io" x="286" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="306" y="147.5" text-anchor="middle">W0</text>
+  <rect class="io" x="330" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="350" y="147.5" text-anchor="middle">W5</text>
+  <rect class="io" x="374" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="394" y="147.5" text-anchor="middle">W1</text>
+  <rect class="io" x="418" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="438" y="147.5" text-anchor="middle">W7</text>
+  <rect class="io" x="462" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="482" y="147.5" text-anchor="middle">W2</text>
+  <rect class="compute" x="506" y="124" width="40" height="38" rx="4"/>
+  <text class="h" x="526" y="147.5" text-anchor="middle">W3</text>
+  <rect class="io" x="550" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="570" y="147.5" text-anchor="middle">W4</text>
+  <rect class="io" x="594" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="614" y="147.5" text-anchor="middle">W0</text>
+  <rect class="io" x="638" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="658" y="147.5" text-anchor="middle">W6</text>
+  <rect class="io" x="682" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="702" y="147.5" text-anchor="middle">W1</text>
+  <rect class="io" x="726" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="746" y="147.5" text-anchor="middle">W5</text>
+  <rect class="io" x="770" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="790" y="147.5" text-anchor="middle">W2</text>
+  <rect class="io" x="814" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="834" y="147.5" text-anchor="middle">W7</text>
+  <rect class="io" x="858" y="124" width="40" height="38" rx="4"/>
+  <text class="t" x="878" y="147.5" text-anchor="middle">W0</text>
+  <text class="t" x="24" y="189">Scoreboard r2</text>
+  <text class="s" x="24" y="204">warp 3, set by an earlier load</text>
+  <rect class="alert" x="198" y="176" width="304" height="30" rx="4"/>
+  <text class="s" x="350" y="195.5" text-anchor="middle">pending: load in flight</text>
+  <text class="s" x="548" y="195" text-anchor="middle">cleared</text>
+  <text class="t" x="24" y="235">Scoreboard r5</text>
+  <text class="s" x="24" y="250">warp 3, set at issue</text>
+  <rect class="alert" x="506" y="222" width="304" height="30" rx="4"/>
+  <text class="s" x="658" y="241.5" text-anchor="middle">pending until writeback</text>
+  <rect class="control" x="60" y="284" width="16" height="16" rx="3"/>
+  <text class="t" x="84" y="297">Front end / issue</text>
+  <rect class="memory" x="229.3" y="284" width="16" height="16" rx="3"/>
+  <text class="t" x="253.3" y="297">Register read or write</text>
+  <rect class="compute" x="433.1" y="284" width="16" height="16" rx="3"/>
+  <text class="t" x="457.1" y="297">Execute (4-stage FP pipe)</text>
+  <rect class="alert" x="657.6" y="284" width="16" height="16" rx="3"/>
+  <text class="t" x="681.6" y="297">Waiting on a dependency</text>
+</svg>

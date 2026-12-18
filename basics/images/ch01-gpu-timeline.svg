@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 608" width="900" height="608" role="img" aria-label="Timeline of GPU history from fixed-function graphics to AI acceleration">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="607" rx="12"/>
+  <text class="title" x="450" y="34" text-anchor="middle">From fixed-function graphics to AI accelerators: selected milestones</text>
+  <rect class="fixed" x="24" y="67" width="150" height="74" rx="6"/>
+  <text class="h" x="99" y="101" text-anchor="middle">Fixed-function</text>
+  <text class="h" x="99" y="118" text-anchor="middle">graphics</text>
+  <rect class="compute" x="24" y="147" width="150" height="114" rx="6"/>
+  <text class="h" x="99" y="201" text-anchor="middle">Programmable</text>
+  <text class="h" x="99" y="218" text-anchor="middle">shaders</text>
+  <rect class="compute" x="24" y="267" width="150" height="74" rx="6"/>
+  <text class="h" x="99" y="301" text-anchor="middle">Unified</text>
+  <text class="h" x="99" y="318" text-anchor="middle">shaders</text>
+  <rect class="compute" x="24" y="347" width="150" height="74" rx="6"/>
+  <text class="h" x="99" y="389" text-anchor="middle">GPGPU</text>
+  <rect class="compute" x="24" y="427" width="150" height="114" rx="6"/>
+  <text class="h" x="99" y="481" text-anchor="middle">AI and matrix</text>
+  <text class="h" x="99" y="498" text-anchor="middle">acceleration</text>
+  <line class="wire" x1="262" y1="68" x2="262" y2="540"/>
+  <text class="h" x="240" y="89" text-anchor="end">1996</text>
+  <circle class="io" cx="262" cy="84" r="5"/>
+  <text class="h" x="282" y="81">3dfx Voodoo Graphics</text>
+  <text class="s" x="282" y="97">Add-in card that rasterizes and textures triangles; the CPU still transforms vertices</text>
+  <text class="h" x="240" y="129" text-anchor="end">1999</text>
+  <circle class="io" cx="262" cy="124" r="5"/>
+  <text class="h" x="282" y="121">NVIDIA GeForce 256</text>
+  <text class="s" x="282" y="137">Adds hardware transform and lighting; marketed as the first “GPU”</text>
+  <text class="h" x="240" y="169" text-anchor="end">2001</text>
+  <circle class="io" cx="262" cy="164" r="5"/>
+  <text class="h" x="282" y="161">NVIDIA GeForce 3 (DirectX 8)</text>
+  <text class="s" x="282" y="177">Programmable vertex shaders and limited pixel shaders</text>
+  <text class="h" x="240" y="209" text-anchor="end">2002</text>
+  <circle class="io" cx="262" cy="204" r="5"/>
+  <text class="h" x="282" y="201">ATI Radeon 9700 (DirectX 9)</text>
+  <text class="s" x="282" y="217">Floating-point pixel shaders; vertex and pixel processors still separate</text>
+  <text class="h" x="240" y="249" text-anchor="end">2004</text>
+  <circle class="io" cx="262" cy="244" r="5"/>
+  <text class="h" x="282" y="241">BrookGPU (Stanford research project)</text>
+  <text class="s" x="282" y="257">General-purpose programs compiled into pixel shaders: early GPGPU</text>
+  <text class="h" x="240" y="289" text-anchor="end">2005</text>
+  <circle class="io" cx="262" cy="284" r="5"/>
+  <text class="h" x="282" y="281">ATI Xenos (Xbox 360)</text>
+  <text class="s" x="282" y="297">Unified shaders: one pool of processors runs every kind of shader</text>
+  <text class="h" x="240" y="329" text-anchor="end">2006</text>
+  <circle class="io" cx="262" cy="324" r="5"/>
+  <text class="h" x="282" y="321">NVIDIA GeForce 8800 (G80)</text>
+  <text class="s" x="282" y="337">Unified shaders on the PC; scalar threads on SIMD hardware (SIMT)</text>
+  <text class="h" x="240" y="369" text-anchor="end">2007</text>
+  <circle class="io" cx="262" cy="364" r="5"/>
+  <text class="h" x="282" y="361">CUDA 1.0</text>
+  <text class="s" x="282" y="377">C-like language and runtime for general-purpose GPU computing</text>
+  <text class="h" x="240" y="409" text-anchor="end">2008</text>
+  <circle class="io" cx="262" cy="404" r="5"/>
+  <text class="h" x="282" y="401">OpenCL 1.0 (Khronos)</text>
+  <text class="s" x="282" y="417">Cross-vendor, cross-device compute standard</text>
+  <text class="h" x="240" y="449" text-anchor="end">2012</text>
+  <circle class="io" cx="262" cy="444" r="5"/>
+  <text class="h" x="282" y="441">AlexNet</text>
+  <text class="s" x="282" y="457">Neural network trained on two consumer GPUs wins the ImageNet challenge</text>
+  <text class="h" x="240" y="489" text-anchor="end">2017</text>
+  <circle class="io" cx="262" cy="484" r="5"/>
+  <text class="h" x="282" y="481">NVIDIA Volta (V100)</text>
+  <text class="s" x="282" y="497">Tensor cores: dedicated matrix-multiply units beside the regular lanes</text>
+  <text class="h" x="240" y="529" text-anchor="end">2020</text>
+  <circle class="io" cx="262" cy="524" r="5"/>
+  <text class="h" x="282" y="521">AMD CDNA (Instinct MI100)</text>
+  <text class="s" x="282" y="537">Matrix cores in a compute-focused GPU with most graphics hardware removed</text>
+  <rect class="fixed" x="282" y="570" width="16" height="16" rx="3"/>
+  <text class="t" x="306" y="583">Fixed-function hardware dominates</text>
+  <rect class="compute" x="560" y="570" width="16" height="16" rx="3"/>
+  <text class="t" x="584" y="583">Programmable cores dominate</text>
+</svg>

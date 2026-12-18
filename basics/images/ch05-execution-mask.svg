@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="ADD r3, r1, r2 executed with active mask 0xA5: only lanes 0, 2, 5 and 7 write r3; masked lanes keep their old value">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="359" rx="12"/>
+  <text class="title" x="440" y="30" text-anchor="middle">One instruction, eight lanes, one active mask: ADD r3, r1, r2 with mask 0xA5</text>
+  <text class="h" x="240" y="76" text-anchor="middle">0</text>
+  <text class="h" x="320" y="76" text-anchor="middle">1</text>
+  <text class="h" x="400" y="76" text-anchor="middle">2</text>
+  <text class="h" x="480" y="76" text-anchor="middle">3</text>
+  <text class="h" x="560" y="76" text-anchor="middle">4</text>
+  <text class="h" x="640" y="76" text-anchor="middle">5</text>
+  <text class="h" x="720" y="76" text-anchor="middle">6</text>
+  <text class="h" x="800" y="76" text-anchor="middle">7</text>
+  <text class="t" x="30" y="76">lane</text>
+  <text class="t" x="30" y="108">active mask bit</text>
+  <rect class="control" x="204" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="240" y="108" text-anchor="middle">1</text>
+  <rect class="io" x="284" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="320" y="108" text-anchor="middle">0</text>
+  <rect class="control" x="364" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="400" y="108" text-anchor="middle">1</text>
+  <rect class="io" x="444" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="480" y="108" text-anchor="middle">0</text>
+  <rect class="io" x="524" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="560" y="108" text-anchor="middle">0</text>
+  <rect class="control" x="604" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="640" y="108" text-anchor="middle">1</text>
+  <rect class="io" x="684" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="720" y="108" text-anchor="middle">0</text>
+  <rect class="control" x="764" y="88" width="72" height="30" rx="4"/>
+  <text class="m" x="800" y="108" text-anchor="middle">1</text>
+  <text class="t" x="30" y="148">r1</text>
+  <rect class="memory" x="204" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="240" y="148" text-anchor="middle">10</text>
+  <rect class="memory" x="284" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="320" y="148" text-anchor="middle">11</text>
+  <rect class="memory" x="364" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="400" y="148" text-anchor="middle">12</text>
+  <rect class="memory" x="444" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="480" y="148" text-anchor="middle">13</text>
+  <rect class="memory" x="524" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="560" y="148" text-anchor="middle">14</text>
+  <rect class="memory" x="604" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="640" y="148" text-anchor="middle">15</text>
+  <rect class="memory" x="684" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="720" y="148" text-anchor="middle">16</text>
+  <rect class="memory" x="764" y="128" width="72" height="30" rx="4"/>
+  <text class="m" x="800" y="148" text-anchor="middle">17</text>
+  <text class="t" x="30" y="188">r2</text>
+  <rect class="memory" x="204" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="240" y="188" text-anchor="middle">1</text>
+  <rect class="memory" x="284" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="320" y="188" text-anchor="middle">2</text>
+  <rect class="memory" x="364" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="400" y="188" text-anchor="middle">3</text>
+  <rect class="memory" x="444" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="480" y="188" text-anchor="middle">4</text>
+  <rect class="memory" x="524" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="560" y="188" text-anchor="middle">5</text>
+  <rect class="memory" x="604" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="640" y="188" text-anchor="middle">6</text>
+  <rect class="memory" x="684" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="720" y="188" text-anchor="middle">7</text>
+  <rect class="memory" x="764" y="168" width="72" height="30" rx="4"/>
+  <text class="m" x="800" y="188" text-anchor="middle">8</text>
+  <text class="t" x="30" y="228">r3 before</text>
+  <rect class="memory" x="204" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="240" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="284" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="320" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="364" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="400" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="444" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="480" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="524" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="560" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="604" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="640" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="684" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="720" y="228" text-anchor="middle">-4</text>
+  <rect class="memory" x="764" y="208" width="72" height="30" rx="4"/>
+  <text class="m" x="800" y="228" text-anchor="middle">-4</text>
+  <text class="t" x="30" y="272">r3 after ADD</text>
+  <rect class="compute" x="204" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="240" y="272" text-anchor="middle">11</text>
+  <rect class="io" x="284" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="320" y="272" text-anchor="middle">-4 (kept)</text>
+  <rect class="compute" x="364" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="400" y="272" text-anchor="middle">15</text>
+  <rect class="io" x="444" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="480" y="272" text-anchor="middle">-4 (kept)</text>
+  <rect class="io" x="524" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="560" y="272" text-anchor="middle">-4 (kept)</text>
+  <rect class="compute" x="604" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="640" y="272" text-anchor="middle">21</text>
+  <rect class="io" x="684" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="720" y="272" text-anchor="middle">-4 (kept)</text>
+  <rect class="compute" x="764" y="252" width="72" height="30" rx="4"/>
+  <text class="m" x="800" y="272" text-anchor="middle">25</text>
+  <text class="s" x="30" y="128"></text>
+  <text class="t" x="30" y="318">mask = 0xA5 = 1010 0101 in binary (lane 7 … lane 0): lanes 0, 2, 5, 7 are active.</text>
+  <text class="s" x="30" y="338">A masked-off lane's result is thrown away: no register write, no memory access, no fault. Its lane slot is simply idle this cycle.</text>
+  <rect class="compute" x="640" y="306" width="14" height="14" rx="3"/>
+  <text class="s" x="660" y="317">active lane writes</text>
+  <rect class="io" x="770" y="306" width="14" height="14" rx="3"/>
+  <text class="s" x="790" y="317">masked off</text>
+</svg>

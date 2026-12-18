@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="Latency versus throughput: one fast worker finishes each task sooner, eight slow workers finish more tasks">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="519" rx="12"/>
+  <text class="title" x="440" y="32" text-anchor="middle">Latency vs. throughput: who finishes more work by t = 16?</text>
+  <text class="h" x="40" y="66">A. One fast worker (latency-optimized)</text>
+  <text class="s" x="40" y="84">Each task takes 1 time unit</text>
+  <text class="s" x="40" y="113">Worker</text>
+  <rect class="compute" x="192" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="210" y="113" text-anchor="middle">1</text>
+  <rect class="compute" x="232" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="250" y="113" text-anchor="middle">2</text>
+  <rect class="compute" x="272" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="290" y="113" text-anchor="middle">3</text>
+  <rect class="compute" x="312" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="330" y="113" text-anchor="middle">4</text>
+  <rect class="compute" x="352" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="370" y="113" text-anchor="middle">5</text>
+  <rect class="compute" x="392" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="410" y="113" text-anchor="middle">6</text>
+  <rect class="compute" x="432" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="450" y="113" text-anchor="middle">7</text>
+  <rect class="compute" x="472" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="490" y="113" text-anchor="middle">8</text>
+  <rect class="compute" x="512" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="530" y="113" text-anchor="middle">9</text>
+  <rect class="compute" x="552" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="570" y="113" text-anchor="middle">10</text>
+  <rect class="compute" x="592" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="610" y="113" text-anchor="middle">11</text>
+  <rect class="compute" x="632" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="650" y="113" text-anchor="middle">12</text>
+  <rect class="compute" x="672" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="690" y="113" text-anchor="middle">13</text>
+  <rect class="compute" x="712" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="730" y="113" text-anchor="middle">14</text>
+  <rect class="compute" x="752" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="770" y="113" text-anchor="middle">15</text>
+  <rect class="compute" x="792" y="96" width="36" height="26" rx="4"/>
+  <text class="s" x="810" y="113" text-anchor="middle">16</text>
+  <text class="s" x="40" y="146">Latency: 1 unit per task.  Done by t = 16: 16 tasks.  Throughput: 1 task per unit.</text>
+  <text class="h" x="40" y="184">B. Eight slow workers (throughput-optimized)</text>
+  <text class="s" x="40" y="202">Each task takes 4 time units</text>
+  <text class="s" x="40" y="229">Worker 1</text>
+  <rect class="compute" x="192" y="216" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="229" text-anchor="middle">task 1</text>
+  <rect class="compute" x="352" y="216" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="229" text-anchor="middle">task 9</text>
+  <rect class="compute" x="512" y="216" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="229" text-anchor="middle">task 17</text>
+  <rect class="compute" x="672" y="216" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="229" text-anchor="middle">task 25</text>
+  <text class="s" x="40" y="253">Worker 2</text>
+  <rect class="compute" x="192" y="240" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="253" text-anchor="middle">task 2</text>
+  <rect class="compute" x="352" y="240" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="253" text-anchor="middle">task 10</text>
+  <rect class="compute" x="512" y="240" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="253" text-anchor="middle">task 18</text>
+  <rect class="compute" x="672" y="240" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="253" text-anchor="middle">task 26</text>
+  <text class="s" x="40" y="277">Worker 3</text>
+  <rect class="compute" x="192" y="264" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="277" text-anchor="middle">task 3</text>
+  <rect class="compute" x="352" y="264" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="277" text-anchor="middle">task 11</text>
+  <rect class="compute" x="512" y="264" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="277" text-anchor="middle">task 19</text>
+  <rect class="compute" x="672" y="264" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="277" text-anchor="middle">task 27</text>
+  <text class="s" x="40" y="301">Worker 4</text>
+  <rect class="compute" x="192" y="288" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="301" text-anchor="middle">task 4</text>
+  <rect class="compute" x="352" y="288" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="301" text-anchor="middle">task 12</text>
+  <rect class="compute" x="512" y="288" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="301" text-anchor="middle">task 20</text>
+  <rect class="compute" x="672" y="288" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="301" text-anchor="middle">task 28</text>
+  <text class="s" x="40" y="325">Worker 5</text>
+  <rect class="compute" x="192" y="312" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="325" text-anchor="middle">task 5</text>
+  <rect class="compute" x="352" y="312" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="325" text-anchor="middle">task 13</text>
+  <rect class="compute" x="512" y="312" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="325" text-anchor="middle">task 21</text>
+  <rect class="compute" x="672" y="312" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="325" text-anchor="middle">task 29</text>
+  <text class="s" x="40" y="349">Worker 6</text>
+  <rect class="compute" x="192" y="336" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="349" text-anchor="middle">task 6</text>
+  <rect class="compute" x="352" y="336" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="349" text-anchor="middle">task 14</text>
+  <rect class="compute" x="512" y="336" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="349" text-anchor="middle">task 22</text>
+  <rect class="compute" x="672" y="336" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="349" text-anchor="middle">task 30</text>
+  <text class="s" x="40" y="373">Worker 7</text>
+  <rect class="compute" x="192" y="360" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="373" text-anchor="middle">task 7</text>
+  <rect class="compute" x="352" y="360" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="373" text-anchor="middle">task 15</text>
+  <rect class="compute" x="512" y="360" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="373" text-anchor="middle">task 23</text>
+  <rect class="compute" x="672" y="360" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="373" text-anchor="middle">task 31</text>
+  <text class="s" x="40" y="397">Worker 8</text>
+  <rect class="compute" x="192" y="384" width="156" height="20" rx="4"/>
+  <text class="s" x="270" y="397" text-anchor="middle">task 8</text>
+  <rect class="compute" x="352" y="384" width="156" height="20" rx="4"/>
+  <text class="s" x="430" y="397" text-anchor="middle">task 16</text>
+  <rect class="compute" x="512" y="384" width="156" height="20" rx="4"/>
+  <text class="s" x="590" y="397" text-anchor="middle">task 24</text>
+  <rect class="compute" x="672" y="384" width="156" height="20" rx="4"/>
+  <text class="s" x="750" y="397" text-anchor="middle">task 32</text>
+  <line class="wire" x1="190" y1="422" x2="844" y2="422" marker-end="url(#arrow)"/>
+  <line class="wire" x1="190" y1="418" x2="190" y2="426"/>
+  <text class="s" x="190" y="440" text-anchor="middle">t = 0</text>
+  <line class="wire" x1="350" y1="418" x2="350" y2="426"/>
+  <text class="s" x="350" y="440" text-anchor="middle">t = 4</text>
+  <line class="wire" x1="510" y1="418" x2="510" y2="426"/>
+  <text class="s" x="510" y="440" text-anchor="middle">t = 8</text>
+  <line class="wire" x1="670" y1="418" x2="670" y2="426"/>
+  <text class="s" x="670" y="440" text-anchor="middle">t = 12</text>
+  <line class="wire" x1="830" y1="418" x2="830" y2="426"/>
+  <text class="s" x="830" y="440" text-anchor="middle">t = 16</text>
+  <text class="s" x="852" y="426">time</text>
+  <line class="die" x1="830" y1="90" x2="830" y2="422"/>
+  <text class="s" x="40" y="468">Latency: 4 units per task.  Done by t = 16: 32 tasks.  Throughput: 2 tasks per unit.</text>
+  <text class="t" x="440" y="498" text-anchor="middle">A GPU makes the trade of panel B: each thread is slower, but far more work finishes per second.</text>
+</svg>

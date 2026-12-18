@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 664" width="900" height="664" role="img" aria-label="The chain of coordinate spaces from object space to window space, with a worked example">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="663" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="450" y="32" text-anchor="middle">From model coordinates to a pixel: one vertex, step by step</text>
+  <rect class="io" x="30" y="56" width="210" height="52" rx="6"/>
+  <text class="h" x="135" y="79.3" text-anchor="middle">Object space</text>
+  <text class="s" x="135" y="95.2" text-anchor="middle">the model's own coordinates</text>
+  <text class="m" x="270" y="78">(1, 1, 0, 1)</text>
+  <text class="s" x="270" y="96">one corner of a model; w = 1 marks a position</text>
+  <polyline class="wire" points="135,108 135,161" marker-end="url(#arr)"/>
+  <text class="t" x="155" y="131">Model matrix M</text>
+  <text class="s" x="155" y="148">places the model in the scene: here, move it 4 units along −z</text>
+  <rect class="compute" x="725" y="122" width="140" height="26" rx="6"/>
+  <text class="s" x="795" y="139.2" text-anchor="middle">vertex shader</text>
+  <rect class="io" x="30" y="162" width="210" height="52" rx="6"/>
+  <text class="h" x="135" y="185.3" text-anchor="middle">World space</text>
+  <text class="s" x="135" y="201.2" text-anchor="middle">shared scene coordinates</text>
+  <text class="m" x="270" y="184">(1, 1, −4, 1)</text>
+  <text class="s" x="270" y="202">the same corner, placed in the scene</text>
+  <polyline class="wire" points="135,214 135,267" marker-end="url(#arr)"/>
+  <text class="t" x="155" y="237">View matrix V</text>
+  <text class="s" x="155" y="254">moves the scene so the camera sits at the origin looking down −z (identity here)</text>
+  <rect class="compute" x="725" y="228" width="140" height="26" rx="6"/>
+  <text class="s" x="795" y="245.2" text-anchor="middle">vertex shader</text>
+  <rect class="io" x="30" y="268" width="210" height="52" rx="6"/>
+  <text class="h" x="135" y="291.3" text-anchor="middle">View space</text>
+  <text class="s" x="135" y="307.2" text-anchor="middle">camera (eye) coordinates</text>
+  <text class="m" x="270" y="290">(1, 1, −4, 1)</text>
+  <text class="s" x="270" y="308">4 units in front of the camera</text>
+  <polyline class="wire" points="135,320 135,373" marker-end="url(#arr)"/>
+  <text class="t" x="155" y="343">Projection matrix P</text>
+  <text class="s" x="155" y="360">90° vertical field of view, aspect 4:3, near = 1, far = 100; copies −z into w</text>
+  <rect class="compute" x="725" y="334" width="140" height="26" rx="6"/>
+  <text class="s" x="795" y="351.2" text-anchor="middle">vertex shader</text>
+  <rect class="io" x="30" y="374" width="210" height="52" rx="6"/>
+  <text class="h" x="135" y="397.3" text-anchor="middle">Clip space</text>
+  <text class="s" x="135" y="413.2" text-anchor="middle">4D homogeneous coordinates</text>
+  <text class="m" x="270" y="396">(0.75, 1, 3.0303, 4)</text>
+  <text class="s" x="270" y="414">inside the view volume: −w ≤ x ≤ w, −w ≤ y ≤ w, 0 ≤ z ≤ w</text>
+  <polyline class="wire" points="135,426 135,479" marker-end="url(#arr)"/>
+  <text class="t" x="155" y="449">Clipping, then perspective divide</text>
+  <text class="s" x="155" y="466">divide x, y and z by w, so distant things shrink toward the center</text>
+  <rect class="fixed" x="725" y="440" width="140" height="26" rx="6"/>
+  <text class="s" x="795" y="457.2" text-anchor="middle">fixed function</text>
+  <rect class="io" x="30" y="480" width="210" height="52" rx="6"/>
+  <text class="h" x="135" y="503.3" text-anchor="middle">NDC</text>
+  <text class="s" x="135" y="519.2" text-anchor="middle">normalized device coordinates</text>
+  <text class="m" x="270" y="502">(0.1875, 0.25, 0.7576)</text>
+  <text class="s" x="270" y="520">x and y in [−1, 1], z (depth) in [0, 1]</text>
+  <polyline class="wire" points="135,532 135,585" marker-end="url(#arr)"/>
+  <text class="t" x="155" y="555">Viewport transform</text>
+  <text class="s" x="155" y="572">scale and offset to an 800 × 600 window; y flipped so row 0 is at the top</text>
+  <rect class="fixed" x="725" y="546" width="140" height="26" rx="6"/>
+  <text class="s" x="795" y="563.2" text-anchor="middle">fixed function</text>
+  <rect class="io" x="30" y="586" width="210" height="52" rx="6"/>
+  <text class="h" x="135" y="609.3" text-anchor="middle">Window space</text>
+  <text class="s" x="135" y="625.2" text-anchor="middle">pixel coordinates + depth</text>
+  <text class="m" x="270" y="608">x = 475, y = 225, depth = 0.7576</text>
+  <text class="s" x="270" y="626">what the rasterizer and the depth test use</text>
+</svg>

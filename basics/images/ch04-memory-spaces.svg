@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="Memory spaces by scope: per-thread registers, per-workgroup shared memory, grid-wide global memory, with the name each API uses">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="469" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">Memory spaces follow the hierarchy</text>
+  <rect class="die" x="20" y="50" width="500" height="350" rx="6"/>
+  <text class="s" x="30" y="66">grid</text>
+  <rect class="io" x="32" y="76" width="230" height="210" rx="6"/>
+  <text class="t" x="147" y="96" text-anchor="middle">workgroup 0</text>
+  <rect class="compute" x="44" y="108" width="62" height="86" rx="6"/>
+  <text class="s" x="75" y="124" text-anchor="middle">thread 0</text>
+  <rect class="memory" x="51" y="134" width="48" height="48" rx="4"/>
+  <text class="s" x="75" y="155" text-anchor="middle">regs</text>
+  <line class="wire" x1="75" y1="196" x2="75" y2="232" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="compute" x="116" y="108" width="62" height="86" rx="6"/>
+  <text class="s" x="147" y="124" text-anchor="middle">thread 1</text>
+  <rect class="memory" x="123" y="134" width="48" height="48" rx="4"/>
+  <text class="s" x="147" y="155" text-anchor="middle">regs</text>
+  <line class="wire" x1="147" y1="196" x2="147" y2="232" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="compute" x="188" y="108" width="62" height="86" rx="6"/>
+  <text class="s" x="219" y="124" text-anchor="middle">thread 2</text>
+  <rect class="memory" x="195" y="134" width="48" height="48" rx="4"/>
+  <text class="s" x="219" y="155" text-anchor="middle">regs</text>
+  <line class="wire" x1="219" y1="196" x2="219" y2="232" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="44" y="236" width="206" height="38" rx="6"/>
+  <text class="t" x="147" y="260" text-anchor="middle">shared memory</text>
+  <line class="wire" x1="147" y1="288" x2="147" y2="318" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="io" x="278" y="76" width="230" height="210" rx="6"/>
+  <text class="t" x="393" y="96" text-anchor="middle">workgroup 1</text>
+  <rect class="compute" x="290" y="108" width="62" height="86" rx="6"/>
+  <text class="s" x="321" y="124" text-anchor="middle">thread 0</text>
+  <rect class="memory" x="297" y="134" width="48" height="48" rx="4"/>
+  <text class="s" x="321" y="155" text-anchor="middle">regs</text>
+  <line class="wire" x1="321" y1="196" x2="321" y2="232" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="compute" x="362" y="108" width="62" height="86" rx="6"/>
+  <text class="s" x="393" y="124" text-anchor="middle">thread 1</text>
+  <rect class="memory" x="369" y="134" width="48" height="48" rx="4"/>
+  <text class="s" x="393" y="155" text-anchor="middle">regs</text>
+  <line class="wire" x1="393" y1="196" x2="393" y2="232" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="compute" x="434" y="108" width="62" height="86" rx="6"/>
+  <text class="s" x="465" y="124" text-anchor="middle">thread 2</text>
+  <rect class="memory" x="441" y="134" width="48" height="48" rx="4"/>
+  <text class="s" x="465" y="155" text-anchor="middle">regs</text>
+  <line class="wire" x1="465" y1="196" x2="465" y2="232" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="290" y="236" width="206" height="38" rx="6"/>
+  <text class="t" x="393" y="260" text-anchor="middle">shared memory</text>
+  <line class="wire" x1="393" y1="288" x2="393" y2="318" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="memory" x="32" y="322" width="476" height="62" rx="6"/>
+  <text class="t" x="270" y="346" text-anchor="middle">global memory</text>
+  <text class="s" x="270" y="364" text-anchor="middle">off-chip DRAM, reached through caches</text>
+  <text class="h" x="540" y="124">Per thread: registers (private)</text>
+  <text class="s" x="540" y="142">OpenCL: private memory</text>
+  <text class="s" x="540" y="157">Metal: thread address space</text>
+  <text class="s" x="540" y="172">CUDA/HIP, GLSL, WGSL: ordinary local variables</text>
+  <text class="s" x="540" y="187">Spilled registers go to off-chip memory, which</text>
+  <text class="s" x="540" y="202">CUDA calls “local memory”</text>
+  <text class="h" x="540" y="238">Per workgroup: shared memory</text>
+  <text class="s" x="540" y="256">CUDA/HIP: __shared__ (AMD hardware: LDS)</text>
+  <text class="s" x="540" y="271">OpenCL: __local, called “local memory”</text>
+  <text class="s" x="540" y="286">Metal: threadgroup · SYCL: local_accessor</text>
+  <text class="s" x="540" y="301">GLSL: shared · WGSL: var&lt;workgroup&gt;</text>
+  <text class="h" x="540" y="338">Whole grid: global memory</text>
+  <text class="s" x="540" y="356">CUDA/HIP: buffers from cudaMalloc / hipMalloc</text>
+  <text class="s" x="540" y="371">OpenCL: __global · Metal: device</text>
+  <text class="s" x="540" y="386">GLSL: buffer blocks · WGSL: var&lt;storage&gt;</text>
+  <rect class="alert" x="20" y="414" width="880" height="40" rx="6"/>
+  <text class="t" x="460" y="439" text-anchor="middle">Name clash: OpenCL “local memory” = shared memory.  CUDA “local memory” = per-thread spill space in DRAM.</text>
+</svg>

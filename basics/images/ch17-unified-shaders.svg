@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="How logical pipeline stages map onto unified compute units surrounded by fixed-function blocks">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="499" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="470" y="32" text-anchor="middle">One pool of compute units runs every shader stage</text>
+  <rect class="control" x="20" y="60" width="160" height="56" rx="6"/>
+  <text class="t" x="100" y="84.1" text-anchor="middle">Command</text>
+  <text class="t" x="100" y="101.1" text-anchor="middle">processor</text>
+  <rect class="fixed" x="20" y="190" width="160" height="56" rx="6"/>
+  <text class="t" x="100" y="215.1" text-anchor="middle">Input assembler</text>
+  <text class="s" x="100" y="230.7" text-anchor="middle">index fetch, vertex reuse</text>
+  <rect class="die" x="290" y="50" width="370" height="242" rx="6"/>
+  <text class="h" x="475" y="72" text-anchor="middle">Unified compute units (shader cores)</text>
+  <rect class="compute" x="300" y="90" width="170" height="90" rx="6"/>
+  <text class="t" x="385" y="108" text-anchor="middle">Compute unit</text>
+  <rect class="compute" x="309" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="317" y="131.2" text-anchor="middle">V</text>
+  <rect class="compute" x="328" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="336" y="131.2" text-anchor="middle">V</text>
+  <rect class="compute" x="347" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="355" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="366" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="374" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="385" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="393" y="131.2" text-anchor="middle">C</text>
+  <rect class="compute" x="404" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="412" y="131.2" text-anchor="middle">C</text>
+  <rect class="compute" x="423" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="431" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="442" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="450" y="131.2" text-anchor="middle">V</text>
+  <rect class="fixed" x="308" y="146" width="74" height="24" rx="4"/>
+  <text class="s" x="345" y="162.2" text-anchor="middle">texture unit</text>
+  <rect class="memory" x="388" y="146" width="74" height="24" rx="4"/>
+  <text class="s" x="425" y="162.2" text-anchor="middle">L1 / shared</text>
+  <rect class="compute" x="480" y="90" width="170" height="90" rx="6"/>
+  <text class="t" x="565" y="108" text-anchor="middle">Compute unit</text>
+  <rect class="compute" x="489" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="497" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="508" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="516" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="527" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="535" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="546" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="554" y="131.2" text-anchor="middle">V</text>
+  <rect class="compute" x="565" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="573" y="131.2" text-anchor="middle">C</text>
+  <rect class="compute" x="584" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="592" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="603" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="611" y="131.2" text-anchor="middle">F</text>
+  <rect class="compute" x="622" y="118" width="16" height="18" rx="2"/>
+  <text class="s" x="630" y="131.2" text-anchor="middle">V</text>
+  <rect class="fixed" x="488" y="146" width="74" height="24" rx="4"/>
+  <text class="s" x="525" y="162.2" text-anchor="middle">texture unit</text>
+  <rect class="memory" x="568" y="146" width="74" height="24" rx="4"/>
+  <text class="s" x="605" y="162.2" text-anchor="middle">L1 / shared</text>
+  <rect class="compute" x="300" y="190" width="170" height="90" rx="6"/>
+  <text class="t" x="385" y="208" text-anchor="middle">Compute unit</text>
+  <rect class="compute" x="309" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="317" y="231.2" text-anchor="middle">V</text>
+  <rect class="compute" x="328" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="336" y="231.2" text-anchor="middle">V</text>
+  <rect class="compute" x="347" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="355" y="231.2" text-anchor="middle">V</text>
+  <rect class="compute" x="366" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="374" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="385" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="393" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="404" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="412" y="231.2" text-anchor="middle">C</text>
+  <rect class="compute" x="423" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="431" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="442" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="450" y="231.2" text-anchor="middle">F</text>
+  <rect class="fixed" x="308" y="246" width="74" height="24" rx="4"/>
+  <text class="s" x="345" y="262.2" text-anchor="middle">texture unit</text>
+  <rect class="memory" x="388" y="246" width="74" height="24" rx="4"/>
+  <text class="s" x="425" y="262.2" text-anchor="middle">L1 / shared</text>
+  <rect class="compute" x="480" y="190" width="170" height="90" rx="6"/>
+  <text class="t" x="565" y="208" text-anchor="middle">Compute unit</text>
+  <rect class="compute" x="489" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="497" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="508" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="516" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="527" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="535" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="546" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="554" y="231.2" text-anchor="middle">F</text>
+  <rect class="compute" x="565" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="573" y="231.2" text-anchor="middle">V</text>
+  <rect class="compute" x="584" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="592" y="231.2" text-anchor="middle">V</text>
+  <rect class="compute" x="603" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="611" y="231.2" text-anchor="middle">C</text>
+  <rect class="compute" x="622" y="218" width="16" height="18" rx="2"/>
+  <text class="s" x="630" y="231.2" text-anchor="middle">F</text>
+  <rect class="fixed" x="488" y="246" width="74" height="24" rx="4"/>
+  <text class="s" x="525" y="262.2" text-anchor="middle">texture unit</text>
+  <rect class="memory" x="568" y="246" width="74" height="24" rx="4"/>
+  <text class="s" x="605" y="262.2" text-anchor="middle">L1 / shared</text>
+  <rect class="fixed" x="770" y="60" width="150" height="56" rx="6"/>
+  <text class="s" x="845" y="84.7" text-anchor="middle">Primitive assembly,</text>
+  <text class="s" x="845" y="99.7" text-anchor="middle">clip, cull, setup</text>
+  <rect class="fixed" x="770" y="190" width="150" height="56" rx="6"/>
+  <text class="t" x="845" y="215.1" text-anchor="middle">Rasterizer</text>
+  <text class="s" x="845" y="230.7" text-anchor="middle">emits 2×2 pixel quads</text>
+  <rect class="fixed" x="770" y="320" width="150" height="50" rx="6"/>
+  <text class="t" x="845" y="342.1" text-anchor="middle">ROPs</text>
+  <text class="s" x="845" y="357.7" text-anchor="middle">depth test, blend</text>
+  <rect class="memory" x="20" y="410" width="900" height="40" rx="6"/>
+  <text class="t" x="470" y="434.6" text-anchor="middle">L2 cache and DRAM: command buffers, vertex buffers, textures, render targets</text>
+  <polyline class="wire" points="180,100 299,100" marker-end="url(#arr)"/>
+  <text class="s" x="240" y="92" text-anchor="middle">compute dispatch</text>
+  <polyline class="wire" points="100,116 100,189" marker-end="url(#arr)"/>
+  <text class="s" x="108" y="157">draws</text>
+  <polyline class="wire" points="180,218 299,218" marker-end="url(#arr)"/>
+  <text class="s" x="240" y="210" text-anchor="middle">vertex warps</text>
+  <polyline class="wire" points="650,100 769,100" marker-end="url(#arr)"/>
+  <text class="s" x="712" y="92" text-anchor="middle">shaded vertices</text>
+  <polyline class="wire" points="845,116 845,189" marker-end="url(#arr)"/>
+  <polyline class="wire" points="770,218 651,218" marker-end="url(#arr)"/>
+  <text class="s" x="712" y="210" text-anchor="middle">fragment warps</text>
+  <polyline class="wire" points="565,280 565,345 769,345" marker-end="url(#arr)"/>
+  <text class="s" x="668" y="337" text-anchor="middle">colors + depth</text>
+  <polyline class="wire" points="845,370 845,409" marker-end="url(#arr)"/>
+  <polyline class="wire" points="380,292 380,409" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text class="s" x="390" y="384">texture and buffer reads, stores</text>
+  <polyline class="wire" points="100,409 100,247" marker-end="url(#arr)"/>
+  <text class="s" x="108" y="330">indices, vertices</text>
+  <rect class="compute" x="120" y="466" width="16" height="18" rx="2"/>
+  <text class="s" x="128" y="479.2" text-anchor="middle">V</text>
+  <text class="t" x="144" y="480">vertex warp</text>
+  <rect class="compute" x="247" y="466" width="16" height="18" rx="2"/>
+  <text class="s" x="255" y="479.2" text-anchor="middle">F</text>
+  <text class="t" x="271" y="480">fragment warp</text>
+  <rect class="compute" x="388" y="466" width="16" height="18" rx="2"/>
+  <text class="s" x="396" y="479.2" text-anchor="middle">C</text>
+  <text class="t" x="412" y="480">compute warp</text>
+  <rect class="fixed" x="532" y="467" width="16" height="16" rx="3"/>
+  <text class="t" x="556" y="480">Fixed function</text>
+  <rect class="control" x="682" y="467" width="16" height="16" rx="3"/>
+  <text class="t" x="706" y="480">Control</text>
+  <rect class="memory" x="783" y="467" width="16" height="16" rx="3"/>
+  <text class="t" x="807" y="480">Memory</text>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="The logical graphics pipeline from input assembly to the render targets">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="519" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="title" x="480" y="32" text-anchor="middle">The logical graphics pipeline (what one draw call goes through)</text>
+
+  <!-- row 1: geometry front end -->
+  <rect class="fixed" x="20" y="78" width="100" height="72" rx="6"/>
+  <text class="t" x="70" y="102.6" text-anchor="middle">Input</text>
+  <text class="t" x="70" y="119.6" text-anchor="middle">assembly</text>
+  <text class="s" x="70" y="135.2" text-anchor="middle">per index</text>
+  <rect class="compute" x="140" y="78" width="105" height="72" rx="6"/>
+  <text class="t" x="192.5" y="102.6" text-anchor="middle">Vertex</text>
+  <text class="t" x="192.5" y="119.6" text-anchor="middle">shader</text>
+  <text class="s" x="192.5" y="135.2" text-anchor="middle">per vertex</text>
+  <rect class="die" x="262" y="48" width="376" height="112" rx="6"/>
+  <text class="s" x="450" y="64" text-anchor="middle">Tessellation stages (optional)</text>
+  <rect class="compute" x="275" y="78" width="110" height="72" rx="6"/>
+  <text class="t" x="330" y="103.6" text-anchor="middle">Hull shader</text>
+  <text class="s" x="330" y="119.2" text-anchor="middle">tess. control</text>
+  <text class="s" x="330" y="134.2" text-anchor="middle">per patch</text>
+  <rect class="fixed" x="400" y="78" width="100" height="72" rx="6"/>
+  <text class="t" x="450" y="103.6" text-anchor="middle">Tessellator</text>
+  <text class="s" x="450" y="119.2" text-anchor="middle">fixed function</text>
+  <text class="s" x="450" y="134.2" text-anchor="middle">per patch</text>
+  <rect class="compute" x="515" y="78" width="110" height="72" rx="6"/>
+  <text class="t" x="570" y="103.6" text-anchor="middle">Domain shader</text>
+  <text class="s" x="570" y="119.2" text-anchor="middle">tess. evaluation</text>
+  <text class="s" x="570" y="134.2" text-anchor="middle">per new vertex</text>
+  <rect class="compute" x="655" y="78" width="110" height="72" rx="6"/>
+  <text class="t" x="710" y="102.6" text-anchor="middle">Geometry</text>
+  <text class="t" x="710" y="119.6" text-anchor="middle">shader</text>
+  <text class="s" x="710" y="135.2" text-anchor="middle">per primitive</text>
+  <text class="s" x="703" y="178" text-anchor="end">(optional)</text>
+  <rect class="fixed" x="790" y="78" width="150" height="72" rx="6"/>
+  <text class="t" x="865" y="101.6" text-anchor="middle">Primitive assembly,</text>
+  <text class="t" x="865" y="118.6" text-anchor="middle">clip, cull, divide,</text>
+  <text class="t" x="865" y="135.6" text-anchor="middle">viewport</text>
+  <polyline class="wire" points="120,114 139,114" marker-end="url(#arr)"/>
+  <polyline class="wire" points="245,114 274,114" marker-end="url(#arr)"/>
+  <polyline class="wire" points="385,114 399,114" marker-end="url(#arr)"/>
+  <polyline class="wire" points="500,114 514,114" marker-end="url(#arr)"/>
+  <polyline class="wire" points="625,114 654,114" marker-end="url(#arr)"/>
+  <polyline class="wire" points="765,114 789,114" marker-end="url(#arr)"/>
+
+  <!-- middle band: memory -->
+  <rect class="memory" x="20" y="196" width="100" height="52" rx="6"/>
+  <text class="t" x="70" y="218.1" text-anchor="middle">Vertex +</text>
+  <text class="t" x="70" y="235.1" text-anchor="middle">index buffers</text>
+  <polyline class="wire" points="70,196 70,151" marker-end="url(#arr)"/>
+  <rect class="memory" x="140" y="200" width="575" height="44" rx="6"/>
+  <text class="t" x="427.5" y="226.6" text-anchor="middle">Textures, buffers, constants (any shader stage may read)</text>
+  <polyline class="wired" points="192,200 192,151" marker-end="url(#arr)"/>
+  <polyline class="wired" points="330,200 330,151" marker-end="url(#arr)"/>
+  <polyline class="wired" points="570,200 570,151" marker-end="url(#arr)"/>
+  <polyline class="wired" points="710,200 710,151" marker-end="url(#arr)"/>
+  <polyline class="wire" points="865,150 865,299" marker-end="url(#arr)"/>
+  <text class="s" x="800" y="256" text-anchor="middle">triangles in</text>
+  <text class="s" x="800" y="270" text-anchor="middle">window space</text>
+
+  <!-- row 2: pixel back end, flowing right to left -->
+  <rect class="fixed" x="790" y="300" width="150" height="72" rx="6"/>
+  <text class="t" x="865" y="325.6" text-anchor="middle">Rasterizer</text>
+  <text class="s" x="865" y="341.2" text-anchor="middle">+ attribute setup</text>
+  <text class="s" x="865" y="356.2" text-anchor="middle">per primitive</text>
+  <rect class="fixed" x="640" y="300" width="120" height="72" rx="6"/>
+  <text class="t" x="700" y="324.6" text-anchor="middle">Early depth /</text>
+  <text class="t" x="700" y="341.6" text-anchor="middle">stencil test</text>
+  <text class="s" x="700" y="357.2" text-anchor="middle">per sample</text>
+  <rect class="compute" x="490" y="300" width="120" height="72" rx="6"/>
+  <text class="t" x="550" y="324.6" text-anchor="middle">Fragment</text>
+  <text class="t" x="550" y="341.6" text-anchor="middle">shader</text>
+  <text class="s" x="550" y="357.2" text-anchor="middle">per fragment</text>
+  <rect class="fixed" x="340" y="300" width="120" height="72" rx="6"/>
+  <text class="t" x="400" y="324.6" text-anchor="middle">Late depth /</text>
+  <text class="t" x="400" y="341.6" text-anchor="middle">stencil test</text>
+  <text class="s" x="400" y="357.2" text-anchor="middle">per sample</text>
+  <rect class="fixed" x="190" y="300" width="120" height="72" rx="6"/>
+  <text class="t" x="250" y="324.6" text-anchor="middle">Blend /</text>
+  <text class="t" x="250" y="341.6" text-anchor="middle">output merge</text>
+  <text class="s" x="250" y="357.2" text-anchor="middle">per sample</text>
+  <rect class="memory" x="20" y="300" width="140" height="72" rx="6"/>
+  <text class="t" x="90" y="332.1" text-anchor="middle">Color render</text>
+  <text class="t" x="90" y="349.1" text-anchor="middle">targets</text>
+  <polyline class="wire" points="790,336 761,336" marker-end="url(#arr)"/>
+  <polyline class="wire" points="640,336 611,336" marker-end="url(#arr)"/>
+  <polyline class="wire" points="490,336 461,336" marker-end="url(#arr)"/>
+  <polyline class="wire" points="340,336 311,336" marker-end="url(#arr)"/>
+  <polyline class="wire" points="190,336 161,336" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <polyline class="wired" points="550,244 550,299" marker-end="url(#arr)"/>
+  <rect class="memory" x="340" y="420" width="420" height="40" rx="6"/>
+  <text class="t" x="550" y="444.6" text-anchor="middle">Depth / stencil buffer</text>
+  <polyline class="wire" points="400,372 400,419" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <polyline class="wire" points="700,372 700,419" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+  <!-- legend -->
+  <rect class="compute" x="150" y="482" width="16" height="16" rx="3"/>
+  <text class="t" x="174" y="495">Programmable (runs on compute units)</text>
+  <rect class="fixed" x="454" y="482" width="16" height="16" rx="3"/>
+  <text class="t" x="478" y="495">Fixed-function hardware</text>
+  <rect class="memory" x="667" y="482" width="16" height="16" rx="3"/>
+  <text class="t" x="691" y="495">Memory</text>
+</svg>

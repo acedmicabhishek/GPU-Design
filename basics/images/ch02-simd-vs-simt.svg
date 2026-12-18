@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="Explicit SIMD versus SIMT: the same eight-lane hardware seen through two programming models">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="499" rx="12"/>
+  <text class="title" x="450" y="32" text-anchor="middle">Explicit SIMD vs. SIMT: same lanes, different programming view</text>
+  <rect class="die" x="16" y="50" width="424" height="410" rx="8"/>
+  <text class="h" x="228" y="76" text-anchor="middle">Explicit SIMD (CPU vector extensions)</text>
+  <text class="s" x="228" y="94" text-anchor="middle">one thread, 8-wide vector registers</text>
+  <rect class="io" x="44" y="106" width="370" height="124" rx="6"/>
+  <text class="m" x="56" y="128" xml:space="preserve">// one thread does all the work</text>
+  <text class="m" x="56" y="146" xml:space="preserve">for (i = 0; i &lt; n; i += 8) {</text>
+  <text class="m" x="56" y="164" xml:space="preserve">  va = load8(a + i);</text>
+  <text class="m" x="56" y="182" xml:space="preserve">  vb = load8(b + i);</text>
+  <text class="m" x="56" y="200" xml:space="preserve">  store8(c + i, va + vb);</text>
+  <text class="m" x="56" y="218" xml:space="preserve">}</text>
+  <text class="m" x="44" y="264" text-anchor="end">va</text>
+  <rect class="memory" x="52" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="72" y="263" text-anchor="middle">a[i+0]</text>
+  <rect class="memory" x="96" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="116" y="263" text-anchor="middle">a[i+1]</text>
+  <rect class="memory" x="140" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="160" y="263" text-anchor="middle">a[i+2]</text>
+  <rect class="memory" x="184" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="204" y="263" text-anchor="middle">a[i+3]</text>
+  <rect class="memory" x="228" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="248" y="263" text-anchor="middle">a[i+4]</text>
+  <rect class="memory" x="272" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="292" y="263" text-anchor="middle">a[i+5]</text>
+  <rect class="memory" x="316" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="336" y="263" text-anchor="middle">a[i+6]</text>
+  <rect class="memory" x="360" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="380" y="263" text-anchor="middle">a[i+7]</text>
+  <text class="m" x="44" y="296" text-anchor="end">vb</text>
+  <rect class="memory" x="52" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="72" y="295" text-anchor="middle">b[i+0]</text>
+  <rect class="memory" x="96" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="116" y="295" text-anchor="middle">b[i+1]</text>
+  <rect class="memory" x="140" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="160" y="295" text-anchor="middle">b[i+2]</text>
+  <rect class="memory" x="184" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="204" y="295" text-anchor="middle">b[i+3]</text>
+  <rect class="memory" x="228" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="248" y="295" text-anchor="middle">b[i+4]</text>
+  <rect class="memory" x="272" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="292" y="295" text-anchor="middle">b[i+5]</text>
+  <rect class="memory" x="316" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="336" y="295" text-anchor="middle">b[i+6]</text>
+  <rect class="memory" x="360" y="278" width="40" height="26" rx="3"/>
+  <text class="s" x="380" y="295" text-anchor="middle">b[i+7]</text>
+  <rect class="compute" x="52" y="314" width="348" height="28" rx="4"/>
+  <text class="t" x="226" y="333" text-anchor="middle">one instruction: 8 additions</text>
+  <text class="m" x="44" y="368" text-anchor="end">vc</text>
+  <rect class="memory" x="52" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="72" y="367" text-anchor="middle">c[i+0]</text>
+  <rect class="memory" x="96" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="116" y="367" text-anchor="middle">c[i+1]</text>
+  <rect class="memory" x="140" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="160" y="367" text-anchor="middle">c[i+2]</text>
+  <rect class="memory" x="184" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="204" y="367" text-anchor="middle">c[i+3]</text>
+  <rect class="memory" x="228" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="248" y="367" text-anchor="middle">c[i+4]</text>
+  <rect class="memory" x="272" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="292" y="367" text-anchor="middle">c[i+5]</text>
+  <rect class="memory" x="316" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="336" y="367" text-anchor="middle">c[i+6]</text>
+  <rect class="memory" x="360" y="350" width="40" height="26" rx="3"/>
+  <text class="s" x="380" y="367" text-anchor="middle">c[i+7]</text>
+  <text class="s" x="228" y="404" text-anchor="middle">The vector width (8) is written into the code.</text>
+  <text class="s" x="228" y="420" text-anchor="middle">Leftover elements and branches are the</text>
+  <text class="s" x="228" y="436" text-anchor="middle">programmer's (or compiler's) job.</text>
+  <rect class="die" x="460" y="50" width="424" height="410" rx="8"/>
+  <text class="h" x="672" y="76" text-anchor="middle">SIMT (GPU)</text>
+  <text class="s" x="672" y="94" text-anchor="middle">many threads, each with scalar registers</text>
+  <rect class="io" x="488" y="106" width="370" height="124" rx="6"/>
+  <text class="m" x="500" y="128" xml:space="preserve">// every thread runs this</text>
+  <text class="m" x="500" y="146" xml:space="preserve">i = global_thread_index();</text>
+  <text class="m" x="500" y="164" xml:space="preserve">if (i &lt; n)</text>
+  <text class="m" x="500" y="182" xml:space="preserve">  c[i] = a[i] + b[i];</text>
+  <text class="m" x="500" y="200" xml:space="preserve"></text>
+  <text class="m" x="500" y="218" xml:space="preserve"></text>
+  <rect class="io" x="500" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="520" y="263" text-anchor="middle">T0</text>
+  <rect class="io" x="544" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="564" y="263" text-anchor="middle">T1</text>
+  <rect class="io" x="588" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="608" y="263" text-anchor="middle">T2</text>
+  <rect class="io" x="632" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="652" y="263" text-anchor="middle">T3</text>
+  <rect class="io" x="676" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="696" y="263" text-anchor="middle">T4</text>
+  <rect class="io" x="720" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="740" y="263" text-anchor="middle">T5</text>
+  <rect class="io" x="764" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="784" y="263" text-anchor="middle">T6</text>
+  <rect class="io" x="808" y="246" width="40" height="26" rx="3"/>
+  <text class="s" x="828" y="263" text-anchor="middle">T7</text>
+  <text class="s" x="492" y="263" text-anchor="end"></text>
+  <polyline class="wire" points="500,280 500,286 848,286 848,280"/>
+  <line class="wire" x1="672" y1="286" x2="672" y2="296" marker-end="url(#arrow)"/>
+  <rect class="control" x="500" y="296" width="348" height="24" rx="4"/>
+  <text class="t" x="674" y="313" text-anchor="middle">one warp: one fetch + decode, broadcast</text>
+  <line class="wire" x1="520" y1="320" x2="520" y2="330" marker-end="url(#arrow)"/>
+  <rect class="compute" x="500" y="332" width="40" height="26" rx="3"/>
+  <text class="t" x="520" y="350" text-anchor="middle">+</text>
+  <line class="wire" x1="564" y1="320" x2="564" y2="330" marker-end="url(#arrow)"/>
+  <rect class="compute" x="544" y="332" width="40" height="26" rx="3"/>
+  <text class="t" x="564" y="350" text-anchor="middle">+</text>
+  <line class="wire" x1="608" y1="320" x2="608" y2="330" marker-end="url(#arrow)"/>
+  <rect class="compute" x="588" y="332" width="40" height="26" rx="3"/>
+  <text class="t" x="608" y="350" text-anchor="middle">+</text>
+  <line class="wire" x1="652" y1="320" x2="652" y2="330" marker-end="url(#arrow)"/>
+  <rect class="compute" x="632" y="332" width="40" height="26" rx="3"/>
+  <text class="t" x="652" y="350" text-anchor="middle">+</text>
+  <line class="wire" x1="696" y1="320" x2="696" y2="330" marker-end="url(#arrow)"/>
+  <rect class="compute" x="676" y="332" width="40" height="26" rx="3"/>
+  <text class="t" x="696" y="350" text-anchor="middle">+</text>
+  <line class="wire" x1="740" y1="320" x2="740" y2="330" marker-end="url(#arrow)"/>
+  <rect class="compute" x="720" y="332" width="40" height="26" rx="3"/>
+  <text class="t" x="740" y="350" text-anchor="middle">+</text>
+  <line class="wire" x1="784" y1="320" x2="784" y2="330" marker-end="url(#arrow)"/>
+  <rect class="io" x="764" y="332" width="40" height="26" rx="3"/>
+  <text class="s" x="784" y="350" text-anchor="middle">off</text>
+  <line class="wire" x1="828" y1="320" x2="828" y2="330" marker-end="url(#arrow)"/>
+  <rect class="io" x="808" y="332" width="40" height="26" rx="3"/>
+  <text class="s" x="828" y="350" text-anchor="middle">off</text>
+  <text class="s" x="492" y="374" text-anchor="end"></text>
+  <text class="m" x="520" y="376" text-anchor="middle">1</text>
+  <text class="m" x="564" y="376" text-anchor="middle">1</text>
+  <text class="m" x="608" y="376" text-anchor="middle">1</text>
+  <text class="m" x="652" y="376" text-anchor="middle">1</text>
+  <text class="m" x="696" y="376" text-anchor="middle">1</text>
+  <text class="m" x="740" y="376" text-anchor="middle">1</text>
+  <text class="m" x="784" y="376" text-anchor="middle">0</text>
+  <text class="m" x="828" y="376" text-anchor="middle">0</text>
+  <text class="s" x="672" y="396" text-anchor="middle">active mask (here n = 6: lanes 6 and 7 have i ≥ n)</text>
+  <text class="s" x="672" y="420" text-anchor="middle">Each thread is written as ordinary scalar code.</text>
+  <text class="s" x="672" y="436" text-anchor="middle">Hardware groups threads into warps and masks off lanes.</text>
+  <text class="t" x="450" y="482" text-anchor="middle">Both run one instruction across eight lanes; they differ in who writes the vector code: you, or the hardware.</text>
+</svg>

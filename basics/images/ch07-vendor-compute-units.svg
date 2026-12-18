@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 664" width="940" height="664" role="img" aria-label="How NVIDIA SM, AMD GCN CU, AMD RDNA WGP and Intel Xe-core map onto the generic compute unit">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="939" height="663" rx="12"/>
+
+  <text class="title" x="470" y="32" text-anchor="middle">One idea, four layouts (simplified; not to scale)</text>
+  <rect class="die" x="20" y="46" width="445" height="276" rx="8"/>
+  <text class="h" x="242.5" y="68" text-anchor="middle">NVIDIA SM (Volta, Ampere, Hopper)</text>
+  <rect class="memory" x="34" y="80" width="417" height="26" rx="6"/>
+  <text class="t" x="242.5" y="97.5" text-anchor="middle">L1 instruction cache</text>
+  <rect class="die" x="34" y="114" width="96" height="162" rx="4"/>
+  <rect class="control" x="38" y="120" width="88" height="26" rx="6"/>
+  <text class="t" x="82" y="137.5" text-anchor="middle">Scheduler</text>
+  <rect class="memory" x="38" y="151" width="88" height="26" rx="6"/>
+  <text class="t" x="82" y="168.5" text-anchor="middle">64 KB regs</text>
+  <rect class="compute" x="38" y="182" width="88" height="26" rx="6"/>
+  <text class="t" x="82" y="199.5" text-anchor="middle">FP32/INT32</text>
+  <rect class="compute" x="38" y="213" width="88" height="26" rx="6"/>
+  <text class="t" x="82" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <rect class="compute" x="38" y="244" width="88" height="26" rx="6"/>
+  <text class="t" x="82" y="261.5" text-anchor="middle">LD/ST, SFU</text>
+  <rect class="die" x="141" y="114" width="96" height="162" rx="4"/>
+  <rect class="control" x="145" y="120" width="88" height="26" rx="6"/>
+  <text class="t" x="189" y="137.5" text-anchor="middle">Scheduler</text>
+  <rect class="memory" x="145" y="151" width="88" height="26" rx="6"/>
+  <text class="t" x="189" y="168.5" text-anchor="middle">64 KB regs</text>
+  <rect class="compute" x="145" y="182" width="88" height="26" rx="6"/>
+  <text class="t" x="189" y="199.5" text-anchor="middle">FP32/INT32</text>
+  <rect class="compute" x="145" y="213" width="88" height="26" rx="6"/>
+  <text class="t" x="189" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <rect class="compute" x="145" y="244" width="88" height="26" rx="6"/>
+  <text class="t" x="189" y="261.5" text-anchor="middle">LD/ST, SFU</text>
+  <rect class="die" x="248" y="114" width="96" height="162" rx="4"/>
+  <rect class="control" x="252" y="120" width="88" height="26" rx="6"/>
+  <text class="t" x="296" y="137.5" text-anchor="middle">Scheduler</text>
+  <rect class="memory" x="252" y="151" width="88" height="26" rx="6"/>
+  <text class="t" x="296" y="168.5" text-anchor="middle">64 KB regs</text>
+  <rect class="compute" x="252" y="182" width="88" height="26" rx="6"/>
+  <text class="t" x="296" y="199.5" text-anchor="middle">FP32/INT32</text>
+  <rect class="compute" x="252" y="213" width="88" height="26" rx="6"/>
+  <text class="t" x="296" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <rect class="compute" x="252" y="244" width="88" height="26" rx="6"/>
+  <text class="t" x="296" y="261.5" text-anchor="middle">LD/ST, SFU</text>
+  <rect class="die" x="355" y="114" width="96" height="162" rx="4"/>
+  <rect class="control" x="359" y="120" width="88" height="26" rx="6"/>
+  <text class="t" x="403" y="137.5" text-anchor="middle">Scheduler</text>
+  <rect class="memory" x="359" y="151" width="88" height="26" rx="6"/>
+  <text class="t" x="403" y="168.5" text-anchor="middle">64 KB regs</text>
+  <rect class="compute" x="359" y="182" width="88" height="26" rx="6"/>
+  <text class="t" x="403" y="199.5" text-anchor="middle">FP32/INT32</text>
+  <rect class="compute" x="359" y="213" width="88" height="26" rx="6"/>
+  <text class="t" x="403" y="230.5" text-anchor="middle">Tensor core(s)</text>
+  <rect class="compute" x="359" y="244" width="88" height="26" rx="6"/>
+  <text class="t" x="403" y="261.5" text-anchor="middle">LD/ST, SFU</text>
+  <rect class="memory" x="34" y="284" width="300" height="26" rx="6"/>
+  <text class="t" x="184" y="301.5" text-anchor="middle">L1 data + shared memory, 128–256 KB</text>
+  <rect class="fixed" x="342" y="284" width="109" height="26" rx="6"/>
+  <text class="t" x="396.5" y="301.5" text-anchor="middle">4 texture units</text>
+  <rect class="die" x="475" y="46" width="445" height="276" rx="8"/>
+  <text class="h" x="697.5" y="68" text-anchor="middle">AMD GCN compute unit (CU)</text>
+  <rect class="control" x="489" y="80" width="417" height="26" rx="6"/>
+  <text class="t" x="697.5" y="97.5" text-anchor="middle">Scheduler (I-cache shared with neighbour CUs)</text>
+  <rect class="die" x="488" y="114" width="70" height="118" rx="4"/>
+  <rect class="compute" x="492" y="126" width="62" height="40" rx="6"/>
+  <text class="t" x="523" y="143" text-anchor="middle">Scalar</text>
+  <text class="s" x="523" y="158" text-anchor="middle">ALU</text>
+  <rect class="memory" x="492" y="174" width="62" height="40" rx="6"/>
+  <text class="t" x="523" y="198.5" text-anchor="middle">SGPRs</text>
+  <rect class="die" x="566" y="114" width="79" height="118" rx="4"/>
+  <rect class="compute" x="570" y="126" width="71" height="40" rx="6"/>
+  <text class="t" x="605.5" y="143" text-anchor="middle">SIMD16</text>
+  <text class="s" x="605.5" y="158" text-anchor="middle">16 lanes</text>
+  <rect class="memory" x="570" y="174" width="71" height="40" rx="6"/>
+  <text class="t" x="605.5" y="191" text-anchor="middle">VGPRs</text>
+  <text class="s" x="605.5" y="206" text-anchor="middle">64 KB</text>
+  <rect class="die" x="653" y="114" width="79" height="118" rx="4"/>
+  <rect class="compute" x="657" y="126" width="71" height="40" rx="6"/>
+  <text class="t" x="692.5" y="143" text-anchor="middle">SIMD16</text>
+  <text class="s" x="692.5" y="158" text-anchor="middle">16 lanes</text>
+  <rect class="memory" x="657" y="174" width="71" height="40" rx="6"/>
+  <text class="t" x="692.5" y="191" text-anchor="middle">VGPRs</text>
+  <text class="s" x="692.5" y="206" text-anchor="middle">64 KB</text>
+  <rect class="die" x="740" y="114" width="79" height="118" rx="4"/>
+  <rect class="compute" x="744" y="126" width="71" height="40" rx="6"/>
+  <text class="t" x="779.5" y="143" text-anchor="middle">SIMD16</text>
+  <text class="s" x="779.5" y="158" text-anchor="middle">16 lanes</text>
+  <rect class="memory" x="744" y="174" width="71" height="40" rx="6"/>
+  <text class="t" x="779.5" y="191" text-anchor="middle">VGPRs</text>
+  <text class="s" x="779.5" y="206" text-anchor="middle">64 KB</text>
+  <rect class="die" x="827" y="114" width="79" height="118" rx="4"/>
+  <rect class="compute" x="831" y="126" width="71" height="40" rx="6"/>
+  <text class="t" x="866.5" y="143" text-anchor="middle">SIMD16</text>
+  <text class="s" x="866.5" y="158" text-anchor="middle">16 lanes</text>
+  <rect class="memory" x="831" y="174" width="71" height="40" rx="6"/>
+  <text class="t" x="866.5" y="191" text-anchor="middle">VGPRs</text>
+  <text class="s" x="866.5" y="206" text-anchor="middle">64 KB</text>
+  <text class="s" x="697.5" y="256" text-anchor="middle">each SIMD16 runs one wave64 instruction over 4 cycles</text>
+  <rect class="memory" x="489" y="284" width="120" height="26" rx="6"/>
+  <text class="t" x="549" y="301.5" text-anchor="middle">LDS 64 KB</text>
+  <rect class="memory" x="617" y="284" width="140" height="26" rx="6"/>
+  <text class="t" x="687" y="301.5" text-anchor="middle">L1 cache 16 KB</text>
+  <rect class="fixed" x="765" y="284" width="141" height="26" rx="6"/>
+  <text class="t" x="835.5" y="301.5" text-anchor="middle">Texture units</text>
+  <rect class="die" x="20" y="336" width="445" height="276" rx="8"/>
+  <text class="h" x="242.5" y="358" text-anchor="middle">AMD RDNA workgroup processor (WGP)</text>
+  <rect class="memory" x="34" y="370" width="417" height="26" rx="6"/>
+  <text class="t" x="242.5" y="387.5" text-anchor="middle">Instruction cache (shared by the WGP)</text>
+  <rect class="die" x="34" y="404" width="204" height="162" rx="4"/>
+  <text class="s" x="136" y="418" text-anchor="middle">CU 0</text>
+  <rect class="control" x="40" y="424" width="94" height="26" rx="6"/>
+  <text class="t" x="87" y="441.5" text-anchor="middle">Scheduler</text>
+  <rect class="compute" x="40" y="455" width="94" height="26" rx="6"/>
+  <text class="t" x="87" y="472.5" text-anchor="middle">SIMD32</text>
+  <rect class="memory" x="40" y="486" width="94" height="26" rx="6"/>
+  <text class="t" x="87" y="503.5" text-anchor="middle">VGPRs</text>
+  <rect class="control" x="138" y="424" width="94" height="26" rx="6"/>
+  <text class="t" x="185" y="441.5" text-anchor="middle">Scheduler</text>
+  <rect class="compute" x="138" y="455" width="94" height="26" rx="6"/>
+  <text class="t" x="185" y="472.5" text-anchor="middle">SIMD32</text>
+  <rect class="memory" x="138" y="486" width="94" height="26" rx="6"/>
+  <text class="t" x="185" y="503.5" text-anchor="middle">VGPRs</text>
+  <rect class="compute" x="40" y="520" width="192" height="38" rx="6"/>
+  <text class="t" x="136" y="543.5" text-anchor="middle">Scalar units + SGPRs</text>
+  <rect class="die" x="247" y="404" width="204" height="162" rx="4"/>
+  <text class="s" x="349" y="418" text-anchor="middle">CU 1</text>
+  <rect class="control" x="253" y="424" width="94" height="26" rx="6"/>
+  <text class="t" x="300" y="441.5" text-anchor="middle">Scheduler</text>
+  <rect class="compute" x="253" y="455" width="94" height="26" rx="6"/>
+  <text class="t" x="300" y="472.5" text-anchor="middle">SIMD32</text>
+  <rect class="memory" x="253" y="486" width="94" height="26" rx="6"/>
+  <text class="t" x="300" y="503.5" text-anchor="middle">VGPRs</text>
+  <rect class="control" x="351" y="424" width="94" height="26" rx="6"/>
+  <text class="t" x="398" y="441.5" text-anchor="middle">Scheduler</text>
+  <rect class="compute" x="351" y="455" width="94" height="26" rx="6"/>
+  <text class="t" x="398" y="472.5" text-anchor="middle">SIMD32</text>
+  <rect class="memory" x="351" y="486" width="94" height="26" rx="6"/>
+  <text class="t" x="398" y="503.5" text-anchor="middle">VGPRs</text>
+  <rect class="compute" x="253" y="520" width="192" height="38" rx="6"/>
+  <text class="t" x="349" y="543.5" text-anchor="middle">Scalar units + SGPRs</text>
+  <rect class="memory" x="34" y="574" width="240" height="26" rx="6"/>
+  <text class="t" x="154" y="591.5" text-anchor="middle">LDS 128 KB (shared by both CUs)</text>
+  <rect class="memory" x="282" y="574" width="169" height="26" rx="6"/>
+  <text class="t" x="366.5" y="591.5" text-anchor="middle">L0 cache + texture, per CU</text>
+  <rect class="die" x="475" y="336" width="445" height="276" rx="8"/>
+  <text class="h" x="697.5" y="358" text-anchor="middle">Intel Xe-core (Xe-HPG, Arc A-series)</text>
+  <rect class="die" x="489" y="372" width="417" height="92" rx="4"/>
+  <text class="s" x="697.5" y="388" text-anchor="middle">16 vector engines (XVE): 8 FP32 lanes, own register file</text>
+  <rect class="die" x="489" y="472" width="417" height="92" rx="4"/>
+  <text class="s" x="697.5" y="488" text-anchor="middle">16 matrix engines (XMX)</text>
+  <rect class="compute" x="497" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="520" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="497" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="520" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="548" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="571" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="548" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="571" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="599" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="622" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="599" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="622" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="650" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="673" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="650" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="673" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="701" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="724" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="701" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="724" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="752" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="775" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="752" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="775" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="803" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="826" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="803" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="826" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="854" y="398" width="46" height="24" rx="3"/>
+  <text class="t" x="877" y="414.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="854" y="498" width="46" height="24" rx="3"/>
+  <text class="t" x="877" y="514.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="497" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="520" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="497" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="520" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="548" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="571" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="548" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="571" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="599" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="622" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="599" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="622" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="650" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="673" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="650" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="673" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="701" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="724" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="701" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="724" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="752" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="775" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="752" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="775" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="803" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="826" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="803" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="826" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="854" y="428" width="46" height="24" rx="3"/>
+  <text class="t" x="877" y="444.5" text-anchor="middle">XVE</text>
+  <rect class="compute" x="854" y="528" width="46" height="24" rx="3"/>
+  <text class="t" x="877" y="544.5" text-anchor="middle">XMX</text>
+  <rect class="compute" x="489" y="574" width="120" height="26" rx="6"/>
+  <text class="t" x="549" y="591.5" text-anchor="middle">Load/store</text>
+  <rect class="memory" x="617" y="574" width="289" height="26" rx="6"/>
+  <text class="t" x="761.5" y="591.5" text-anchor="middle">L1 cache / SLM, 192 KB</text>
+  <rect class="control" x="210" y="630" width="16" height="16" rx="3"/>
+  <text class="t" x="234" y="643">Control</text>
+  <rect class="compute" x="310.3" y="630" width="16" height="16" rx="3"/>
+  <text class="t" x="334.3" y="643">Execution</text>
+  <rect class="fixed" x="424.4" y="630" width="16" height="16" rx="3"/>
+  <text class="t" x="448.4" y="643">Fixed-function</text>
+  <rect class="memory" x="573" y="630" width="16" height="16" rx="3"/>
+  <text class="t" x="597" y="643">On-chip storage</text>
+</svg>

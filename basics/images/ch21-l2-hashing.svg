@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-label="Address-to-L2-slice mapping: simple bit selection versus XOR hashing, with a strided access pattern">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+    <marker id="arrowrev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="489" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">Choosing an L2 slice from an address (illustrative: 8 slices, 256-byte interleave)</text>
+
+  <!-- address bit fields -->
+  <text class="m" x="215" y="64" text-anchor="middle">31:17</text>
+  <rect class="io" x="90" y="72" width="250" height="34" rx="0"/>
+  <text class="t" x="215" y="93.5" text-anchor="middle">upper address bits</text>
+  <text class="m" x="395" y="64" text-anchor="middle">16:14</text>
+  <rect class="control" x="340" y="72" width="110" height="34" rx="0"/>
+  <text class="t" x="395" y="93.5" text-anchor="middle">hash in</text>
+  <text class="m" x="505" y="64" text-anchor="middle">13:11</text>
+  <rect class="control" x="450" y="72" width="110" height="34" rx="0"/>
+  <text class="t" x="505" y="93.5" text-anchor="middle">hash in</text>
+  <text class="m" x="615" y="64" text-anchor="middle">10:8</text>
+  <rect class="memory" x="560" y="72" width="110" height="34" rx="0"/>
+  <text class="t" x="615" y="93.5" text-anchor="middle">slice</text>
+  <text class="m" x="755" y="64" text-anchor="middle">7:0</text>
+  <rect class="io" x="670" y="72" width="170" height="34" rx="0"/>
+  <text class="t" x="755" y="93.5" text-anchor="middle">byte in 256 B</text>
+  <text class="m" x="84" y="94" text-anchor="end">addr</text>
+  <text class="m" x="130" y="140">simple:</text>
+  <text class="m" x="230" y="140">slice = addr[10:8]</text>
+  <text class="m" x="130" y="162">hashed:</text>
+  <text class="m" x="230" y="162">slice = addr[10:8] XOR addr[13:11] XOR addr[16:14]</text>
+  <text class="h" x="460" y="204" text-anchor="middle">16 requests with a 2,048-byte stride: addresses 0x0000, 0x0800, 0x1000, ..., 0x7800</text>
+  <rect class="die" x="40" y="218" width="410" height="226" rx="8"/>
+  <text class="t" x="245" y="240" text-anchor="middle">Simple: slice = addr[10:8]</text>
+  <text class="s" x="98" y="265" text-anchor="end">slice 0</text>
+  <path class="wire" d="M104,269 L104,253"/>
+  <rect class="alert" x="108" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="117" y="265" text-anchor="middle">0</text>
+  <rect class="alert" x="128" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="137" y="265" text-anchor="middle">1</text>
+  <rect class="alert" x="148" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="157" y="265" text-anchor="middle">2</text>
+  <rect class="alert" x="168" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="177" y="265" text-anchor="middle">3</text>
+  <rect class="alert" x="188" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="197" y="265" text-anchor="middle">4</text>
+  <rect class="alert" x="208" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="217" y="265" text-anchor="middle">5</text>
+  <rect class="alert" x="228" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="237" y="265" text-anchor="middle">6</text>
+  <rect class="alert" x="248" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="257" y="265" text-anchor="middle">7</text>
+  <rect class="alert" x="268" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="277" y="265" text-anchor="middle">8</text>
+  <rect class="alert" x="288" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="297" y="265" text-anchor="middle">9</text>
+  <rect class="alert" x="308" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="317" y="265" text-anchor="middle">10</text>
+  <rect class="alert" x="328" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="337" y="265" text-anchor="middle">11</text>
+  <rect class="alert" x="348" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="357" y="265" text-anchor="middle">12</text>
+  <rect class="alert" x="368" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="377" y="265" text-anchor="middle">13</text>
+  <rect class="alert" x="388" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="397" y="265" text-anchor="middle">14</text>
+  <rect class="alert" x="408" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="417" y="265" text-anchor="middle">15</text>
+  <text class="s" x="98" y="285" text-anchor="end">slice 1</text>
+  <path class="wire" d="M104,289 L104,273"/>
+  <text class="s" x="98" y="305" text-anchor="end">slice 2</text>
+  <path class="wire" d="M104,309 L104,293"/>
+  <text class="s" x="98" y="325" text-anchor="end">slice 3</text>
+  <path class="wire" d="M104,329 L104,313"/>
+  <text class="s" x="98" y="345" text-anchor="end">slice 4</text>
+  <path class="wire" d="M104,349 L104,333"/>
+  <text class="s" x="98" y="365" text-anchor="end">slice 5</text>
+  <path class="wire" d="M104,369 L104,353"/>
+  <text class="s" x="98" y="385" text-anchor="end">slice 6</text>
+  <path class="wire" d="M104,389 L104,373"/>
+  <text class="s" x="98" y="405" text-anchor="end">slice 7</text>
+  <path class="wire" d="M104,409 L104,393"/>
+  <text class="t" x="245" y="432" text-anchor="middle">All 16 hit slice 0; 7 slices sit idle.</text>
+  <rect class="die" x="470" y="218" width="410" height="226" rx="8"/>
+  <text class="t" x="675" y="240" text-anchor="middle">Hashed: XOR of three 3-bit fields</text>
+  <text class="s" x="528" y="265" text-anchor="end">slice 0</text>
+  <path class="wire" d="M534,269 L534,253"/>
+  <rect class="compute" x="538" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="265" text-anchor="middle">0</text>
+  <rect class="compute" x="558" y="253" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="265" text-anchor="middle">9</text>
+  <text class="s" x="528" y="285" text-anchor="end">slice 1</text>
+  <path class="wire" d="M534,289 L534,273"/>
+  <rect class="compute" x="538" y="273" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="285" text-anchor="middle">1</text>
+  <rect class="compute" x="558" y="273" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="285" text-anchor="middle">8</text>
+  <text class="s" x="528" y="305" text-anchor="end">slice 2</text>
+  <path class="wire" d="M534,309 L534,293"/>
+  <rect class="compute" x="538" y="293" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="305" text-anchor="middle">2</text>
+  <rect class="compute" x="558" y="293" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="305" text-anchor="middle">11</text>
+  <text class="s" x="528" y="325" text-anchor="end">slice 3</text>
+  <path class="wire" d="M534,329 L534,313"/>
+  <rect class="compute" x="538" y="313" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="325" text-anchor="middle">3</text>
+  <rect class="compute" x="558" y="313" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="325" text-anchor="middle">10</text>
+  <text class="s" x="528" y="345" text-anchor="end">slice 4</text>
+  <path class="wire" d="M534,349 L534,333"/>
+  <rect class="compute" x="538" y="333" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="345" text-anchor="middle">4</text>
+  <rect class="compute" x="558" y="333" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="345" text-anchor="middle">13</text>
+  <text class="s" x="528" y="365" text-anchor="end">slice 5</text>
+  <path class="wire" d="M534,369 L534,353"/>
+  <rect class="compute" x="538" y="353" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="365" text-anchor="middle">5</text>
+  <rect class="compute" x="558" y="353" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="365" text-anchor="middle">12</text>
+  <text class="s" x="528" y="385" text-anchor="end">slice 6</text>
+  <path class="wire" d="M534,389 L534,373"/>
+  <rect class="compute" x="538" y="373" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="385" text-anchor="middle">6</text>
+  <rect class="compute" x="558" y="373" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="385" text-anchor="middle">15</text>
+  <text class="s" x="528" y="405" text-anchor="end">slice 7</text>
+  <path class="wire" d="M534,409 L534,393"/>
+  <rect class="compute" x="538" y="393" width="18" height="16" rx="2"/>
+  <text class="s" x="547" y="405" text-anchor="middle">7</text>
+  <rect class="compute" x="558" y="393" width="18" height="16" rx="2"/>
+  <text class="s" x="567" y="405" text-anchor="middle">14</text>
+  <text class="t" x="675" y="432" text-anchor="middle">2 requests per slice; all 8 slices busy.</text>
+  <text class="s" x="460" y="474" text-anchor="middle">Each square is one request, numbered 0–15 in program order.</text>
+</svg>

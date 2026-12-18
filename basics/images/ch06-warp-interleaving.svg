@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 452" width="920" height="452" role="img" aria-label="Timeline: one warp alone leaves the issue slot idle during a 12-cycle load; four warps interleaved keep the scheduler busy every cycle">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="451" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">Hiding a 12-cycle load: each warp issues 4 instructions (the 4th is a load), then waits</text>
+  <text class="h" x="24" y="64">(a) One warp</text>
+  <text class="t" x="24" y="92">warp 0</text>
+  <rect class="compute" x="131" y="76" width="21" height="22" rx="3"/>
+  <rect class="compute" x="154" y="76" width="21" height="22" rx="3"/>
+  <rect class="compute" x="177" y="76" width="21" height="22" rx="3"/>
+  <rect class="compute" x="200" y="76" width="21" height="22" rx="3"/>
+  <text class="s" x="210.5" y="91" text-anchor="middle">ld</text>
+  <rect class="memory" x="223" y="76" width="274" height="22" rx="3"/>
+  <text class="s" x="360" y="91" text-anchor="middle">waiting for load (12 cycles)</text>
+  <rect class="compute" x="499" y="76" width="21" height="22" rx="3"/>
+  <rect class="compute" x="522" y="76" width="21" height="22" rx="3"/>
+  <rect class="compute" x="545" y="76" width="21" height="22" rx="3"/>
+  <rect class="compute" x="568" y="76" width="21" height="22" rx="3"/>
+  <text class="t" x="24" y="120">issue</text>
+  <rect class="control" x="131" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="141.5" y="119" text-anchor="middle">0</text>
+  <rect class="control" x="154" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="164.5" y="119" text-anchor="middle">0</text>
+  <rect class="control" x="177" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="187.5" y="119" text-anchor="middle">0</text>
+  <rect class="control" x="200" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="210.5" y="119" text-anchor="middle">0</text>
+  <rect class="alert" x="223" y="104" width="274" height="22" rx="3"/>
+  <text class="s" x="360" y="119" text-anchor="middle">issue slot idle: 12 wasted cycles</text>
+  <rect class="control" x="499" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="509.5" y="119" text-anchor="middle">0</text>
+  <rect class="control" x="522" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="532.5" y="119" text-anchor="middle">0</text>
+  <rect class="control" x="545" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="555.5" y="119" text-anchor="middle">0</text>
+  <rect class="control" x="568" y="104" width="21" height="22" rx="3"/>
+  <text class="s" x="578.5" y="119" text-anchor="middle">0</text>
+  <line class="die" x1="130" y1="134" x2="130" y2="140"/>
+  <text class="s" x="130" y="152" text-anchor="middle">0</text>
+  <line class="die" x1="222" y1="134" x2="222" y2="140"/>
+  <text class="s" x="222" y="152" text-anchor="middle">4</text>
+  <line class="die" x1="314" y1="134" x2="314" y2="140"/>
+  <text class="s" x="314" y="152" text-anchor="middle">8</text>
+  <line class="die" x1="406" y1="134" x2="406" y2="140"/>
+  <text class="s" x="406" y="152" text-anchor="middle">12</text>
+  <line class="die" x1="498" y1="134" x2="498" y2="140"/>
+  <text class="s" x="498" y="152" text-anchor="middle">16</text>
+  <line class="die" x1="590" y1="134" x2="590" y2="140"/>
+  <text class="s" x="590" y="152" text-anchor="middle">20</text>
+  <line class="die" x1="682" y1="134" x2="682" y2="140"/>
+  <text class="s" x="682" y="152" text-anchor="middle">24</text>
+  <line class="die" x1="774" y1="134" x2="774" y2="140"/>
+  <text class="s" x="774" y="152" text-anchor="middle">28</text>
+  <line class="die" x1="866" y1="134" x2="866" y2="140"/>
+  <text class="s" x="866" y="152" text-anchor="middle">32</text>
+  <text class="s" x="874" y="152">cycle</text>
+  <text class="s" x="613" y="108">8 issues in 20 cycles = 40% busy</text>
+  <text class="h" x="24" y="190">(b) Four warps, interleaved</text>
+  <text class="t" x="24" y="218">warp 0</text>
+  <rect class="compute" x="131" y="202" width="21" height="22" rx="3"/>
+  <rect class="compute" x="154" y="202" width="21" height="22" rx="3"/>
+  <rect class="compute" x="177" y="202" width="21" height="22" rx="3"/>
+  <rect class="compute" x="200" y="202" width="21" height="22" rx="3"/>
+  <text class="s" x="210.5" y="217" text-anchor="middle">ld</text>
+  <rect class="memory" x="223" y="202" width="274" height="22" rx="3"/>
+  <text class="s" x="360" y="217" text-anchor="middle">waiting (12)</text>
+  <rect class="compute" x="499" y="202" width="21" height="22" rx="3"/>
+  <rect class="compute" x="522" y="202" width="21" height="22" rx="3"/>
+  <rect class="compute" x="545" y="202" width="21" height="22" rx="3"/>
+  <rect class="compute" x="568" y="202" width="21" height="22" rx="3"/>
+  <text class="t" x="24" y="246">warp 1</text>
+  <rect class="compute" x="223" y="230" width="21" height="22" rx="3"/>
+  <rect class="compute" x="246" y="230" width="21" height="22" rx="3"/>
+  <rect class="compute" x="269" y="230" width="21" height="22" rx="3"/>
+  <rect class="compute" x="292" y="230" width="21" height="22" rx="3"/>
+  <text class="s" x="302.5" y="245" text-anchor="middle">ld</text>
+  <rect class="memory" x="315" y="230" width="274" height="22" rx="3"/>
+  <text class="s" x="452" y="245" text-anchor="middle">waiting (12)</text>
+  <rect class="compute" x="591" y="230" width="21" height="22" rx="3"/>
+  <rect class="compute" x="614" y="230" width="21" height="22" rx="3"/>
+  <rect class="compute" x="637" y="230" width="21" height="22" rx="3"/>
+  <rect class="compute" x="660" y="230" width="21" height="22" rx="3"/>
+  <text class="t" x="24" y="274">warp 2</text>
+  <rect class="compute" x="315" y="258" width="21" height="22" rx="3"/>
+  <rect class="compute" x="338" y="258" width="21" height="22" rx="3"/>
+  <rect class="compute" x="361" y="258" width="21" height="22" rx="3"/>
+  <rect class="compute" x="384" y="258" width="21" height="22" rx="3"/>
+  <text class="s" x="394.5" y="273" text-anchor="middle">ld</text>
+  <rect class="memory" x="407" y="258" width="274" height="22" rx="3"/>
+  <text class="s" x="544" y="273" text-anchor="middle">waiting (12)</text>
+  <rect class="compute" x="683" y="258" width="21" height="22" rx="3"/>
+  <rect class="compute" x="706" y="258" width="21" height="22" rx="3"/>
+  <rect class="compute" x="729" y="258" width="21" height="22" rx="3"/>
+  <rect class="compute" x="752" y="258" width="21" height="22" rx="3"/>
+  <text class="t" x="24" y="302">warp 3</text>
+  <rect class="compute" x="407" y="286" width="21" height="22" rx="3"/>
+  <rect class="compute" x="430" y="286" width="21" height="22" rx="3"/>
+  <rect class="compute" x="453" y="286" width="21" height="22" rx="3"/>
+  <rect class="compute" x="476" y="286" width="21" height="22" rx="3"/>
+  <text class="s" x="486.5" y="301" text-anchor="middle">ld</text>
+  <rect class="memory" x="499" y="286" width="274" height="22" rx="3"/>
+  <text class="s" x="636" y="301" text-anchor="middle">waiting (12)</text>
+  <rect class="compute" x="775" y="286" width="21" height="22" rx="3"/>
+  <rect class="compute" x="798" y="286" width="21" height="22" rx="3"/>
+  <rect class="compute" x="821" y="286" width="21" height="22" rx="3"/>
+  <rect class="compute" x="844" y="286" width="21" height="22" rx="3"/>
+  <text class="t" x="24" y="330">issue</text>
+  <rect class="control" x="131" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="141.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="154" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="164.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="177" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="187.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="200" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="210.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="223" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="233.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="246" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="256.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="269" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="279.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="292" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="302.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="315" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="325.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="338" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="348.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="361" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="371.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="384" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="394.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="407" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="417.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="430" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="440.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="453" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="463.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="476" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="486.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="499" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="509.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="522" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="532.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="545" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="555.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="568" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="578.5" y="329" text-anchor="middle">0</text>
+  <rect class="control" x="591" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="601.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="614" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="624.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="637" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="647.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="660" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="670.5" y="329" text-anchor="middle">1</text>
+  <rect class="control" x="683" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="693.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="706" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="716.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="729" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="739.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="752" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="762.5" y="329" text-anchor="middle">2</text>
+  <rect class="control" x="775" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="785.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="798" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="808.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="821" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="831.5" y="329" text-anchor="middle">3</text>
+  <rect class="control" x="844" y="314" width="21" height="22" rx="3"/>
+  <text class="s" x="854.5" y="329" text-anchor="middle">3</text>
+  <line class="die" x1="130" y1="344" x2="130" y2="350"/>
+  <text class="s" x="130" y="362" text-anchor="middle">0</text>
+  <line class="die" x1="222" y1="344" x2="222" y2="350"/>
+  <text class="s" x="222" y="362" text-anchor="middle">4</text>
+  <line class="die" x1="314" y1="344" x2="314" y2="350"/>
+  <text class="s" x="314" y="362" text-anchor="middle">8</text>
+  <line class="die" x1="406" y1="344" x2="406" y2="350"/>
+  <text class="s" x="406" y="362" text-anchor="middle">12</text>
+  <line class="die" x1="498" y1="344" x2="498" y2="350"/>
+  <text class="s" x="498" y="362" text-anchor="middle">16</text>
+  <line class="die" x1="590" y1="344" x2="590" y2="350"/>
+  <text class="s" x="590" y="362" text-anchor="middle">20</text>
+  <line class="die" x1="682" y1="344" x2="682" y2="350"/>
+  <text class="s" x="682" y="362" text-anchor="middle">24</text>
+  <line class="die" x1="774" y1="344" x2="774" y2="350"/>
+  <text class="s" x="774" y="362" text-anchor="middle">28</text>
+  <line class="die" x1="866" y1="344" x2="866" y2="350"/>
+  <text class="s" x="866" y="362" text-anchor="middle">32</text>
+  <text class="s" x="874" y="362">cycle</text>
+  <text class="t" x="24" y="386">Warp 0 is ready again at cycle 16, exactly when warp 3 runs out of work: (4 − 1) × 4 = 12 cycles of other</text>
+  <text class="t" x="24" y="404">warps' instructions cover the 12-cycle load. No issue slot is wasted.</text>
+  <rect class="compute" x="24" y="424" width="14" height="14" rx="3"/>
+  <text class="s" x="44" y="435">warp issues an instruction</text>
+  <rect class="memory" x="210" y="424" width="14" height="14" rx="3"/>
+  <text class="s" x="230" y="435">warp waits for memory</text>
+  <rect class="control" x="380" y="424" width="14" height="14" rx="3"/>
+  <text class="s" x="400" y="435">scheduler issues (number = warp)</text>
+  <rect class="alert" x="600" y="424" width="14" height="14" rx="3"/>
+  <text class="s" x="620" y="435">idle issue slot</text>
+</svg>

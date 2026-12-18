@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 664" width="900" height="664" role="img" aria-label="Block diagram of a generic GPU compute unit: front end, issue, register file, execution units and memory">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="899" height="663" rx="12"/>
+
+  <text class="title" x="450" y="34" text-anchor="middle">Inside a generic compute unit (SM / CU / Xe-core / GPU core)</text>
+  <rect class="die" x="24" y="50" width="852" height="98" rx="6"/>
+  <text class="s" x="864" y="65" text-anchor="end">FRONT END</text>
+  <rect class="memory" x="48" y="74" width="172" height="56" rx="6"/>
+  <text class="t" x="134" y="99" text-anchor="middle">Instruction cache</text>
+  <text class="s" x="134" y="114" text-anchor="middle">L1, plus a small L0</text>
+  <rect class="control" x="256" y="74" width="150" height="56" rx="6"/>
+  <text class="t" x="331" y="99" text-anchor="middle">Fetch</text>
+  <text class="s" x="331" y="114" text-anchor="middle">next PC of one warp</text>
+  <rect class="control" x="442" y="74" width="150" height="56" rx="6"/>
+  <text class="t" x="517" y="99" text-anchor="middle">Decode</text>
+  <text class="s" x="517" y="114" text-anchor="middle">opcode, regs, unit</text>
+  <rect class="control" x="628" y="74" width="224" height="56" rx="6"/>
+  <text class="t" x="740" y="99" text-anchor="middle">Instruction buffer</text>
+  <text class="s" x="740" y="114" text-anchor="middle">decoded instructions, per warp</text>
+  <polyline class="wire" points="220,102 256,102" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="406,102 442,102" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="592,102 628,102" marker-end="url(#arrow)"/>
+  <rect class="die" x="24" y="160" width="852" height="92" rx="6"/>
+  <text class="s" x="864" y="175" text-anchor="end">ISSUE</text>
+  <rect class="control" x="48" y="184" width="382" height="54" rx="6"/>
+  <text class="t" x="239" y="208" text-anchor="middle">Dispatch</text>
+  <text class="s" x="239" y="223" text-anchor="middle">route to a unit; reserve the writeback slot</text>
+  <rect class="control" x="470" y="184" width="382" height="54" rx="6"/>
+  <text class="t" x="661" y="208" text-anchor="middle">Warp scheduler + scoreboard</text>
+  <text class="s" x="661" y="223" text-anchor="middle">each cycle, pick one ready warp</text>
+  <polyline class="wire" points="740,130 740,184" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="470,211 430,211" marker-end="url(#arrow)"/>
+  <rect class="die" x="24" y="264" width="852" height="80" rx="6"/>
+  <text class="s" x="864" y="279" text-anchor="end">OPERANDS</text>
+  <rect class="memory" x="48" y="286" width="804" height="48" rx="6"/>
+  <text class="t" x="450" y="307" text-anchor="middle">Register file (banked SRAM)</text>
+  <text class="s" x="450" y="322" text-anchor="middle">per-thread registers of every resident warp; 2 or 3 source reads per lane per instruction</text>
+  <polyline class="wire" points="239,238 239,286" marker-end="url(#arrow)"/>
+  <rect class="die" x="24" y="356" width="852" height="126" rx="6"/>
+  <text class="s" x="864" y="371" text-anchor="end">EXECUTE</text>
+  <rect class="compute" x="48" y="380" width="200" height="58" rx="6"/>
+  <text class="t" x="148" y="406" text-anchor="middle">Vector ALU lanes</text>
+  <text class="s" x="148" y="421" text-anchor="middle">INT32, FP32 (+ FP64)</text>
+  <polyline class="wire" points="148,334 148,380" marker-end="url(#arrow)"/>
+  <rect class="fixed" x="259" y="380" width="110" height="58" rx="6"/>
+  <text class="t" x="314" y="406" text-anchor="middle">SFU</text>
+  <text class="s" x="314" y="421" text-anchor="middle">sin, exp, rsqrt</text>
+  <polyline class="wire" points="314,334 314,380" marker-end="url(#arrow)"/>
+  <rect class="compute" x="380" y="380" width="150" height="58" rx="6"/>
+  <text class="t" x="455" y="406" text-anchor="middle">Matrix unit</text>
+  <text class="s" x="455" y="421" text-anchor="middle">D = A×B + C tiles</text>
+  <polyline class="wire" points="455,334 455,380" marker-end="url(#arrow)"/>
+  <rect class="compute" x="541" y="380" width="150" height="58" rx="6"/>
+  <text class="t" x="616" y="406" text-anchor="middle">Load/store unit</text>
+  <text class="s" x="616" y="421" text-anchor="middle">address, coalesce</text>
+  <polyline class="wire" points="616,334 616,380" marker-end="url(#arrow)"/>
+  <rect class="fixed" x="702" y="380" width="150" height="58" rx="6"/>
+  <text class="t" x="777" y="406" text-anchor="middle">Texture unit</text>
+  <text class="s" x="777" y="421" text-anchor="middle">address, filter</text>
+  <polyline class="wire" points="777,334 777,380" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="148,438 148,456"/>
+  <polyline class="wire" points="314,438 314,456"/>
+  <polyline class="wire" points="455,438 455,456"/>
+  <polyline class="wire" points="455,456 36,456 36,310 48,310" marker-end="url(#arrow)"/>
+  <text class="s" x="170" y="474">writeback: results return to the register file</text>
+  <rect class="die" x="24" y="494" width="852" height="112" rx="6"/>
+  <text class="s" x="864" y="509" text-anchor="end">MEMORY</text>
+  <rect class="io" x="48" y="518" width="320" height="54" rx="6"/>
+  <text class="t" x="208" y="542" text-anchor="middle">To L2 cache and DRAM</text>
+  <text class="s" x="208" y="557" text-anchor="middle">over the on-chip interconnect</text>
+  <rect class="memory" x="380" y="518" width="230" height="54" rx="6"/>
+  <text class="t" x="495" y="542" text-anchor="middle">Shared memory</text>
+  <text class="s" x="495" y="557" text-anchor="middle">software-managed scratchpad</text>
+  <rect class="memory" x="622" y="518" width="230" height="54" rx="6"/>
+  <text class="t" x="737" y="542" text-anchor="middle">L1 data / texture cache</text>
+  <text class="s" x="737" y="557" text-anchor="middle">caches global memory</text>
+  <polyline class="wire" points="575,438 575,518" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="660,438 660,518" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="777,438 777,518" marker-end="url(#arrow)"/>
+  <polyline class="wire" points="737,572 737,592 208,592 208,572" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect class="control" x="92" y="626" width="16" height="16" rx="3"/>
+  <text class="t" x="116" y="639">Control</text>
+  <rect class="compute" x="192.3" y="626" width="16" height="16" rx="3"/>
+  <text class="t" x="216.3" y="639">Execution</text>
+  <rect class="fixed" x="306.4" y="626" width="16" height="16" rx="3"/>
+  <text class="t" x="330.4" y="639">Special-purpose unit</text>
+  <rect class="memory" x="496.4" y="626" width="16" height="16" rx="3"/>
+  <text class="t" x="520.4" y="639">On-chip storage</text>
+  <rect class="io" x="651.9" y="626" width="16" height="16" rx="3"/>
+  <text class="t" x="675.9" y="639">Outside the unit</text>
+</svg>

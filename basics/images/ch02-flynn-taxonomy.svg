@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="Flynn's taxonomy: SISD, SIMD, MISD and MIMD, with examples">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="519" rx="12"/>
+  <text class="title" x="440" y="32" text-anchor="middle">Flynn's taxonomy: instruction streams × data streams</text>
+  <text class="h" x="269" y="68" text-anchor="middle">Single data stream</text>
+  <text class="h" x="659" y="68" text-anchor="middle">Multiple data streams</text>
+  <text class="h" x="58" y="181.0" text-anchor="middle" transform="rotate(-90 58 181.0)">Single instruction stream</text>
+  <text class="h" x="58" y="391.0" text-anchor="middle" transform="rotate(-90 58 391.0)">Multiple instruction streams</text>
+  <rect class="die" x="80" y="82" width="378" height="198" rx="8"/>
+  <text class="h" x="96" y="106">SISD</text>
+  <rect class="control" x="219" y="120" width="100" height="28" rx="5"/>
+  <text class="t" x="269" y="139" text-anchor="middle">Instructions</text>
+  <line class="wire" x1="269" y1="148" x2="269" y2="168" marker-end="url(#arrow)"/>
+  <rect class="compute" x="237" y="170" width="64" height="28" rx="5"/>
+  <text class="t" x="269" y="189" text-anchor="middle">PU</text>
+  <line class="wire" x1="269" y1="198" x2="269" y2="212"/>
+  <rect class="memory" x="219" y="214" width="100" height="26" rx="5"/>
+  <text class="t" x="269" y="232" text-anchor="middle">Data</text>
+  <text class="s" x="96" y="258">One instruction stream drives one processing unit.</text>
+  <text class="s" x="96" y="273">Example: a simple single-core, non-vector CPU.</text>
+  <rect class="die" x="470" y="82" width="378" height="198" rx="8"/>
+  <text class="h" x="486" y="106">SIMD</text>
+  <rect class="control" x="609" y="120" width="100" height="28" rx="5"/>
+  <text class="t" x="659" y="139" text-anchor="middle">Instructions</text>
+  <line class="wire" x1="659" y1="148" x2="659" y2="156"/>
+  <line class="wire" x1="536" y1="156" x2="782" y2="156"/>
+  <line class="wire" x1="536" y1="156" x2="536" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="618" y1="156" x2="618" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="700" y1="156" x2="700" y2="168" marker-end="url(#arrow)"/>
+  <line class="wire" x1="782" y1="156" x2="782" y2="168" marker-end="url(#arrow)"/>
+  <rect class="compute" x="504" y="170" width="64" height="28" rx="5"/>
+  <text class="t" x="536" y="189" text-anchor="middle">PU</text>
+  <rect class="compute" x="586" y="170" width="64" height="28" rx="5"/>
+  <text class="t" x="618" y="189" text-anchor="middle">PU</text>
+  <rect class="compute" x="668" y="170" width="64" height="28" rx="5"/>
+  <text class="t" x="700" y="189" text-anchor="middle">PU</text>
+  <rect class="compute" x="750" y="170" width="64" height="28" rx="5"/>
+  <text class="t" x="782" y="189" text-anchor="middle">PU</text>
+  <line class="wire" x1="536" y1="198" x2="536" y2="212"/>
+  <rect class="memory" x="504" y="214" width="64" height="26" rx="5"/>
+  <text class="t" x="536" y="232" text-anchor="middle">Data</text>
+  <line class="wire" x1="618" y1="198" x2="618" y2="212"/>
+  <rect class="memory" x="586" y="214" width="64" height="26" rx="5"/>
+  <text class="t" x="618" y="232" text-anchor="middle">Data</text>
+  <line class="wire" x1="700" y1="198" x2="700" y2="212"/>
+  <rect class="memory" x="668" y="214" width="64" height="26" rx="5"/>
+  <text class="t" x="700" y="232" text-anchor="middle">Data</text>
+  <line class="wire" x1="782" y1="198" x2="782" y2="212"/>
+  <rect class="memory" x="750" y="214" width="64" height="26" rx="5"/>
+  <text class="t" x="782" y="232" text-anchor="middle">Data</text>
+  <text class="s" x="486" y="258">One instruction drives many lanes, each on its own data.</text>
+  <text class="s" x="486" y="273">Examples: AVX/NEON units, vector machines, GPU cores.</text>
+  <rect class="die" x="80" y="292" width="378" height="198" rx="8"/>
+  <text class="h" x="96" y="316">MISD</text>
+  <rect class="control" x="155" y="330" width="64" height="28" rx="5"/>
+  <text class="s" x="187" y="348" text-anchor="middle">Instr.</text>
+  <line class="wire" x1="187" y1="358" x2="187" y2="378" marker-end="url(#arrow)"/>
+  <rect class="control" x="237" y="330" width="64" height="28" rx="5"/>
+  <text class="s" x="269" y="348" text-anchor="middle">Instr.</text>
+  <line class="wire" x1="269" y1="358" x2="269" y2="378" marker-end="url(#arrow)"/>
+  <rect class="control" x="319" y="330" width="64" height="28" rx="5"/>
+  <text class="s" x="351" y="348" text-anchor="middle">Instr.</text>
+  <line class="wire" x1="351" y1="358" x2="351" y2="378" marker-end="url(#arrow)"/>
+  <rect class="compute" x="155" y="380" width="64" height="28" rx="5"/>
+  <text class="t" x="187" y="399" text-anchor="middle">PU</text>
+  <rect class="compute" x="237" y="380" width="64" height="28" rx="5"/>
+  <text class="t" x="269" y="399" text-anchor="middle">PU</text>
+  <rect class="compute" x="319" y="380" width="64" height="28" rx="5"/>
+  <text class="t" x="351" y="399" text-anchor="middle">PU</text>
+  <line class="wire" x1="187" y1="408" x2="187" y2="422"/>
+  <line class="wire" x1="269" y1="408" x2="269" y2="422"/>
+  <line class="wire" x1="351" y1="408" x2="351" y2="422"/>
+  <rect class="memory" x="155" y="424" width="228" height="26" rx="5"/>
+  <text class="t" x="269" y="442" text-anchor="middle">One shared data stream</text>
+  <text class="s" x="96" y="468">Several instruction streams on one data stream.</text>
+  <text class="s" x="96" y="483">Rare; redundant fault-tolerant computers are often cited.</text>
+  <rect class="die" x="470" y="292" width="378" height="198" rx="8"/>
+  <text class="h" x="486" y="316">MIMD</text>
+  <rect class="control" x="545" y="330" width="64" height="28" rx="5"/>
+  <text class="s" x="577" y="348" text-anchor="middle">Instr.</text>
+  <line class="wire" x1="577" y1="358" x2="577" y2="378" marker-end="url(#arrow)"/>
+  <rect class="control" x="627" y="330" width="64" height="28" rx="5"/>
+  <text class="s" x="659" y="348" text-anchor="middle">Instr.</text>
+  <line class="wire" x1="659" y1="358" x2="659" y2="378" marker-end="url(#arrow)"/>
+  <rect class="control" x="709" y="330" width="64" height="28" rx="5"/>
+  <text class="s" x="741" y="348" text-anchor="middle">Instr.</text>
+  <line class="wire" x1="741" y1="358" x2="741" y2="378" marker-end="url(#arrow)"/>
+  <rect class="compute" x="545" y="380" width="64" height="28" rx="5"/>
+  <text class="t" x="577" y="399" text-anchor="middle">PU</text>
+  <rect class="compute" x="627" y="380" width="64" height="28" rx="5"/>
+  <text class="t" x="659" y="399" text-anchor="middle">PU</text>
+  <rect class="compute" x="709" y="380" width="64" height="28" rx="5"/>
+  <text class="t" x="741" y="399" text-anchor="middle">PU</text>
+  <line class="wire" x1="577" y1="408" x2="577" y2="422"/>
+  <rect class="memory" x="545" y="424" width="64" height="26" rx="5"/>
+  <text class="t" x="577" y="442" text-anchor="middle">Data</text>
+  <line class="wire" x1="659" y1="408" x2="659" y2="422"/>
+  <rect class="memory" x="627" y="424" width="64" height="26" rx="5"/>
+  <text class="t" x="659" y="442" text-anchor="middle">Data</text>
+  <line class="wire" x1="741" y1="408" x2="741" y2="422"/>
+  <rect class="memory" x="709" y="424" width="64" height="26" rx="5"/>
+  <text class="t" x="741" y="442" text-anchor="middle">Data</text>
+  <text class="s" x="486" y="468">Independent processors, each with its own program.</text>
+  <text class="s" x="486" y="483">Examples: multicore CPUs, clusters, a whole GPU chip.</text>
+  <text class="s" x="440" y="508" text-anchor="middle">PU = processing unit. A GPU is MIMD at the chip level (many cores) and SIMD inside each core; SIMT is how it is programmed.</text>
+</svg>

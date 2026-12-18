@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Clipping and culling: a side view of the view volume and a screen view with the guard band">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .wired { fill: none; stroke: #334E68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .dot { fill: #334E68; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="399" rx="12"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+  <text class="h" x="240" y="34" text-anchor="middle">Side view of the view volume (view space)</text>
+  <text class="h" x="720" y="34" text-anchor="middle">Screen view: culling and the guard band</text>
+  <polygon class="io" points="150,141.053 430,60 430,280 150,198.947"/>
+  <polyline class="die" points="50,170 150,141.053"/>
+  <polyline class="die" points="50,170 150,198.947"/>
+  <polyline class="wire" points="150,141.053 150,198.947"/>
+  <polyline class="wire" points="430,60 430,280"/>
+  <circle class="dot" cx="50" cy="170" r="4"/>
+  <text class="s" x="50" y="192" text-anchor="middle">camera</text>
+  <polyline class="wired" points="150,203.947 150,222"/>
+  <text class="s" x="150" y="236" text-anchor="middle">near plane</text>
+  <text class="s" x="430" y="298" text-anchor="middle">far plane</text>
+  <polygon class="compute" points="270,150 340,180 285,205"/>
+  <text class="h" x="298" y="183" text-anchor="middle">A</text>
+  <polygon class="alert" points="180,70 250,62 230,100"/>
+  <text class="h" x="220" y="83" text-anchor="middle">B</text>
+  <polygon class="fixed" points="150,163.7 215,152 205,200 150,181.7"/>
+  <polygon class="alert" points="115,170 150,163.7 150,181.7"/>
+  <text class="h" x="182" y="180" text-anchor="middle">C</text>
+  <rect class="die" x="510" y="66" width="400" height="222" rx="4"/>
+  <text class="s" x="520" y="82">guard band</text>
+  <rect class="io" x="560" y="100" width="260" height="150" rx="2"/>
+  <text class="s" x="568" y="242">viewport (the visible pixels)</text>
+  <polygon class="compute" points="740,140 870,168 760,225"/>
+  <text class="h" x="790" y="182" text-anchor="middle">D</text>
+  <polygon class="alert" points="585,125 655,118 620,185"/>
+  <text class="h" x="620" y="148" text-anchor="middle">E</text>
+  <text class="s" x="578" y="122" text-anchor="end">0</text>
+  <text class="s" x="663" y="116">1</text>
+  <text class="s" x="620" y="199" text-anchor="middle">2</text>
+  <circle class="dot" cx="680" cy="184" r="2"/>
+  <circle class="dot" cx="680" cy="200" r="2"/>
+  <circle class="dot" cx="680" cy="216" r="2"/>
+  <circle class="dot" cx="696" cy="184" r="2"/>
+  <circle class="dot" cx="696" cy="200" r="2"/>
+  <circle class="dot" cx="696" cy="216" r="2"/>
+  <circle class="dot" cx="712" cy="184" r="2"/>
+  <circle class="dot" cx="712" cy="200" r="2"/>
+  <circle class="dot" cx="712" cy="216" r="2"/>
+  <polygon class="alert" points="684,189 693,187 689,196"/>
+  <text class="h" x="664" y="204" text-anchor="end">F</text>
+  <text class="h" x="40" y="324">A</text>
+  <text class="s" x="60" y="324">inside the view volume: kept as is</text>
+  <text class="h" x="40" y="341">B</text>
+  <text class="s" x="60" y="341">entirely outside one plane: culled (thrown away whole)</text>
+  <text class="h" x="40" y="358">C</text>
+  <text class="s" x="60" y="358">crosses the near plane: clipped; the kept part is a</text>
+  <text class="s" x="60" y="374">quadrilateral, passed on as two triangles</text>
+  <text class="h" x="500" y="324">D</text>
+  <text class="s" x="520" y="324">partly off screen but inside the guard band: not clipped;</text>
+  <text class="s" x="520" y="340">the rasterizer simply skips pixels outside the viewport</text>
+  <text class="h" x="500" y="358">E</text>
+  <text class="s" x="520" y="358">back-facing (vertices 0, 1, 2 run clockwise on screen): culled</text>
+  <text class="h" x="500" y="375">F</text>
+  <text class="s" x="520" y="375">too small to cover any pixel center (dots): culled</text>
+</svg>

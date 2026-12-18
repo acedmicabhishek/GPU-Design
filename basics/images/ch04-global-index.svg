@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="Global index computation for 4 workgroups of 8 threads with n = 29: global id equals workgroup id times workgroup size plus local id; threads 29 to 31 fail the bounds check">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="299" rx="12"/>
+  <text class="title" x="440" y="30" text-anchor="middle">global id = workgroup id × workgroup size + local id   (workgroup size 8, n = 29)</text>
+  <text class="t" x="20" y="116">local id</text>
+  <text class="t" x="20" y="150">global id</text>
+  <text class="t" x="204" y="76" text-anchor="middle">workgroup 0</text>
+  <rect class="die" x="115" y="86" width="178" height="80" rx="6"/>
+  <rect class="compute" x="121" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="130.5" y="115" text-anchor="middle">0</text>
+  <rect class="compute" x="121" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="130.5" y="149" text-anchor="middle">0</text>
+  <rect class="compute" x="142" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="151.5" y="115" text-anchor="middle">1</text>
+  <rect class="compute" x="142" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="151.5" y="149" text-anchor="middle">1</text>
+  <rect class="compute" x="163" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="172.5" y="115" text-anchor="middle">2</text>
+  <rect class="compute" x="163" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="172.5" y="149" text-anchor="middle">2</text>
+  <rect class="compute" x="184" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="193.5" y="115" text-anchor="middle">3</text>
+  <rect class="compute" x="184" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="193.5" y="149" text-anchor="middle">3</text>
+  <rect class="compute" x="205" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="214.5" y="115" text-anchor="middle">4</text>
+  <rect class="compute" x="205" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="214.5" y="149" text-anchor="middle">4</text>
+  <rect class="compute" x="226" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="235.5" y="115" text-anchor="middle">5</text>
+  <rect class="compute" x="226" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="235.5" y="149" text-anchor="middle">5</text>
+  <rect class="compute" x="247" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="256.5" y="115" text-anchor="middle">6</text>
+  <rect class="compute" x="247" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="256.5" y="149" text-anchor="middle">6</text>
+  <rect class="compute" x="268" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="277.5" y="115" text-anchor="middle">7</text>
+  <rect class="compute" x="268" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="277.5" y="149" text-anchor="middle">7</text>
+  <text class="t" x="388" y="76" text-anchor="middle">workgroup 1</text>
+  <rect class="die" x="299" y="86" width="178" height="80" rx="6"/>
+  <rect class="compute" x="305" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="314.5" y="115" text-anchor="middle">0</text>
+  <rect class="compute" x="305" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="314.5" y="149" text-anchor="middle">8</text>
+  <rect class="compute" x="326" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="335.5" y="115" text-anchor="middle">1</text>
+  <rect class="compute" x="326" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="335.5" y="149" text-anchor="middle">9</text>
+  <rect class="compute" x="347" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="356.5" y="115" text-anchor="middle">2</text>
+  <rect class="compute" x="347" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="356.5" y="149" text-anchor="middle">10</text>
+  <rect class="compute" x="368" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="377.5" y="115" text-anchor="middle">3</text>
+  <rect class="compute" x="368" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="377.5" y="149" text-anchor="middle">11</text>
+  <rect class="compute" x="389" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="398.5" y="115" text-anchor="middle">4</text>
+  <rect class="compute" x="389" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="398.5" y="149" text-anchor="middle">12</text>
+  <rect class="compute" x="410" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="419.5" y="115" text-anchor="middle">5</text>
+  <rect class="compute" x="410" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="419.5" y="149" text-anchor="middle">13</text>
+  <rect class="compute" x="431" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="440.5" y="115" text-anchor="middle">6</text>
+  <rect class="compute" x="431" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="440.5" y="149" text-anchor="middle">14</text>
+  <rect class="compute" x="452" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="461.5" y="115" text-anchor="middle">7</text>
+  <rect class="compute" x="452" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="461.5" y="149" text-anchor="middle">15</text>
+  <text class="t" x="572" y="76" text-anchor="middle">workgroup 2</text>
+  <rect class="die" x="483" y="86" width="178" height="80" rx="6"/>
+  <rect class="compute" x="489" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="498.5" y="115" text-anchor="middle">0</text>
+  <rect class="compute" x="489" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="498.5" y="149" text-anchor="middle">16</text>
+  <rect class="compute" x="510" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="519.5" y="115" text-anchor="middle">1</text>
+  <rect class="compute" x="510" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="519.5" y="149" text-anchor="middle">17</text>
+  <rect class="compute" x="531" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="540.5" y="115" text-anchor="middle">2</text>
+  <rect class="compute" x="531" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="540.5" y="149" text-anchor="middle">18</text>
+  <rect class="compute" x="552" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="561.5" y="115" text-anchor="middle">3</text>
+  <rect class="compute" x="552" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="561.5" y="149" text-anchor="middle">19</text>
+  <rect class="compute" x="573" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="582.5" y="115" text-anchor="middle">4</text>
+  <rect class="compute" x="573" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="582.5" y="149" text-anchor="middle">20</text>
+  <rect class="compute" x="594" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="603.5" y="115" text-anchor="middle">5</text>
+  <rect class="compute" x="594" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="603.5" y="149" text-anchor="middle">21</text>
+  <rect class="compute" x="615" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="624.5" y="115" text-anchor="middle">6</text>
+  <rect class="compute" x="615" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="624.5" y="149" text-anchor="middle">22</text>
+  <rect class="compute" x="636" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="645.5" y="115" text-anchor="middle">7</text>
+  <rect class="compute" x="636" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="645.5" y="149" text-anchor="middle">23</text>
+  <text class="t" x="756" y="76" text-anchor="middle">workgroup 3</text>
+  <rect class="die" x="667" y="86" width="178" height="80" rx="6"/>
+  <rect class="compute" x="673" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="682.5" y="115" text-anchor="middle">0</text>
+  <rect class="compute" x="673" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="682.5" y="149" text-anchor="middle">24</text>
+  <rect class="compute" x="694" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="703.5" y="115" text-anchor="middle">1</text>
+  <rect class="compute" x="694" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="703.5" y="149" text-anchor="middle">25</text>
+  <rect class="compute" x="715" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="724.5" y="115" text-anchor="middle">2</text>
+  <rect class="compute" x="715" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="724.5" y="149" text-anchor="middle">26</text>
+  <rect class="compute" x="736" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="745.5" y="115" text-anchor="middle">3</text>
+  <rect class="compute" x="736" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="745.5" y="149" text-anchor="middle">27</text>
+  <rect class="compute" x="757" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="766.5" y="115" text-anchor="middle">4</text>
+  <rect class="compute" x="757" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="766.5" y="149" text-anchor="middle">28</text>
+  <rect class="alert" x="778" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="787.5" y="115" text-anchor="middle">5</text>
+  <rect class="alert" x="778" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="787.5" y="149" text-anchor="middle">29</text>
+  <rect class="alert" x="799" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="808.5" y="115" text-anchor="middle">6</text>
+  <rect class="alert" x="799" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="808.5" y="149" text-anchor="middle">30</text>
+  <rect class="alert" x="820" y="98" width="19" height="26" rx="3"/>
+  <text class="m" x="829.5" y="115" text-anchor="middle">7</text>
+  <rect class="alert" x="820" y="132" width="19" height="26" rx="3"/>
+  <text class="m" x="829.5" y="149" text-anchor="middle">31</text>
+  <rect class="die" x="591" y="94" width="25" height="68" rx="4"/>
+  <line class="wire" x1="603.5" y1="214" x2="603.5" y2="172" marker-end="url(#arrow)"/>
+  <text class="t" x="583.5" y="232" text-anchor="end">workgroup 2, local id 5:  2 × 8 + 5 = 21</text>
+
+  <path class="wire" d="M778,176 L778,184 L839,184 L839,176"/>
+  <line class="wire" x1="808.5" y1="184" x2="808.5" y2="212" marker-end="url(#arrow)"/>
+  <text class="t" x="840" y="232" text-anchor="end">29, 30, 31 ≥ n: if (i &lt; n) is false</text>
+  <rect class="compute" x="160" y="262" width="16" height="16" rx="3"/>
+  <text class="t" x="184" y="275">i &lt; n: thread does work</text>
+  <rect class="alert" x="400" y="262" width="16" height="16" rx="3"/>
+  <text class="t" x="424" y="275">i ≥ n: thread exits the if and does nothing</text>
+</svg>

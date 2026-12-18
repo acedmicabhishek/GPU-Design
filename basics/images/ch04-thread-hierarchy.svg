@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="Thread hierarchy: a grid of workgroups, each workgroup made of warps, each warp made of threads, and where each level runs on the hardware">
+  <style>
+    .bg { fill: #FFFFFF; stroke: #D9DEE5; stroke-width: 1; }
+    .title { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1F2933; }
+    .h { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2933; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #1F2933; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 11px; fill: #52606D; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1F2933; }
+    .compute { fill: #DCEBFF; stroke: #2F6FDB; stroke-width: 1.5; }
+    .memory { fill: #DDF4E4; stroke: #2E8B57; stroke-width: 1.5; }
+    .control { fill: #EDE3FF; stroke: #7B4FD6; stroke-width: 1.5; }
+    .fixed { fill: #FFE8D1; stroke: #D9822B; stroke-width: 1.5; }
+    .io { fill: #ECEFF3; stroke: #7B8794; stroke-width: 1.5; }
+    .alert { fill: #FFE0E0; stroke: #D64545; stroke-width: 1.5; }
+    .wire { fill: none; stroke: #334E68; stroke-width: 1.6; }
+    .die { fill: none; stroke: #9AA5B1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334E68"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="479" rx="12"/>
+  <text class="title" x="460" y="30" text-anchor="middle">The thread hierarchy: grid → workgroup → warp → thread</text>
+  <text class="h" x="120" y="64" text-anchor="middle">Grid</text>
+  <text class="h" x="350" y="64" text-anchor="middle">Workgroup</text>
+  <text class="h" x="580" y="64" text-anchor="middle">Warp</text>
+  <text class="h" x="810" y="64" text-anchor="middle">Thread</text>
+
+  <!-- Grid -->
+  <rect class="die" x="30" y="76" width="180" height="196" rx="6"/>
+  <rect class="io" x="42" y="90" width="74" height="48" rx="6"/>
+  <text class="t" x="79" y="119" text-anchor="middle">WG 0</text>
+  <rect class="io" x="124" y="90" width="74" height="48" rx="6"/>
+  <text class="t" x="161" y="119" text-anchor="middle">WG 1</text>
+  <rect class="io" x="42" y="150" width="74" height="48" rx="6"/>
+  <text class="t" x="79" y="179" text-anchor="middle">WG 2</text>
+  <rect class="io" x="124" y="150" width="74" height="48" rx="6"/>
+  <text class="t" x="161" y="179" text-anchor="middle">WG 3</text>
+  <rect class="io" x="42" y="210" width="74" height="48" rx="6"/>
+  <text class="t" x="79" y="239" text-anchor="middle">WG 4</text>
+  <rect class="io" x="124" y="210" width="74" height="48" rx="6"/>
+  <text class="t" x="161" y="239" text-anchor="middle">WG 5</text>
+  <rect class="die" x="38" y="206" width="82" height="56" rx="8"/>
+
+  <!-- Workgroup -->
+  <rect class="io" x="260" y="76" width="180" height="196" rx="6"/>
+  <rect class="control" x="270" y="90" width="160" height="36" rx="6"/>
+  <text class="s" x="278" y="112">warp 0</text>
+  <rect class="compute" x="326" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="339" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="352" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="365" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="378" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="391" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="404" y="99" width="10" height="18" rx="2"/>
+  <rect class="compute" x="417" y="99" width="10" height="18" rx="2"/>
+  <rect class="control" x="270" y="134" width="160" height="36" rx="6"/>
+  <text class="s" x="278" y="156">warp 1</text>
+  <rect class="compute" x="326" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="339" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="352" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="365" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="378" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="391" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="404" y="143" width="10" height="18" rx="2"/>
+  <rect class="compute" x="417" y="143" width="10" height="18" rx="2"/>
+  <rect class="control" x="270" y="178" width="160" height="36" rx="6"/>
+  <text class="s" x="278" y="200">warp 2</text>
+  <rect class="compute" x="326" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="339" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="352" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="365" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="378" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="391" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="404" y="187" width="10" height="18" rx="2"/>
+  <rect class="compute" x="417" y="187" width="10" height="18" rx="2"/>
+  <rect class="control" x="270" y="222" width="160" height="36" rx="6"/>
+  <text class="s" x="278" y="244">warp 3</text>
+  <rect class="compute" x="326" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="339" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="352" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="365" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="378" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="391" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="404" y="231" width="10" height="18" rx="2"/>
+  <rect class="compute" x="417" y="231" width="10" height="18" rx="2"/>
+  <rect class="die" x="266" y="130" width="168" height="44" rx="8"/>
+
+  <!-- Warp -->
+  <rect class="control" x="490" y="76" width="180" height="196" rx="6"/>
+  <rect class="compute" x="506" y="94" width="32" height="36" rx="4"/>
+  <text class="t" x="522" y="117" text-anchor="middle">0</text>
+  <rect class="compute" x="546" y="94" width="32" height="36" rx="4"/>
+  <text class="t" x="562" y="117" text-anchor="middle">1</text>
+  <rect class="compute" x="586" y="94" width="32" height="36" rx="4"/>
+  <text class="t" x="602" y="117" text-anchor="middle">2</text>
+  <rect class="compute" x="626" y="94" width="32" height="36" rx="4"/>
+  <text class="t" x="642" y="117" text-anchor="middle">3</text>
+  <rect class="compute" x="506" y="140" width="32" height="36" rx="4"/>
+  <text class="t" x="522" y="163" text-anchor="middle">4</text>
+  <rect class="compute" x="546" y="140" width="32" height="36" rx="4"/>
+  <text class="t" x="562" y="163" text-anchor="middle">5</text>
+  <rect class="compute" x="586" y="140" width="32" height="36" rx="4"/>
+  <text class="t" x="602" y="163" text-anchor="middle">6</text>
+  <rect class="compute" x="626" y="140" width="32" height="36" rx="4"/>
+  <text class="t" x="642" y="163" text-anchor="middle">7</text>
+  <text class="s" x="580" y="210" text-anchor="middle">8 threads (lanes 0–7)</text>
+  <text class="s" x="580" y="228" text-anchor="middle">one PC, one instruction</text>
+  <text class="s" x="580" y="244" text-anchor="middle">at a time, in lockstep</text>
+  <rect class="die" x="542" y="136" width="40" height="44" rx="6"/>
+
+  <!-- Thread -->
+  <rect class="compute" x="720" y="76" width="180" height="196" rx="6"/>
+  <rect class="memory" x="734" y="90" width="152" height="44" rx="6"/>
+  <text class="t" x="810" y="110" text-anchor="middle">private registers</text>
+  <text class="s" x="810" y="125" text-anchor="middle">r0 … r31 in Ember</text>
+  <text class="s" x="736" y="158">local id within workgroup</text>
+  <text class="s" x="736" y="175">workgroup id</text>
+  <text class="s" x="736" y="192">workgroup size</text>
+  <text class="s" x="736" y="209">From these it computes</text>
+  <text class="s" x="736" y="226">its own global id and</text>
+  <text class="s" x="736" y="243">picks its data element.</text>
+  <line class="wire" x1="214" y1="174" x2="256" y2="174" marker-end="url(#arrow)"/>
+  <line class="wire" x1="444" y1="174" x2="486" y2="174" marker-end="url(#arrow)"/>
+  <line class="wire" x1="674" y1="174" x2="716" y2="174" marker-end="url(#arrow)"/>
+  <text class="s" x="120" y="292" text-anchor="middle">NDRange (OpenCL),</text>
+  <text class="s" x="120" y="307" text-anchor="middle">dispatch (Vulkan)</text>
+  <text class="s" x="350" y="292" text-anchor="middle">thread block (CUDA),</text>
+  <text class="s" x="350" y="307" text-anchor="middle">threadgroup (Metal)</text>
+  <text class="s" x="580" y="292" text-anchor="middle">wavefront (AMD), subgroup,</text>
+  <text class="s" x="580" y="307" text-anchor="middle">SIMD-group (Metal)</text>
+  <text class="s" x="810" y="292" text-anchor="middle">work-item (OpenCL),</text>
+  <text class="s" x="810" y="307" text-anchor="middle">invocation (Vulkan)</text>
+  <text class="h" x="460" y="350" text-anchor="middle">Where each level runs</text>
+  <rect class="io" x="30" y="364" width="180" height="70" rx="6"/>
+  <text class="t" x="120" y="384" text-anchor="middle">Whole GPU</text>
+  <text class="s" x="120" y="402" text-anchor="middle">workgroups spread over</text>
+  <text class="s" x="120" y="417" text-anchor="middle">all compute units</text>
+  <line class="wire" x1="120" y1="324" x2="120" y2="360" marker-end="url(#arrow)" stroke-dasharray="3 3"/>
+  <rect class="io" x="260" y="364" width="180" height="70" rx="6"/>
+  <text class="t" x="350" y="384" text-anchor="middle">One compute unit</text>
+  <text class="s" x="350" y="402" text-anchor="middle">stays there until done;</text>
+  <text class="s" x="350" y="417" text-anchor="middle">shares its shared memory</text>
+  <line class="wire" x1="350" y1="324" x2="350" y2="360" marker-end="url(#arrow)" stroke-dasharray="3 3"/>
+  <rect class="io" x="490" y="364" width="180" height="70" rx="6"/>
+  <text class="t" x="580" y="384" text-anchor="middle">One warp slot</text>
+  <text class="s" x="580" y="402" text-anchor="middle">picked by the warp</text>
+  <text class="s" x="580" y="417" text-anchor="middle">scheduler each cycle</text>
+  <line class="wire" x1="580" y1="324" x2="580" y2="360" marker-end="url(#arrow)" stroke-dasharray="3 3"/>
+  <rect class="io" x="720" y="364" width="180" height="70" rx="6"/>
+  <text class="t" x="810" y="384" text-anchor="middle">One SIMD lane</text>
+  <text class="s" x="810" y="402" text-anchor="middle">plus its slice of the</text>
+  <text class="s" x="810" y="417" text-anchor="middle">register file</text>
+  <line class="wire" x1="810" y1="324" x2="810" y2="360" marker-end="url(#arrow)" stroke-dasharray="3 3"/>
+  <rect class="io" x="250" y="450" width="16" height="16" rx="3"/>
+  <text class="t" x="274" y="463">Workgroup</text>
+  <rect class="control" x="370" y="450" width="16" height="16" rx="3"/>
+  <text class="t" x="394" y="463">Warp</text>
+  <rect class="compute" x="460" y="450" width="16" height="16" rx="3"/>
+  <text class="t" x="484" y="463">Thread / lane</text>
+  <rect class="memory" x="600" y="450" width="16" height="16" rx="3"/>
+  <text class="t" x="624" y="463">Registers</text>
+</svg>
